@@ -409,5 +409,20 @@
   },
   "checkFailed": {
     "message": "检查失败，请稍后再试。"
-  }
+  },
+  "saved": { "message": "已保存" },
+  "saveColor": { "message": "保存此颜色" },
+  "deleteSaved": { "message": "删除已保存的颜色" },
+  "confirmSaved": { "message": "要删除这个已保存的颜色吗？" },
+  "secIcon": { "message": "工具栏图标" },
+  "iconGold": { "message": "金色" },
+  "iconWhite": { "message": "白色" },
+  "iconBlack": { "message": "黑色" },
+  "iconPicture": { "message": "图片" },
+  "iconColor1": { "message": "颜色 1" },
+  "iconColor2": { "message": "颜色 2（渐变）" },
+  "removeGradient": { "message": "移除" },
+  "iconNote": { "message": "更改工具栏中的图标。扩展程序页面上仍为金色。" },
+  "prevMonth": { "message": "上个月" },
+  "nextMonth": { "message": "下个月" }
 }

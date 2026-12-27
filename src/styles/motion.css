@@ -4,20 +4,45 @@
   --slow: 0.26s;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  & :is(button, a, .row, .chips span, .switch, .search, .swatch, .pill, #themes button) {
-    transition: background-color var(--fast), color var(--fast), border-color var(--fast), scale var(--fast) var(--ease), box-shadow var(--fast);
+  & :is(button, a, .row, .header, .chips span, .switch, .search, .swatch, .pill, .drop, #themes button) {
+    transition: background-color var(--fast), color var(--fast), border-color var(--fast), opacity var(--fast), scale var(--fast) var(--ease), translate var(--fast) var(--ease), box-shadow var(--fast);
   }
   & :is(.btn, .pill, .chips label, .swatch, .reset, #themes button):active { scale: 0.93; }
   & .btn:hover .icon { scale: 1.12; }
   & .btn .icon { transition: scale var(--fast) var(--ease); }
-  & .header .icon { transition: rotate var(--slow) var(--ease); }
+  & .header .icon { transition: rotate var(--slow) var(--ease), translate var(--fast) var(--ease); }
+  & .chips.ready::before { transition: translate var(--slow) var(--ease), width var(--slow) var(--ease), height var(--slow) var(--ease); }
+
+  /* Icons move the way the thing they show would. */
+  & .icon, & .icon::before, & .icon::after { transition: scale var(--fast) var(--ease), rotate var(--slow) var(--ease), translate var(--slow) var(--ease); }
+  & .icon-trash::after { transform-origin: 20% 25%; }
+  & button:hover .icon-trash::after { rotate: -14deg; translate: 0 -0.08rem; }
+  & .btn.gulp .icon-trash::after { animation: lid 0.55s var(--ease); }
+  & .btn.gulp .icon-trash { animation: swallow 0.55s var(--ease); }
+  & button:hover .icon-calendar::after { translate: 0 -0.12rem; }
+  & .btn:hover .icon-settings, & .btn[aria-expanded="true"] .icon-settings { rotate: 90deg; }
+  & .btn:hover .icon-x { rotate: 90deg; }
+  & .btn:hover .icon-dots { rotate: 90deg; }
+  & .btn:hover .icon-restore { rotate: -35deg; }
+  & :is(.btn:hover, #update) .icon-update { animation: hop 0.6s var(--ease); }
+  & .search:focus-within .icon-search { animation: peek 0.6s var(--ease); }
+  & .header:hover .icon-chevron { translate: 0.12rem 0; }
+  & button:hover .icon-back { translate: -0.15rem 0; }
+  & button:hover .icon-next { translate: 0.15rem 0; }
+  :root[dir="rtl"]& .header:hover .icon-chevron { translate: -0.12rem 0; }
+
+  /* Whatever can be clicked rises a little under the pointer. */
+  @media (hover: hover) {
+    & :is(.pill:not(:disabled), .swatch:not(:disabled), .reset, .date-field, #themes button, .chips label, .days button:not(:disabled)):hover { translate: 0 -0.1rem; }
+    &[data-density="cards"] :is(.header, .row, .show-more):hover { translate: 0 -0.1rem; box-shadow: 0 0.3rem 0.7rem rgb(0 0 0 / 28%); }
+  }
   & .switch::after { transition: inset-inline-start var(--slow) var(--ease); }
   & .reset { transition: opacity var(--fast), color var(--fast), border-color var(--fast), scale var(--fast); }
 
   /* Things that appear. */
   & :is(.row, .header, .show-more, .trash-row) { animation: rise var(--slow) var(--ease) backwards; }
-  & :is(#selectionbar, #searchbar, #datebar, #update):not([hidden]) { animation: drop var(--slow) var(--ease); }
-  & :is(#picker, #customList, #imageOptions, #posRow, #tileRow, #themeNote, #contrastNote):not([hidden]) { animation: rise var(--slow) var(--ease); }
+  & :is(#selectionbar, #searchbar, #datebar, #calendar, #update):not([hidden]) { animation: drop var(--slow) var(--ease); }
+  & :is(#customList, #iconCustom, #iconImageRow, #imageOptions, #posRow, #tileRow, #themeNote, #contrastNote):not([hidden]) { animation: rise var(--slow) var(--ease); }
   & #status:not(:empty) { animation: fade var(--slow); }
 
   /* Menu and dialogs: in and out. */
@@ -35,3 +60,7 @@
 @keyframes rise { from { opacity: 0; translate: 0 0.5rem; } }
 @keyframes drop { from { opacity: 0; translate: 0 -0.5rem; } }
 @keyframes fade { from { opacity: 0; } }
+@keyframes lid { 35% { rotate: -28deg; translate: 0 -0.2rem; } 70% { rotate: 6deg; } }
+@keyframes swallow { 55% { scale: 0.85; } 75% { scale: 1.15; } }
+@keyframes hop { 40% { translate: 0 -0.2rem; } 70% { translate: 0 0.05rem; } }
+@keyframes peek { 35% { rotate: -18deg; scale: 1.15; } 70% { rotate: 10deg; } }

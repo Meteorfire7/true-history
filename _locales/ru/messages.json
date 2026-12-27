@@ -409,5 +409,20 @@
   },
   "checkFailed": {
     "message": "Не удалось проверить. Повторите позже."
-  }
+  },
+  "saved": { "message": "Сохранённые" },
+  "saveColor": { "message": "Сохранить этот цвет" },
+  "deleteSaved": { "message": "Удалить сохранённый цвет" },
+  "confirmSaved": { "message": "Удалить этот сохранённый цвет?" },
+  "secIcon": { "message": "Значок на панели" },
+  "iconGold": { "message": "Золотой" },
+  "iconWhite": { "message": "Белый" },
+  "iconBlack": { "message": "Чёрный" },
+  "iconPicture": { "message": "Картинка" },
+  "iconColor1": { "message": "Цвет 1" },
+  "iconColor2": { "message": "Цвет 2 (градиент)" },
+  "removeGradient": { "message": "Убрать" },
+  "iconNote": { "message": "Меняет значок на панели инструментов. На странице расширений он остаётся золотым." },
+  "prevMonth": { "message": "Предыдущий месяц" },
+  "nextMonth": { "message": "Следующий месяц" }
 }

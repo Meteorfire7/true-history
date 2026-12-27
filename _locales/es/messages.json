@@ -409,5 +409,20 @@
   },
   "checkFailed": {
     "message": "No se pudo comprobar. Inténtalo más tarde."
-  }
+  },
+  "saved": { "message": "Guardados" },
+  "saveColor": { "message": "Guardar este color" },
+  "deleteSaved": { "message": "Eliminar color guardado" },
+  "confirmSaved": { "message": "¿Eliminar este color guardado?" },
+  "secIcon": { "message": "Icono de la barra" },
+  "iconGold": { "message": "Oro" },
+  "iconWhite": { "message": "Blanco" },
+  "iconBlack": { "message": "Negro" },
+  "iconPicture": { "message": "Imagen" },
+  "iconColor1": { "message": "Color 1" },
+  "iconColor2": { "message": "Color 2 (degradado)" },
+  "removeGradient": { "message": "Quitar" },
+  "iconNote": { "message": "Cambia el icono de la barra de herramientas. En la página de extensiones sigue dorado." },
+  "prevMonth": { "message": "Mes anterior" },
+  "nextMonth": { "message": "Mes siguiente" }
 }

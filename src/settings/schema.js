@@ -39,6 +39,15 @@ const color = (fallback = '') => ({
   accepts: value => (value === '' && fallback === '') || HEX.test(value),
 });
 
+/** A saved color: solid, or two colors for a gradient. */
+export const SAVED_MAX = 12;
+const SWATCH = /^#[0-9a-f]{6}(,#[0-9a-f]{6})?$/i;
+const swatches = {
+  fallback: Object.freeze([]),
+  accepts: value => Array.isArray(value) && value.length <= SAVED_MAX &&
+    value.every(item => typeof item === 'string' && SWATCH.test(item)),
+};
+
 export const FIELDS = {
   language: choice('auto', ...Object.keys(LANGUAGES)),
   theme: choice('auto', 'light', 'dark'),
@@ -69,11 +78,18 @@ export const FIELDS = {
   monthAfter: range(7, 365, 30),
   trashHours: choice(48, 24, 1, 0),
   updateCheck: toggle(false),
+  saved: swatches,
+  iconStyle: choice('gold', 'chrome', 'white', 'black', 'custom', 'image'),
+  iconColor1: color('#1a73e8'),
+  /** Empty means solid. */
+  iconColor2: color(),
+  /** Set by the panel: the worker cannot ask which theme is on. */
+  iconDark: toggle(true),
 };
 
 /** Keys reset by "Reset appearance". */
 export const LOOK_KEYS = ['theme', 'accent', 'pick', 'cBg', 'cCard', 'cText', 'density', 'motion',
-  'imgMode', 'imgPos', 'tileSize', 'dim', 'soft', 'alpha'];
+  'imgMode', 'imgPos', 'tileSize', 'dim', 'soft', 'alpha', 'iconStyle', 'iconColor1', 'iconColor2'];
 
 export const defaults = () =>
   Object.fromEntries(Object.entries(FIELDS).map(([key, field]) => [key, field.fallback]));

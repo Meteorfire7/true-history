@@ -409,5 +409,20 @@
   },
   "checkFailed": {
     "message": "تعذر التحقق. حاول لاحقًا."
-  }
+  },
+  "saved": { "message": "المحفوظة" },
+  "saveColor": { "message": "حفظ هذا اللون" },
+  "deleteSaved": { "message": "حذف اللون المحفوظ" },
+  "confirmSaved": { "message": "هل تريد حذف هذا اللون المحفوظ؟" },
+  "secIcon": { "message": "أيقونة شريط الأدوات" },
+  "iconGold": { "message": "ذهبي" },
+  "iconWhite": { "message": "أبيض" },
+  "iconBlack": { "message": "أسود" },
+  "iconPicture": { "message": "صورة" },
+  "iconColor1": { "message": "اللون 1" },
+  "iconColor2": { "message": "اللون 2 (تدرج)" },
+  "removeGradient": { "message": "إزالة" },
+  "iconNote": { "message": "يغيّر الأيقونة في شريط الأدوات. تبقى ذهبية في صفحة الإضافات." },
+  "prevMonth": { "message": "الشهر السابق" },
+  "nextMonth": { "message": "الشهر التالي" }
 }

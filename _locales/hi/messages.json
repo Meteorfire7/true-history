@@ -409,5 +409,20 @@
   },
   "checkFailed": {
     "message": "जाँच नहीं हो सकी। बाद में कोशिश करें।"
-  }
+  },
+  "saved": { "message": "सहेजे गए" },
+  "saveColor": { "message": "यह रंग सहेजें" },
+  "deleteSaved": { "message": "सहेजा गया रंग हटाएँ" },
+  "confirmSaved": { "message": "क्या यह सहेजा गया रंग हटाएँ?" },
+  "secIcon": { "message": "टूलबार आइकन" },
+  "iconGold": { "message": "सुनहरा" },
+  "iconWhite": { "message": "सफ़ेद" },
+  "iconBlack": { "message": "काला" },
+  "iconPicture": { "message": "चित्र" },
+  "iconColor1": { "message": "रंग 1" },
+  "iconColor2": { "message": "रंग 2 (ग्रेडिएंट)" },
+  "removeGradient": { "message": "हटाएँ" },
+  "iconNote": { "message": "टूलबार का आइकन बदलता है। एक्सटेंशन पेज पर यह सुनहरा ही रहता है।" },
+  "prevMonth": { "message": "पिछला महीना" },
+  "nextMonth": { "message": "अगला महीना" }
 }

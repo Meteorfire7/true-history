@@ -409,5 +409,20 @@
   },
   "checkFailed": {
     "message": "Échec de la vérification. Réessayez plus tard."
-  }
+  },
+  "saved": { "message": "Enregistrées" },
+  "saveColor": { "message": "Enregistrer cette couleur" },
+  "deleteSaved": { "message": "Supprimer la couleur enregistrée" },
+  "confirmSaved": { "message": "Supprimer cette couleur enregistrée ?" },
+  "secIcon": { "message": "Icône de la barre" },
+  "iconGold": { "message": "Or" },
+  "iconWhite": { "message": "Blanche" },
+  "iconBlack": { "message": "Noire" },
+  "iconPicture": { "message": "Image" },
+  "iconColor1": { "message": "Couleur 1" },
+  "iconColor2": { "message": "Couleur 2 (dégradé)" },
+  "removeGradient": { "message": "Retirer" },
+  "iconNote": { "message": "Change l’icône dans la barre d’outils. Sur la page des extensions, elle reste dorée." },
+  "prevMonth": { "message": "Mois précédent" },
+  "nextMonth": { "message": "Mois suivant" }
 }

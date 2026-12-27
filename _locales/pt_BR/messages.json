@@ -409,5 +409,20 @@
   },
   "checkFailed": {
     "message": "Falha na verificação. Tente mais tarde."
-  }
+  },
+  "saved": { "message": "Salvas" },
+  "saveColor": { "message": "Salvar esta cor" },
+  "deleteSaved": { "message": "Excluir cor salva" },
+  "confirmSaved": { "message": "Excluir esta cor salva?" },
+  "secIcon": { "message": "Ícone na barra" },
+  "iconGold": { "message": "Ouro" },
+  "iconWhite": { "message": "Branco" },
+  "iconBlack": { "message": "Preto" },
+  "iconPicture": { "message": "Imagem" },
+  "iconColor1": { "message": "Cor 1" },
+  "iconColor2": { "message": "Cor 2 (degradê)" },
+  "removeGradient": { "message": "Remover" },
+  "iconNote": { "message": "Muda o ícone na barra de ferramentas. Na página de extensões ele continua dourado." },
+  "prevMonth": { "message": "Mês anterior" },
+  "nextMonth": { "message": "Próximo mês" }
 }

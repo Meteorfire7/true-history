@@ -409,5 +409,20 @@
   },
   "checkFailed": {
     "message": "Prüfung fehlgeschlagen. Später erneut versuchen."
-  }
+  },
+  "saved": { "message": "Gespeichert" },
+  "saveColor": { "message": "Diese Farbe speichern" },
+  "deleteSaved": { "message": "Gespeicherte Farbe löschen" },
+  "confirmSaved": { "message": "Diese gespeicherte Farbe löschen?" },
+  "secIcon": { "message": "Symbol in der Leiste" },
+  "iconGold": { "message": "Gold" },
+  "iconWhite": { "message": "Weiß" },
+  "iconBlack": { "message": "Schwarz" },
+  "iconPicture": { "message": "Bild" },
+  "iconColor1": { "message": "Farbe 1" },
+  "iconColor2": { "message": "Farbe 2 (Verlauf)" },
+  "removeGradient": { "message": "Entfernen" },
+  "iconNote": { "message": "Ändert das Symbol in der Symbolleiste. Auf der Erweiterungsseite bleibt es golden." },
+  "prevMonth": { "message": "Voriger Monat" },
+  "nextMonth": { "message": "Nächster Monat" }
 }

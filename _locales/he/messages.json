@@ -409,5 +409,20 @@
   },
   "checkFailed": {
     "message": "הבדיקה נכשלה. אפשר לנסות שוב מאוחר יותר."
-  }
+  },
+  "saved": { "message": "שמורים" },
+  "saveColor": { "message": "שמירת הצבע" },
+  "deleteSaved": { "message": "מחיקת צבע שמור" },
+  "confirmSaved": { "message": "למחוק את הצבע השמור?" },
+  "secIcon": { "message": "סמל בסרגל הכלים" },
+  "iconGold": { "message": "זהב" },
+  "iconWhite": { "message": "לבן" },
+  "iconBlack": { "message": "שחור" },
+  "iconPicture": { "message": "תמונה" },
+  "iconColor1": { "message": "צבע 1" },
+  "iconColor2": { "message": "צבע 2 (מעבר צבעים)" },
+  "removeGradient": { "message": "הסרה" },
+  "iconNote": { "message": "משנה את הסמל בסרגל הכלים. בדף התוספים הוא נשאר זהב." },
+  "prevMonth": { "message": "החודש הקודם" },
+  "nextMonth": { "message": "החודש הבא" }
 }

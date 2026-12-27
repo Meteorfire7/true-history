@@ -409,5 +409,20 @@
   },
   "checkFailed": {
     "message": "確認できませんでした。後でもう一度お試しください。"
-  }
+  },
+  "saved": { "message": "保存した色" },
+  "saveColor": { "message": "この色を保存" },
+  "deleteSaved": { "message": "保存した色を削除" },
+  "confirmSaved": { "message": "この保存した色を削除しますか？" },
+  "secIcon": { "message": "ツールバーのアイコン" },
+  "iconGold": { "message": "ゴールド" },
+  "iconWhite": { "message": "白" },
+  "iconBlack": { "message": "黒" },
+  "iconPicture": { "message": "画像" },
+  "iconColor1": { "message": "色 1" },
+  "iconColor2": { "message": "色 2（グラデーション）" },
+  "removeGradient": { "message": "解除" },
+  "iconNote": { "message": "ツールバーのアイコンを変更します。拡張機能のページではゴールドのままです。" },
+  "prevMonth": { "message": "前の月" },
+  "nextMonth": { "message": "次の月" }
 }

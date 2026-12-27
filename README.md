@@ -3,7 +3,7 @@
 <img src="docs/banner.png" alt="True History: your history, in time order. No groups." width="100%">
 
 <p>
-<a href="CHANGELOG.md"><img src="docs/pills/version.png" alt="Version 1.2.0" height="36"></a>
+<a href="CHANGELOG.md"><img src="docs/pills/version.png" alt="Version 1.3.0" height="36"></a>
 <a href="LICENSE"><img src="docs/pills/license.png" alt="License GPL-3.0" height="36"></a>
 <a href="#install"><img src="docs/pills/chrome.png" alt="Chrome 123 or newer" height="36"></a>
 <a href="#languages"><img src="docs/pills/languages.png" alt="18 languages" height="36"></a>
@@ -33,13 +33,15 @@ Chrome's history button opens a grouped view. True History opens the plain list 
 - **Time order.** Never grouped by site.
 - **Repeated visits** on the same day become one row, with first time, last time and count.
 - **Older days are collapsed.** Today is fully open; everything else stays one click away.
-- **Jump** to a day or a range of days.
+- **Jump** to a day or a range of days, on a calendar in your language and theme.
 - **Search** by title or address.
 - **Local files** are marked apart from websites.
 - **Warnings** for unencrypted and look-alike addresses.
 - **Trash** that keeps items for 48 hours, or immediate deletion, with one button on each row.
 - **Multiple selection**, with `Shift` for a range.
 - **Three spacings:** cards, comfortable, or compact.
+- **Your own toolbar icon:** ready colors, your own color or gradient, or a picture.
+- **Saved colors** to reuse with one click.
 - **Animations** that turn off by themselves when the system asks for less motion or the battery is low.
 
 <details>
@@ -56,7 +58,7 @@ Chrome's history button opens a grouped view. True History opens the plain list 
 
 ## Themes
 
-Light, dark or like your system. Ready themes, **your own colors**, or **your own background picture**.
+Light, dark or like your system. Ready themes, **your own colors** (that you can save), or **your own background picture**.
 
 <p align="center">
   <img src="docs/themes/ocean.png" alt="Ocean theme" width="19%">
@@ -148,8 +150,8 @@ When you install it, Chrome warns that it can read and change your browsing hist
 | `history` | Read and delete your history |
 | `sidePanel` | Show the list on the side |
 | `favicon` | Show site icons already stored by Chrome |
-| `storage` | Keep your settings and the trash |
-| `alarms` | Empty expired trash items |
+| `storage` | Keep your settings, saved colors and the trash |
+| `alarms` | Empty expired trash items, look for newer files in the install folder |
 
 </details>
 

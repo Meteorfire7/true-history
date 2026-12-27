@@ -409,5 +409,20 @@
   },
   "checkFailed": {
     "message": "Nie udało się sprawdzić. Spróbuj później."
-  }
+  },
+  "saved": { "message": "Zapisane" },
+  "saveColor": { "message": "Zapisz ten kolor" },
+  "deleteSaved": { "message": "Usuń zapisany kolor" },
+  "confirmSaved": { "message": "Usunąć ten zapisany kolor?" },
+  "secIcon": { "message": "Ikona na pasku" },
+  "iconGold": { "message": "Złota" },
+  "iconWhite": { "message": "Biała" },
+  "iconBlack": { "message": "Czarna" },
+  "iconPicture": { "message": "Obraz" },
+  "iconColor1": { "message": "Kolor 1" },
+  "iconColor2": { "message": "Kolor 2 (gradient)" },
+  "removeGradient": { "message": "Usuń" },
+  "iconNote": { "message": "Zmienia ikonę na pasku narzędzi. Na stronie rozszerzeń pozostaje złota." },
+  "prevMonth": { "message": "Poprzedni miesiąc" },
+  "nextMonth": { "message": "Następny miesiąc" }
 }

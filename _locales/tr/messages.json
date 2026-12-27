@@ -409,5 +409,20 @@
   },
   "checkFailed": {
     "message": "Denetlenemedi. Daha sonra tekrar deneyin."
-  }
+  },
+  "saved": { "message": "Kaydedilenler" },
+  "saveColor": { "message": "Bu rengi kaydet" },
+  "deleteSaved": { "message": "Kayıtlı rengi sil" },
+  "confirmSaved": { "message": "Bu kayıtlı renk silinsin mi?" },
+  "secIcon": { "message": "Araç çubuğu simgesi" },
+  "iconGold": { "message": "Altın" },
+  "iconWhite": { "message": "Beyaz" },
+  "iconBlack": { "message": "Siyah" },
+  "iconPicture": { "message": "Görsel" },
+  "iconColor1": { "message": "Renk 1" },
+  "iconColor2": { "message": "Renk 2 (geçişli)" },
+  "removeGradient": { "message": "Kaldır" },
+  "iconNote": { "message": "Araç çubuğundaki simgeyi değiştirir. Uzantılar sayfasında altın rengi kalır." },
+  "prevMonth": { "message": "Önceki ay" },
+  "nextMonth": { "message": "Sonraki ay" }
 }

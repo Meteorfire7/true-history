@@ -9,7 +9,9 @@ import { VisitIndex } from '../history/visit-index.js';
 import { setLanguage, t, translate } from '../i18n/i18n.js';
 import { applyLook } from '../look/apply.js';
 import { sanitize } from '../settings/schema.js';
-import { cachedSettings, loadSettings, onSettingsChanged, saveImage, saveSettings } from '../settings/store.js';
+import {
+  cachedSettings, loadIconImage, loadSettings, onSettingsChanged, saveIconImage, saveImage, saveSettings,
+} from '../settings/store.js';
 import { confirmAction } from '../ui/confirm.js';
 import { createDateFilter } from '../ui/date-filter.js';
 import { createList } from '../ui/list.js';
@@ -27,6 +29,7 @@ const REDRAW_EVERY = 250;
 const state = {
   settings: cachedSettings(),
   image: '',
+  iconImage: '',
   trash: [],
   hidden: new Set(),
   horizon: Infinity,
@@ -54,7 +57,7 @@ const list = createList($('list'), {
 });
 const dates = createDateFilter(() => reload());
 const trash = createTrashSheet(() => state.trash);
-const sheet = createSettingsSheet({ current: () => state, change: changeSettings, changeImage });
+const sheet = createSettingsSheet({ current: () => state, change: changeSettings, changeImage, changeIconImage });
 
 const isFiltering = () => Boolean($('search').value.trim() || dates.range);
 
@@ -148,9 +151,16 @@ async function changeImage(image) {
   sheet.sync();
 }
 
+async function changeIconImage(picture) {
+  await saveIconImage(picture);
+  state.iconImage = picture;
+  sheet.sync();
+}
+
 async function translateAll() {
   await setLanguage(state.settings.language);
   translate();
+  dates.refresh();
   list.reset();
   selection.update();
   trash.sync();
@@ -253,6 +263,7 @@ chrome.runtime.onMessage.addListener((message, sender) => {
 chrome.storage.onChanged.addListener(changes => {
   if (changes.trash) setTrash(changes.trash.newValue);
   if (changes.update) showUpdate();
+  if (changes.iconImage) loadIconImage().then(picture => { state.iconImage = picture; sheet.sync(); });
 });
 onSettingsChanged(async change => {
   const before = state.settings;
@@ -260,18 +271,27 @@ onSettingsChanged(async change => {
   applyLook(state.settings, state.image);
   await refresh(before);
 });
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyLook(state.settings, state.image));
+const darkSystem = matchMedia('(prefers-color-scheme: dark)');
+/** The toolbar follows the system, and only a page can ask what it is. */
+function noteSystemTheme() {
+  const iconDark = darkSystem.matches;
+  if (state.settings.iconDark !== iconDark) changeSettings({ iconDark }, true);
+}
+darkSystem.addEventListener('change', () => { applyLook(state.settings, state.image); noteSystemTheme(); });
 new IntersectionObserver(seen => { if (seen[0].isIntersecting && state.truncated) growBudget(); },
   { rootMargin: '0% 0% 100% 0%' }).observe($('end'));
 
 async function start() {
   applyLook(state.settings, state.image);
-  const [{ settings, image }, stored] = await Promise.all([loadSettings(), chrome.storage.local.get('trash')]);
+  const [{ settings, image }, stored, iconImage] = await Promise.all(
+    [loadSettings(), chrome.storage.local.get('trash'), loadIconImage()]);
+  state.iconImage = iconImage;
   state.settings = settings;
   state.image = image;
   applyLook(settings, image);
   setTrash(stored.trash);
   await translateAll();
+  noteSystemTheme();
   await actions.purgeExpired().catch(console.error);
   await reload();
 }

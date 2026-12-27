@@ -409,5 +409,20 @@
   },
   "checkFailed": {
     "message": "Check failed. Try again later."
-  }
+  },
+  "saved": { "message": "Saved" },
+  "saveColor": { "message": "Save this color" },
+  "deleteSaved": { "message": "Delete saved color" },
+  "confirmSaved": { "message": "Delete this saved color?" },
+  "secIcon": { "message": "Toolbar icon" },
+  "iconGold": { "message": "Gold" },
+  "iconWhite": { "message": "White" },
+  "iconBlack": { "message": "Black" },
+  "iconPicture": { "message": "Image" },
+  "iconColor1": { "message": "Color 1" },
+  "iconColor2": { "message": "Color 2 (gradient)" },
+  "removeGradient": { "message": "Remove" },
+  "iconNote": { "message": "Changes the icon in the toolbar. On the Extensions page it stays gold." },
+  "prevMonth": { "message": "Previous month" },
+  "nextMonth": { "message": "Next month" }
 }

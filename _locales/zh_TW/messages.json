@@ -409,5 +409,20 @@
   },
   "checkFailed": {
     "message": "檢查失敗，請稍後再試。"
-  }
+  },
+  "saved": { "message": "已儲存" },
+  "saveColor": { "message": "儲存這個顏色" },
+  "deleteSaved": { "message": "刪除已儲存的顏色" },
+  "confirmSaved": { "message": "要刪除這個已儲存的顏色嗎？" },
+  "secIcon": { "message": "工具列圖示" },
+  "iconGold": { "message": "金色" },
+  "iconWhite": { "message": "白色" },
+  "iconBlack": { "message": "黑色" },
+  "iconPicture": { "message": "圖片" },
+  "iconColor1": { "message": "顏色 1" },
+  "iconColor2": { "message": "顏色 2（漸層）" },
+  "removeGradient": { "message": "移除" },
+  "iconNote": { "message": "變更工具列中的圖示。在擴充功能頁面上仍為金色。" },
+  "prevMonth": { "message": "上個月" },
+  "nextMonth": { "message": "下個月" }
 }

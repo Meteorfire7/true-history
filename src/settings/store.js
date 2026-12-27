@@ -37,6 +37,9 @@ export function saveSettings(patch) {
 
 export const saveImage = image => chrome.storage.local.set({ image });
 
+export const loadIconImage = async () => validImage((await chrome.storage.local.get('iconImage')).iconImage);
+export const saveIconImage = iconImage => chrome.storage.local.set({ iconImage });
+
 /** Calls back when another window or the worker changes settings or image. */
 export function onSettingsChanged(callback) {
   chrome.storage.onChanged.addListener((changes, area) => {

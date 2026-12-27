@@ -409,5 +409,20 @@
   },
   "checkFailed": {
     "message": "Gagal memeriksa. Coba lagi nanti."
-  }
+  },
+  "saved": { "message": "Tersimpan" },
+  "saveColor": { "message": "Simpan warna ini" },
+  "deleteSaved": { "message": "Hapus warna tersimpan" },
+  "confirmSaved": { "message": "Hapus warna tersimpan ini?" },
+  "secIcon": { "message": "Ikon toolbar" },
+  "iconGold": { "message": "Emas" },
+  "iconWhite": { "message": "Putih" },
+  "iconBlack": { "message": "Hitam" },
+  "iconPicture": { "message": "Gambar" },
+  "iconColor1": { "message": "Warna 1" },
+  "iconColor2": { "message": "Warna 2 (gradasi)" },
+  "removeGradient": { "message": "Buang" },
+  "iconNote": { "message": "Mengubah ikon di toolbar. Di halaman Ekstensi tetap emas." },
+  "prevMonth": { "message": "Bulan sebelumnya" },
+  "nextMonth": { "message": "Bulan berikutnya" }
 }

@@ -409,5 +409,20 @@
   },
   "checkFailed": {
     "message": "확인하지 못했습니다. 나중에 다시 시도하세요."
-  }
+  },
+  "saved": { "message": "저장한 색상" },
+  "saveColor": { "message": "이 색상 저장" },
+  "deleteSaved": { "message": "저장한 색상 삭제" },
+  "confirmSaved": { "message": "저장한 이 색상을 삭제할까요?" },
+  "secIcon": { "message": "툴바 아이콘" },
+  "iconGold": { "message": "골드" },
+  "iconWhite": { "message": "흰색" },
+  "iconBlack": { "message": "검정" },
+  "iconPicture": { "message": "이미지" },
+  "iconColor1": { "message": "색상 1" },
+  "iconColor2": { "message": "색상 2(그라데이션)" },
+  "removeGradient": { "message": "제거" },
+  "iconNote": { "message": "툴바의 아이콘을 바꿉니다. 확장 프로그램 페이지에서는 골드로 유지됩니다." },
+  "prevMonth": { "message": "이전 달" },
+  "nextMonth": { "message": "다음 달" }
 }

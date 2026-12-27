@@ -37,10 +37,11 @@
     <button type="button" id="trashSelected" class="pill primary" data-i18n="moveToTrash"></button>
   </div>
   <div id="datebar" hidden>
-    <label><span data-i18n="from"></span><input type="date" id="dateFrom"></label>
-    <label><span data-i18n="to"></span><input type="date" id="dateTo"></label>
+    <span data-i18n="from"></span><button type="button" class="date-field" id="dateFrom" aria-expanded="false" aria-haspopup="grid"></button>
+    <span data-i18n="to"></span><button type="button" class="date-field" id="dateTo" aria-expanded="false" aria-haspopup="grid"></button>
     <button type="button" id="dateClear" class="btn" data-i18n-label="clear"><i class="icon icon-x"></i></button>
   </div>
+  <div id="calendar" hidden></div>
   <div id="update" hidden>
     <i class="icon icon-update"></i>
     <a id="updateLink" target="_blank" rel="noopener noreferrer"></a>
@@ -116,9 +117,23 @@
       <div id="area" dir="ltr" tabindex="0" data-i18n-label="customColor"><i id="knob"></i></div>
       <input id="hue" dir="ltr" type="range" min="0" max="359" data-i18n-label="hue">
       <div class="hex-line"><input id="hex" dir="ltr" maxlength="7" spellcheck="false" autocomplete="off" aria-label="HEX"><button type="button" class="pill" id="dropper" data-i18n="dropper"></button></div>
+      <div id="saved"></div>
       <div class="actions"><button type="button" class="pill" id="pickerCancel" data-i18n="cancel"></button><button type="button" class="pill primary" id="pickerSave" data-i18n="save"></button></div>
     </div>
     <p class="note warn" id="contrastNote" data-i18n="contrastNote" hidden></p>
+  </div>
+  <h3 data-i18n="secIcon"></h3>
+  <div class="group" id="iconGroup">
+    <div class="line preview"><canvas id="iconPreview" width="128" height="128" aria-hidden="true"></canvas><button type="button" class="reset" data-reset="iconStyle" data-i18n="byDefault"></button></div>
+    <div class="line"><div class="chips"><label><input type="radio" name="iconStyle" value="gold"><span data-i18n="iconGold"></span></label><label><input type="radio" name="iconStyle" value="chrome"><span>Chrome</span></label><label><input type="radio" name="iconStyle" value="white"><span data-i18n="iconWhite"></span></label><label><input type="radio" name="iconStyle" value="black"><span data-i18n="iconBlack"></span></label><label><input type="radio" name="iconStyle" value="custom"><span data-i18n="custom"></span></label><label><input type="radio" name="iconStyle" value="image"><span data-i18n="iconPicture"></span></label></div></div>
+    <div id="iconCustom" hidden>
+      <div class="color-row"><span data-i18n="iconColor1"></span><button type="button" class="swatch" data-key="iconColor1" data-i18n-label="iconColor1"></button></div>
+      <div class="color-row"><span data-i18n="iconColor2"></span><button type="button" class="reset" data-reset="iconColor2" data-i18n="removeGradient"></button><button type="button" class="swatch" data-key="iconColor2" data-i18n-label="iconColor2"></button></div>
+    </div>
+    <div class="line" id="iconImageRow" hidden><button type="button" class="pill primary" id="chooseIcon" data-i18n="chooseImage"></button></div>
+    <input type="file" id="iconFile" accept="image/png,image/jpeg,image/webp,image/gif,image/avif,image/bmp" hidden>
+    <p class="note warn" id="iconError" role="alert"></p>
+    <p class="note" data-i18n="iconNote"></p>
   </div>
   <h3 data-i18n="secImage"></h3>
   <div class="group">

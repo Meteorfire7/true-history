@@ -11,6 +11,7 @@ import { toggleSheet } from './sheets.js';
 /** @param {() => import('../history/trash.js').TrashItem[]} current */
 export function createTrashSheet(current) {
   const sheet = $('trash');
+  let known = null;
 
   function line(item) {
     const name = displayName(item.url, item.title);
@@ -32,7 +33,15 @@ export function createTrashSheet(current) {
 
   function sync() {
     const items = current();
-    $('trashButton').dataset.count = items.length > 9 ? '9+' : String(items.length || '');
+    const button = $('trashButton');
+    button.dataset.count = items.length > 9 ? '9+' : String(items.length || '');
+    // Something just went in: the icon swallows it. Not for what was there already.
+    if (known !== null && items.length > known) {
+      button.classList.remove('gulp');
+      button.offsetWidth; // lets the animation start again
+      button.classList.add('gulp');
+    }
+    known = items.length;
     if (!sheet.open) return;
     $('trashList').replaceChildren(...items.map(line));
     $('trashEmpty').hidden = items.length > 0;

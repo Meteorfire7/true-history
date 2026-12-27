@@ -6,11 +6,21 @@
 .icon-dots { --icon: url(../../icons/ui/dots-vertical.svg); }
 .icon-file { --icon: url(../../icons/ui/file.svg); }
 .icon-html { --icon: url(../../icons/ui/file-type-html.svg); }
-.icon-trash { --icon: url(../../icons/ui/trash.svg); }
-.icon-calendar { --icon: url(../../icons/ui/calendar.svg); }
+/* Two layers, so one part can move on its own: the lid, the calendar rings. */
+.icon-trash, .icon-calendar { position: relative; background: none; mask: none; }
+:is(.icon-trash, .icon-calendar)::before, :is(.icon-trash, .icon-calendar)::after { content: ""; position: absolute; inset: 0; background: currentColor; mask: var(--icon) center / contain no-repeat; }
+.icon-trash::before { --icon: url(../../icons/ui/trash-body.svg); }
+.icon-trash::after { --icon: url(../../icons/ui/trash-lid.svg); }
+.icon-calendar::before { --icon: url(../../icons/ui/calendar-body.svg); }
+.icon-calendar::after { --icon: url(../../icons/ui/calendar-rings.svg); }
 .icon-chevron { --icon: url(../../icons/ui/chevron-right.svg); }
 .icon-restore { --icon: url(../../icons/ui/arrow-back-up.svg); }
 .icon-update { --icon: url(../../icons/ui/arrow-up-circle.svg); }
 /* "Back" points the other way when reading right to left. */
-:root[dir="rtl"] .icon-restore { scale: -1 1; }
+:root[dir="rtl"] .icon-restore { transform: scaleX(-1); }
+.icon-back { rotate: 180deg; }
+.icon-back { --icon: url(../../icons/ui/chevron-right.svg); }
+.icon-next { --icon: url(../../icons/ui/chevron-right.svg); }
+:root[dir="rtl"] :is(.icon-back, .icon-next) { transform: scaleX(-1); }
 .icon-html, .icon-file { color: var(--accent); }
+.icon-plus { --icon: url(../../icons/ui/plus.svg); }

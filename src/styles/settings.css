@@ -90,3 +90,25 @@ output { margin-inline-start: auto; color: var(--muted); font-variant-numeric: t
   .badge { padding-block: 0.35em; }
   .chips span { display: block; align-content: center; padding-block: calc(0.25rem + 0.35em); }
 }
+
+/* The sliding highlight of a choice (see ui/pill.js). */
+.chips { position: relative; isolation: isolate; }
+.chips.placed::before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; width: var(--w); height: var(--h); translate: var(--x) var(--y); border-radius: 2rem; background: var(--accent); }
+.chips.placed input:checked + span { background: transparent; border-color: transparent; }
+
+/* Saved colors inside the picker. */
+#saved { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; }
+.saved-name { flex-basis: 100%; color: var(--muted); font-size: 0.75rem; }
+.saved-chip { position: relative; display: flex; }
+.drop { position: absolute; top: -0.4rem; inset-inline-end: -0.4rem; display: grid; place-items: center; width: 0.95rem; height: 0.95rem; padding: 0; border: 0; border-radius: 50%; background: var(--text); color: var(--card); opacity: 0; }
+.drop .icon { width: 0.65rem; height: 0.65rem; }
+.saved-chip:hover .drop, .saved-chip:focus-within .drop { opacity: 1; }
+@media (hover: none) { .drop { opacity: 1; } }
+.swatch.add { display: grid; place-items: center; border-style: dashed; background: none; color: var(--muted); }
+.color-row .swatch.add::after { content: ""; width: 0.9rem; height: 0.9rem; background: currentColor; mask: url(../../icons/ui/plus.svg) center / contain no-repeat; }
+.swatch.add:disabled { opacity: 0.35; cursor: default; }
+
+/* Toolbar icon. */
+.line.preview { justify-content: space-between; }
+#iconPreview { width: 3rem; height: 3rem; padding: 0.5rem; box-sizing: content-box; border-radius: 0.75rem; background: var(--bg); }
+#iconImageRow .pill { flex: 1; }

@@ -409,5 +409,20 @@
   },
   "checkFailed": {
     "message": "Controllo non riuscito. Riprova più tardi."
-  }
+  },
+  "saved": { "message": "Salvati" },
+  "saveColor": { "message": "Aggiungi ai salvati" },
+  "deleteSaved": { "message": "Elimina colore salvato" },
+  "confirmSaved": { "message": "Eliminare questo colore salvato?" },
+  "secIcon": { "message": "Icona nella barra" },
+  "iconGold": { "message": "Oro" },
+  "iconWhite": { "message": "Bianca" },
+  "iconBlack": { "message": "Nera" },
+  "iconPicture": { "message": "Immagine" },
+  "iconColor1": { "message": "Colore 1" },
+  "iconColor2": { "message": "Colore 2 (sfumatura)" },
+  "removeGradient": { "message": "Togli" },
+  "iconNote": { "message": "Cambia l’icona nella barra degli strumenti. Nella pagina delle estensioni resta oro." },
+  "prevMonth": { "message": "Mese precedente" },
+  "nextMonth": { "message": "Mese successivo" }
 }

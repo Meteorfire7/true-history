@@ -1,6 +1,8 @@
 """End to end checks of the panel: python3 tests/e2e.py"""
 import sys, time
-from browser import start
+from datetime import date, timedelta
+from pathlib import Path
+from browser import ROOT, start
 
 context, worker, url, stop = start()
 errors, failed = [], []
@@ -48,8 +50,10 @@ check('search opens everything', rows(a) >= 1 and a.locator('.show-more:visible'
 a.click('#clear'); time.sleep(.8)
 
 a.click('#dateButton')
-from datetime import date, timedelta
-a.fill('#dateFrom', str(date.today() - timedelta(days=45))); time.sleep(1)
+day = date.today() - timedelta(days=45)
+for _ in range((date.today().year - day.year) * 12 + date.today().month - day.month):
+    a.click('#calendar .month-bar .btn >> nth=0')
+a.click(f'#calendar [data-day="{day}"]'); time.sleep(1)
 check('jump to a date', rows(a) == 0 and a.locator('section.month').count() == 1 or rows(a) == 7, rows(a))
 a.screenshot(path='/tmp/date.png')
 a.click('#dateClear'); time.sleep(1)
@@ -116,9 +120,9 @@ a.click('#resetLook'); pause()
 a.check('input[name=updateCheck]'); time.sleep(3)
 check('update check on, no newer release stays quiet', a.is_hidden('#update'))
 a.click('#closeSettings')
-worker.evaluate("chrome.storage.local.set({update:{version:'1.3.0',url:'https://github.com/Meteorfire7/true-history/releases/tag/v1.3.0'}})")
+worker.evaluate("chrome.storage.local.set({update:{version:'1.4.0',url:'https://github.com/Meteorfire7/true-history/releases/tag/v1.4.0'}})")
 pause()
-check('update banner', a.is_visible('#update') and '1.3.0' in a.inner_text('#update'))
+check('update banner', a.is_visible('#update') and '1.4.0' in a.inner_text('#update'))
 badge = lambda: worker.evaluate('chrome.action.getBadgeText({})')
 check('! on the icon', badge() == '!', repr(badge()))
 worker.evaluate("chrome.storage.local.set({update:{version:'9.0.0',url:'https://evil.example/'}})"); pause()
@@ -137,6 +141,77 @@ check('Esc closes it', not a.is_visible('#trash'))
 a.locator('.row').first.hover(); a.locator('.row .quick').first.click(); pause(); time.sleep(.5)
 check('trash off: quick delete asks', a.is_visible('#confirm'))
 a.click('#confirmNo')
+
+# Saved colors.
+a.click('#settingsButton'); pause()
+a.check('input[name=trashHours][value="48"]', force=True)
+saved = lambda: worker.evaluate("async () => (await chrome.storage.local.get('settings')).settings.saved")
+a.click('.swatch[data-key=cBg]'); a.fill('#hex', '#123456'); pause()
+a.click('#saved .swatch.add'); pause()
+check('save a color', saved() == ['#123456'], saved())
+check('no duplicates', a.is_disabled('#saved .swatch.add'))
+a.click('#pickerSave'); a.click('.swatch[data-key=cCard]'); pause()
+a.click('#saved .saved-chip .swatch'); pause()
+check('a saved color is reused', a.input_value('#hex') == '#123456' and worker.evaluate(
+    "async () => (await chrome.storage.local.get('settings')).settings.cCard") == '#123456')
+a.click('#resetLook'); pause()
+check('reset keeps saved colors', saved() == ['#123456'])
+a.click('.swatch[data-key=cBg]'); pause()
+a.hover('#saved .saved-chip'); a.click('#saved .drop'); pause()
+check('delete asks first', a.is_visible('#confirm'))
+a.keyboard.press('Escape'); pause()
+check('Esc keeps the sheet and the color', a.is_visible('#settings') and saved() == ['#123456'])
+a.hover('#saved .saved-chip'); a.click('#saved .drop'); a.click('#confirmYes'); pause()
+check('confirmed delete', saved() == [], saved())
+a.click('#pickerCancel'); pause()
+
+# Sliding highlight of a choice.
+place = lambda: a.evaluate("() => { const g = document.querySelector('input[name=density]').closest('.chips');"
+    "const l = g.querySelector(':checked').parentElement; const s = getComputedStyle(g, '::before');"
+    "return [g.classList.contains('placed'), Math.abs(parseFloat(s.width) - l.offsetWidth) < 1,"
+    " Math.abs(parseFloat(s.translate) - l.offsetLeft) < 1] }")
+a.check('input[name=density][value=compact]', force=True); pause()
+check('highlight sits on the choice', all(place()), place())
+
+# Toolbar icon.
+def pixels():
+    return a.evaluate("() => { const c = document.getElementById('iconPreview'); const d = c.getContext('2d').getImageData(0,0,128,128).data;"
+                      "const at = y => { for (let x = 0; x < 128; x++) { const i = (y*128+x)*4; if (d[i+3] === 255) return [d[i], d[i+1], d[i+2]] } };"
+                      "return [at(12), at(115)] }")
+a.check('input[name=iconStyle][value=white]', force=True); pause()
+check('white icon', pixels() == [[255, 255, 255], [255, 255, 255]], pixels())
+a.check('input[name=iconStyle][value=custom]', force=True); pause()
+top, bottom = pixels(); check('custom solid', top == bottom, (top, bottom))
+a.click('.swatch[data-key=iconColor2]'); pause()
+top, bottom = pixels(); check('gradient', top != bottom, (top, bottom))
+a.click('#saved .swatch.add'); pause()
+check('a gradient can be saved', len(saved()) == 1 and ',' in saved()[0], saved())
+a.click('#pickerSave'); a.click('.swatch[data-key=cBg]'); pause()
+check('gradients only for the icon', a.locator('#saved .saved-chip').count() == 0)
+a.click('#pickerCancel'); pause()
+a.click('[data-reset=iconColor2]'); pause()
+top, bottom = pixels(); check('back to solid', top == bottom)
+with a.expect_file_chooser() as chooser:
+    a.click('input[name=iconStyle][value=image]', force=True)
+chooser.value.set_files(str(Path(ROOT) / 'docs/list.png')); time.sleep(1)
+check('own picture', worker.evaluate("async () => Boolean((await chrome.storage.local.get('iconImage')).iconImage)")
+      and a.is_visible('#iconImageRow'))
+a.click('#resetLook'); pause()
+check('reset brings gold back', a.is_checked('input[name=iconStyle][value=gold]') and not worker.evaluate(
+    "async () => (await chrome.storage.local.get('iconImage')).iconImage"))
+a.click('#closeSettings'); pause()
+
+# Calendar: keyboard and range.
+a.click('#dateButton'); pause()
+check('calendar opens on From', a.is_visible('#calendar') and a.get_attribute('#dateFrom', 'aria-expanded') == 'true')
+today = date.today()
+a.keyboard.press('ArrowRight')
+check('no future days', a.evaluate('document.activeElement.dataset.day') == str(today))
+a.keyboard.press('ArrowLeft'); a.keyboard.press('Enter'); time.sleep(1)
+check('keyboard picks a day', not a.is_visible('#calendar') and a.inner_text('#dateFrom') != '–')
+a.click('#dateTo'); a.keyboard.press('Escape'); pause()
+check('Esc closes only the calendar', not a.is_visible('#calendar') and a.is_visible('#datebar'))
+a.click('#dateClear'); time.sleep(.8)
 
 check('no errors in the console', not errors, errors[:5])
 stop()

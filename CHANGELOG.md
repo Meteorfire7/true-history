@@ -2,6 +2,17 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 1.3.0 - 2026-12-27
+
+### New
+- **Your own toolbar icon:** gold, Chrome gray, white, black, your colors (solid or gradient), or your own picture. The one on the Extensions page stays gold.
+- **Saved colors:** keep up to 12 colors and gradients in the color picker, reuse them with one click, delete them with a confirmation. "Reset appearance" keeps them.
+- **A calendar of its own** for "From" and "To", in your language and theme, usable with the keyboard.
+- **More animations:** the highlight slides from one choice to another, cards and buttons rise under the pointer, the color picker folds away, icons move (the trash lid opens, the gear turns).
+
+### Changed
+- If something else puts a newer version in the install folder (an update script, for example), the extension restarts with it once the panel is closed. It downloads nothing by itself.
+
 ## 1.2.0 - 2026-12-27
 
 ### New

@@ -409,5 +409,20 @@
   },
   "checkFailed": {
     "message": "Controleren mislukt. Probeer het later opnieuw."
-  }
+  },
+  "saved": { "message": "Opgeslagen" },
+  "saveColor": { "message": "Deze kleur opslaan" },
+  "deleteSaved": { "message": "Opgeslagen kleur verwijderen" },
+  "confirmSaved": { "message": "Deze opgeslagen kleur verwijderen?" },
+  "secIcon": { "message": "Werkbalkpictogram" },
+  "iconGold": { "message": "Goud" },
+  "iconWhite": { "message": "Wit" },
+  "iconBlack": { "message": "Zwart" },
+  "iconPicture": { "message": "Afbeelding" },
+  "iconColor1": { "message": "Kleur 1" },
+  "iconColor2": { "message": "Kleur 2 (verloop)" },
+  "removeGradient": { "message": "Weghalen" },
+  "iconNote": { "message": "Wijzigt het pictogram in de werkbalk. Op de extensiepagina blijft het goud." },
+  "prevMonth": { "message": "Vorige maand" },
+  "nextMonth": { "message": "Volgende maand" }
 }

@@ -9,11 +9,13 @@ const clamp = n => Math.min(1, Math.max(0, n));
 /**
  * @param {(key: string, hex: string, done: boolean) => void} onPick
  *   `done` is false while dragging (preview only)
+ * @param {() => void} onCancel
+ * @param {() => void} onShow called whenever the picker moves or changes color
  */
-export function createColorPicker(onPick, onCancel) {
+export function createColorPicker(onPick, onCancel, onShow) {
   const box = $('picker');
   const area = $('area');
-  const state = { key: '', h: 0, s: 0, v: 0, dragging: false };
+  const state = { key: '', hex: '', h: 0, s: 0, v: 0, dragging: false };
 
   function draw(keepText = false) {
     const hex = hsvToHex(state.h, state.s, state.v);
@@ -23,6 +25,7 @@ export function createColorPicker(onPick, onCancel) {
     });
     $('hue').value = String(Math.round(state.h));
     if (!keepText) $('hex').value = hex;
+    state.hex = hex;
     return hex;
   }
   const emit = (done, keepText) => onPick(state.key, draw(keepText), done);
@@ -74,19 +77,42 @@ export function createColorPicker(onPick, onCancel) {
   });
 
   let openRow = null;
-  const close = () => {
-    box.hidden = true;
+  let closing = null;
+
+  /** Grows or folds the picker, unless animations are off. */
+  function slide(opening) {
+    if (document.documentElement.dataset.motion !== 'on') return null;
+    const folded = { height: '0rem', opacity: 0, paddingBlock: '0rem' };
+    const open = { height: getComputedStyle(box).height, opacity: 1 };
+    box.style.overflow = 'hidden';
+    const animation = box.animate(opening ? [folded, open] : [open, folded],
+      { duration: 240, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+    animation.addEventListener('finish', () => { box.style.overflow = ''; });
+    return animation;
+  }
+
+  /** @param {boolean} [now] without the closing animation */
+  function close(now = false) {
     openRow?.classList.remove('picking');
-  };
-  $('pickerSave').addEventListener('click', close);
+    if (box.hidden || (closing && !now)) return;
+    closing?.cancel();
+    closing = now ? null : slide(false);
+    if (!closing) { box.hidden = true; return; }
+    closing.addEventListener('finish', () => { box.hidden = true; closing = null; });
+  }
+  $('pickerSave').addEventListener('click', () => close());
   $('pickerCancel').addEventListener('click', () => { close(); onCancel(); });
 
   return {
     close,
+    get key() { return box.hidden || closing ? '' : state.key; },
+    get hex() { return state.hex; },
+    /** Shows a color chosen elsewhere, e.g. a saved one. */
+    show(hex) { set(hex); draw(); },
     /** Opens under `row`, or closes if already open for the same setting. */
     toggle(key, current, row) {
-      if (!box.hidden && state.key === key) { close(); return false; }
-      close();
+      if (!box.hidden && !closing && state.key === key) { close(); return false; }
+      close(true);
       openRow = row;
       row.classList.add('picking');
       state.key = key;
@@ -94,7 +120,11 @@ export function createColorPicker(onPick, onCancel) {
       draw();
       row.after(box);
       box.hidden = false;
-      box.scrollIntoView({ block: 'nearest' });
+      onShow();
+      const animation = slide(true);
+      const reveal = () => box.scrollIntoView({ block: 'nearest', behavior: animation ? 'smooth' : 'auto' });
+      if (animation) animation.addEventListener('finish', reveal);
+      else reveal();
       return true;
     },
   };

@@ -77,7 +77,7 @@ h1 {{ margin: 0; width: fit-content; font-size: 3.7rem; line-height: 1.15; backg
 .pill {{ display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.9rem; border-radius: 2rem; background: #1d180e;
   border: 0.1rem solid #6b5520; font-weight: 700; font-size: 0.95rem; }}
 .pill svg {{ width: 1.25rem; height: 1.25rem; }}
-.privacy {{ display: flex; align-items: center; gap: 1.4rem; box-sizing: border-box; width: 44rem; padding: 1.2rem 1.6rem;
+.privacy {{ display: flex; align-items: center; gap: 1.4rem; box-sizing: border-box; width: 50rem; padding: 1.2rem 1.6rem;
   border-radius: 1rem; background: #14110a; border: 0.15rem solid {GOLD[2]}; }}
 .privacy svg {{ flex: none; width: 3.6rem; height: 3.6rem; }}
 .privacy b {{ display: block; font-size: 1.35rem; color: #fff; margin-bottom: 0.3rem; }}

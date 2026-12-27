@@ -394,5 +394,20 @@
   },
   "motionNote": {
     "message": "Automatique : désactivées si le système demande moins de mouvement ou si la batterie est faible."
+  },
+  "repeats": {
+    "message": "Afficher le nombre de visites"
+  },
+  "checkNow": {
+    "message": "Vérifier maintenant"
+  },
+  "checking": {
+    "message": "Vérification…"
+  },
+  "upToDate": {
+    "message": "Vous êtes à jour"
+  },
+  "checkFailed": {
+    "message": "Échec de la vérification. Réessayez plus tard."
   }
 }

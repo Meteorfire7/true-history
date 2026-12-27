@@ -3,7 +3,7 @@
 <img src="docs/banner.png" alt="True History: your history, in time order. No groups." width="100%">
 
 <p>
-<a href="CHANGELOG.md"><img src="docs/pills/version.png" alt="Version 1.1.0" height="36"></a>
+<a href="CHANGELOG.md"><img src="docs/pills/version.png" alt="Version 1.2.0" height="36"></a>
 <a href="LICENSE"><img src="docs/pills/license.png" alt="License GPL-3.0" height="36"></a>
 <a href="#install"><img src="docs/pills/chrome.png" alt="Chrome 123 or newer" height="36"></a>
 <a href="#languages"><img src="docs/pills/languages.png" alt="18 languages" height="36"></a>
@@ -37,9 +37,9 @@ Chrome's history button opens a grouped view. True History opens the plain list 
 - **Search** by title or address.
 - **Local files** are marked apart from websites.
 - **Warnings** for unencrypted and look-alike addresses.
-- **Trash** that keeps items for 48 hours, or immediate deletion.
+- **Trash** that keeps items for 48 hours, or immediate deletion, with one button on each row.
 - **Multiple selection**, with `Shift` for a range.
-- **Three spacings:** comfortable, compact, or cards.
+- **Three spacings:** cards, comfortable, or compact.
 - **Animations** that turn off by themselves when the system asks for less motion or the battery is low.
 
 <details>
@@ -128,7 +128,7 @@ More languages will be added.
 
 **True History collects nothing and tracks nothing.** No analytics, no ads, no account, no server of ours. Your history, settings, trash and background picture stay in your browser. (Chrome's own sync, if you turned it on, is between you and Google: the extension has no part in it.)
 
-**The one exception, in full:** "Check for new versions" is **off** by default. If you turn it on, once a day the extension asks GitHub for the latest version number. As with any web request, GitHub sees your IP address and browser; nothing about your history or settings is sent.
+**The one exception, in full:** "Check for new versions" is **off** by default. If you turn it on, once a day the extension asks GitHub for the latest version number. "Check now" asks the same thing once, only when you press it. As with any web request, GitHub sees your IP address and browser; nothing about your history or settings is sent.
 
 **Do not take our word for it:**
 

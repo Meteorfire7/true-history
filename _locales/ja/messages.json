@@ -394,5 +394,20 @@
   },
   "motionNote": {
     "message": "自動：システムが動きを減らす設定のときや、バッテリー残量が少ないときはオフになります。"
+  },
+  "repeats": {
+    "message": "訪問回数を表示"
+  },
+  "checkNow": {
+    "message": "今すぐ確認"
+  },
+  "checking": {
+    "message": "確認中…"
+  },
+  "upToDate": {
+    "message": "最新の状態です"
+  },
+  "checkFailed": {
+    "message": "確認できませんでした。後でもう一度お試しください。"
   }
 }

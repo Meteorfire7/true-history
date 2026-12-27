@@ -1,6 +1,7 @@
 /**
- * Optional check for a newer release on GitHub. Off unless the user turns it
- * on; it is the only network request the extension can make.
+ * Check for a newer release on GitHub. It runs daily only if the user turns it
+ * on, or once when they press "Check now"; it is the only network request the
+ * extension can make.
  */
 
 export const REPOSITORY = 'https://github.com/Meteorfire7/true-history';
@@ -15,18 +16,21 @@ export function isNewer(a, b) {
   return false;
 }
 
+/** @returns {Promise<{ status: 'newer' | 'latest' | 'failed', version?: string, url?: string }>} */
 export async function checkForUpdate() {
   try {
-    const response = await fetch(LATEST, { credentials: 'omit', referrerPolicy: 'no-referrer' });
-    if (!response.ok) return;
+    const response = await fetch(LATEST, { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' });
+    if (!response.ok) return { status: 'failed' };
     const release = await response.json();
     const version = /^v?(\d+\.\d+\.\d+)$/.exec(release.tag_name)?.[1];
-    const newer = version && isNewer(version, chrome.runtime.getManifest().version);
+    if (!version) return { status: 'failed' };
+    const newer = isNewer(version, chrome.runtime.getManifest().version);
     // The link is built here, never taken from the response.
-    await chrome.storage.local.set({
-      update: newer ? { version, url: `${REPOSITORY}/releases/tag/${release.tag_name}` } : null,
-    });
+    const update = newer ? { version, url: `${REPOSITORY}/releases/tag/${release.tag_name}` } : null;
+    await chrome.storage.local.set({ update });
+    return update ? { status: 'newer', ...update } : { status: 'latest' };
   } catch {
-    // Offline or GitHub unreachable: try again at the next alarm.
+    // Offline or GitHub unreachable.
+    return { status: 'failed' };
   }
 }

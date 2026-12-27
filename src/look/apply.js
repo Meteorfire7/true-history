@@ -78,7 +78,7 @@ export function applyLook(settings, image) {
   applyMotion();
   const root = document.documentElement;
   for (const key of ['theme', 'accent', 'density']) root.dataset[key] = settings[key];
-  for (const key of ['domain', 'time', 'warnings', 'blur']) root.dataset[key] = settings[key] ? 'on' : 'off';
+  for (const key of ['domain', 'time', 'repeats', 'warnings', 'blur']) root.dataset[key] = settings[key] ? 'on' : 'off';
   setVar('--alpha', `${settings.alpha}%`);
   applyColors(settings);
   applyImage(settings, image);

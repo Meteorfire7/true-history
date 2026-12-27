@@ -394,5 +394,20 @@
   },
   "motionNote": {
     "message": "Automatisch: aus, wenn das System weniger Bewegung verlangt oder der Akku fast leer ist."
+  },
+  "repeats": {
+    "message": "Anzahl der Besuche zeigen"
+  },
+  "checkNow": {
+    "message": "Jetzt prüfen"
+  },
+  "checking": {
+    "message": "Wird geprüft…"
+  },
+  "upToDate": {
+    "message": "Du bist auf dem neuesten Stand"
+  },
+  "checkFailed": {
+    "message": "Prüfung fehlgeschlagen. Später erneut versuchen."
   }
 }

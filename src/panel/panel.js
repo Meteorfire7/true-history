@@ -16,6 +16,7 @@ import { createList } from '../ui/list.js';
 import { createMenu } from '../ui/menu.js';
 import { createSelection } from '../ui/selection.js';
 import { createSettingsSheet } from '../ui/settings-sheet.js';
+import { closeSheets } from '../ui/sheets.js';
 import { createTrashSheet } from '../ui/trash-sheet.js';
 import { showUpdate } from '../ui/update-banner.js';
 
@@ -45,6 +46,10 @@ const list = createList($('list'), {
   onPick: (key, on, range) => selection.pick(key, on, range),
   onOpen: actions.openUrl,
   onMenu: openRowMenu,
+  onQuick: key => {
+    const entry = list.visible.find(row => row.key === key);
+    if (entry) remove([entry], false);
+  },
   onToggle: (key, open) => { toggled.set(key, open); draw(); },
 });
 const dates = createDateFilter(() => reload());
@@ -162,16 +167,11 @@ function setTrash(stored) {
 /* ---------- Actions ---------- */
 
 async function remove(entries, forever) {
-  if (forever || !state.settings.trashHours) {
-    if (!await confirmAction(t('confirmTitle'), t('confirmText'), t('delete'))) return;
-    selection.clear();
-    await list.leave(entries);
-    await actions.deleteNow(entries);
-  } else {
-    selection.clear();
-    await list.leave(entries);
-    await actions.moveToTrash(entries);
-  }
+  const permanent = forever || !state.settings.trashHours;
+  if (permanent && !await confirmAction(t('confirmTitle'), t('confirmText'), t('delete'))) return;
+  selection.drop(entries.map(entry => entry.key));
+  await list.leave(entries);
+  await (permanent ? actions.deleteNow : actions.moveToTrash)(entries);
 }
 
 function searchFor(text) {
@@ -213,15 +213,17 @@ $('clear').addEventListener('click', () => { searchFor(''); $('search').focus();
 $('unselect').addEventListener('click', () => selection.clear());
 $('trashSelected').addEventListener('click', () => remove(selection.entries, false));
 $('deleteSelected').addEventListener('click', () => remove(selection.entries, true));
-$('settingsButton').addEventListener('click', () => sheet.open());
+$('settingsButton').addEventListener('click', () => sheet.toggle());
 
 document.addEventListener('keydown', event => {
-  if (document.querySelector('dialog[open]')) return;
+  if ($('confirm').open) return;
+  const inSheet = event.target instanceof Element && event.target.closest('.sheet');
   if (event.key === 'Escape') {
     if (menu.isOpen) menu.close();
+    else if (closeSheets()) return;
     else if (selection.size) selection.clear();
     else if ($('search').value) searchFor('');
-  } else if (event.key === '/' && document.activeElement !== $('search')) {
+  } else if (event.key === '/' && !inSheet && document.activeElement !== $('search')) {
     event.preventDefault();
     $('search').focus();
   }

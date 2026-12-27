@@ -16,4 +16,10 @@ export async function showUpdate() {
   $('updateLink').textContent = t('updateAvailable', { version: update.version });
 }
 
+/** A manual check brings back a notice that was closed. */
+export function revealUpdate() {
+  dismissed = false;
+  return showUpdate();
+}
+
 $('updateClose').addEventListener('click', () => { dismissed = true; $('update').hidden = true; });

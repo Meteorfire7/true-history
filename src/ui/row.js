@@ -31,13 +31,14 @@ function linkContent(entry, name) {
         el('span', { className: 'title', dir: 'auto', textContent: name }),
         el('span', { className: 'meta' }, place,
           ...(risk ? [el('span', { className: 'warning', textContent: t(risk) })] : []))),
-      el('time', { title: entry.times.map(clock).join(', ') }, ...whenLines(entry).map(line => el('span', { textContent: line }))),
+      el('time', { title: entry.times.map(clock).join(', ') },
+        ...whenLines(entry).map((line, i) => el('span', { textContent: line, className: i ? 'times' : '' }))),
     ],
   };
 }
 
-/** @returns {{ node: HTMLElement, box: HTMLInputElement }} */
-export function createRow(entry, { settings, onPick, onOpen, onMenu }) {
+/** @returns {{ node: HTMLElement, box: HTMLInputElement, quick: HTMLButtonElement }} */
+export function createRow(entry, { settings, onPick, onOpen, onMenu, onQuick }) {
   const name = displayName(entry.url, entry.title);
   const { title, nodes } = linkContent(entry, name);
   const link = el('a', { title }, ...nodes);
@@ -58,7 +59,10 @@ export function createRow(entry, { settings, onPick, onOpen, onMenu }) {
   const dots = el('button', { type: 'button', className: 'btn', title: t('more'), ariaLabel: `${t('more')}: ${name}` }, icon('dots'));
   dots.addEventListener('click', event => { event.stopPropagation(); onMenu(dots, entry.key); });
 
-  const node = el('div', { className: 'row' }, link, box, dots);
+  const quick = el('button', { type: 'button', className: 'btn quick' }, icon('trash'));
+  quick.addEventListener('click', event => { event.stopPropagation(); onQuick(entry.key); });
+
+  const node = el('div', { className: 'row' }, link, box, quick, dots);
   node.addEventListener('contextmenu', event => { event.preventDefault(); onMenu(dots, entry.key); });
-  return { node, box };
+  return { node, box, quick };
 }

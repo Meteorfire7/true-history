@@ -394,5 +394,20 @@
   },
   "motionNote": {
     "message": "Otomatis: mati jika sistem meminta gerakan dikurangi atau baterai lemah."
+  },
+  "repeats": {
+    "message": "Tampilkan jumlah kunjungan"
+  },
+  "checkNow": {
+    "message": "Periksa sekarang"
+  },
+  "checking": {
+    "message": "Memeriksa…"
+  },
+  "upToDate": {
+    "message": "Sudah versi terbaru"
+  },
+  "checkFailed": {
+    "message": "Gagal memeriksa. Coba lagi nanti."
   }
 }

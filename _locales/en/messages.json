@@ -394,5 +394,20 @@
   },
   "motionNote": {
     "message": "Automatic: off when the system asks for less motion or the battery is low."
+  },
+  "repeats": {
+    "message": "Show repeat count"
+  },
+  "checkNow": {
+    "message": "Check now"
+  },
+  "checking": {
+    "message": "Checking…"
+  },
+  "upToDate": {
+    "message": "You are up to date"
+  },
+  "checkFailed": {
+    "message": "Check failed. Try again later."
   }
 }

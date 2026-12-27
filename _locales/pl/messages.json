@@ -394,5 +394,20 @@
   },
   "motionNote": {
     "message": "Automatycznie: wyłączone, gdy system ogranicza ruch lub bateria jest słaba."
+  },
+  "repeats": {
+    "message": "Pokazuj liczbę odwiedzin"
+  },
+  "checkNow": {
+    "message": "Sprawdź teraz"
+  },
+  "checking": {
+    "message": "Sprawdzanie…"
+  },
+  "upToDate": {
+    "message": "Masz najnowszą wersję"
+  },
+  "checkFailed": {
+    "message": "Nie udało się sprawdzić. Spróbuj później."
   }
 }

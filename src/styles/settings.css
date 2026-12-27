@@ -1,7 +1,7 @@
 /* Controls of the settings sheet. */
-h3 { margin: 1rem 0 0.4rem; font-size: 0.75rem; font-weight: 600; color: var(--accent); }
-.group { container-type: inline-size; padding: 0.25rem 0.75rem; border-radius: 0.75rem; background: var(--hover); }
-.line, .color-row, .slider { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; min-height: 2.5rem; padding: 0.35rem 0; }
+h3 { margin: 1.25rem 0 0.5rem; font-size: 0.75rem; font-weight: 600; color: var(--accent); }
+.group { container-type: inline-size; padding: 0.35rem 1rem; border-radius: 0.85rem; background: var(--hover); }
+.line, .color-row, .slider { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem; min-height: 3rem; padding: 0.5rem 0; }
 /* A choice always sits under its name, in equal columns: it looks the same in every language. */
 .name { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-width: 0; }
 .slider .name { justify-content: flex-start; }
@@ -12,7 +12,7 @@ h3 { margin: 1rem 0 0.4rem; font-size: 0.75rem; font-weight: 600; color: var(--a
 .hex-line #hex { width: 100%; text-align: center; }
 .hex-line:has(> #dropper[hidden]) { grid-template-columns: 1fr; }
 .group.links { margin-top: 1rem; padding: 0.25rem; }
-.line:has(> .chips) { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0.35rem; padding: 0.5rem 0; }
+.line:has(> .chips) { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0.55rem; padding: 0.65rem 0; }
 .warn { color: var(--warn); }
 select { padding: 0.3rem 0.5rem; border: 0; border-radius: 0.5rem; background: var(--card); }
 output { margin-inline-start: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -23,7 +23,7 @@ output { margin-inline-start: auto; color: var(--muted); font-variant-numeric: t
 #themes b { font-weight: 400; }
 #themes i { width: 1.1rem; height: 1.1rem; margin-inline-start: -0.25rem; border-radius: 50%; border: 0.07rem solid var(--muted); background: var(--bg); }
 
-.chips { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .chips label { position: relative; }
 .chips input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .line > .chips, #imageOptions > .chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr)); }
@@ -33,11 +33,13 @@ output { margin-inline-start: auto; color: var(--muted); font-variant-numeric: t
 .line > .chips:has(> :nth-child(4)) { grid-template-columns: repeat(2, 1fr); }
 @container (min-width: 22rem) { .line > .chips:has(> :nth-child(4)) { grid-template-columns: repeat(4, 1fr); } }
 .chips label { display: grid; }
-.chips span { display: grid; place-items: center; text-align: center; padding: 0.25rem 0.65rem; border-radius: 2rem; border: 0.07rem solid color-mix(in srgb, var(--muted) 45%, transparent); font-size: 0.75rem; pointer-events: none; }
+.chips span { display: grid; place-items: center; text-align: center; padding: 0.45rem 0.45rem; border-radius: 2rem; border: 0.07rem solid color-mix(in srgb, var(--muted) 45%, transparent); font-size: 0.75rem; pointer-events: none; }
 .chips input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .chips input:focus-visible + span { outline: 0.125rem solid var(--accent); outline-offset: 0.1rem; }
 
 .color-row > span:first-child { flex: 1; }
+.check #checkResult { flex: 1; min-width: 8rem; color: var(--muted); font-size: 0.75rem; }
+.check #checkResult a { color: var(--accent); }
 /* The image buttons share the space beside the preview. */
 .line:has(> #thumb) .pill { flex: 1 1 6rem; }
 #thumb { flex: none; }

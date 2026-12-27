@@ -394,5 +394,20 @@
   },
   "motionNote": {
     "message": "Automatiche: spente se il sistema chiede meno movimento o la batteria è scarica."
+  },
+  "repeats": {
+    "message": "Mostra quante volte"
+  },
+  "checkNow": {
+    "message": "Controlla ora"
+  },
+  "checking": {
+    "message": "Controllo…"
+  },
+  "upToDate": {
+    "message": "Sei aggiornato"
+  },
+  "checkFailed": {
+    "message": "Controllo non riuscito. Riprova più tardi."
   }
 }

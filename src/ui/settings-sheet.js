@@ -3,10 +3,13 @@ import { $, el } from '../core/dom.js';
 import { contrast } from '../look/colors.js';
 import { resolveColor } from '../look/apply.js';
 import { prepareImage } from '../look/image.js';
+import { checkForUpdate } from '../background/updates.js';
 import { THEMES, themeSettings } from '../look/themes.js';
 import { t } from '../i18n/i18n.js';
 import { defaults, LANGUAGES, LOOK_KEYS } from '../settings/schema.js';
 import { createColorPicker } from './color-picker.js';
+import { toggleSheet } from './sheets.js';
+import { revealUpdate } from './update-banner.js';
 
 const SWATCH_VARS = { pick: '--accent', cBg: '--bg', cCard: '--card', cText: '--text' };
 
@@ -86,6 +89,8 @@ export function createSettingsSheet({ current, change, changeImage }) {
     $('tileRow').hidden = settings.imgMode !== 'tile';
     $('posRow').hidden = settings.imgMode === 'tile' || settings.imgMode === 'stretch';
     $('customList').hidden = settings.listPreset !== 'custom';
+    // Nothing to count without merged rows, and nowhere to show it without the time.
+    $('repeatsLine').hidden = !(settings.merge && settings.time);
   }
 
   /** Cheap to skip while closed: the panel opens without touching the sheet. */
@@ -114,6 +119,7 @@ export function createSettingsSheet({ current, change, changeImage }) {
     if (target.type === 'range' && target.name) change({ [target.name]: valueOf(target) }, false);
   });
   sheet.addEventListener('change', ({ target }) => {
+    if (target.name === 'language') $('checkResult').replaceChildren();
     if (target.name) change({ [target.name]: valueOf(target) }, true);
   });
 
@@ -134,6 +140,22 @@ export function createSettingsSheet({ current, change, changeImage }) {
       change(key === 'pick' ? { accent: 'blue' } : { [key]: defaults()[key] }, true);
     });
   }
+
+  $('checkNow').addEventListener('click', async () => {
+    const button = $('checkNow');
+    const result = $('checkResult');
+    button.disabled = true;
+    result.textContent = t('checking');
+    const found = await checkForUpdate();
+    button.disabled = false;
+    if (found.status !== 'newer') {
+      result.textContent = t(found.status === 'latest' ? 'upToDate' : 'checkFailed');
+      return;
+    }
+    result.replaceChildren(el('a', { href: found.url, target: '_blank', rel: 'noopener noreferrer',
+      textContent: t('updateAvailable', { version: found.version }) }));
+    await revealUpdate();
+  });
 
   $('chooseImage').addEventListener('click', () => $('file').click());
   $('file').addEventListener('change', () => {
@@ -163,9 +185,9 @@ export function createSettingsSheet({ current, change, changeImage }) {
 
   return {
     sync,
-    open() {
-      sheet.showModal();
-      sync();
+    toggle() {
+      $('checkResult').replaceChildren();
+      if (toggleSheet(sheet)) sync();
     },
   };
 }

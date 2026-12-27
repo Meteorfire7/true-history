@@ -394,5 +394,20 @@
   },
   "motionNote": {
     "message": "Automatisch: uit als het systeem minder beweging vraagt of de batterij bijna leeg is."
+  },
+  "repeats": {
+    "message": "Aantal bezoeken tonen"
+  },
+  "checkNow": {
+    "message": "Nu controleren"
+  },
+  "checking": {
+    "message": "Controleren…"
+  },
+  "upToDate": {
+    "message": "Je bent up-to-date"
+  },
+  "checkFailed": {
+    "message": "Controleren mislukt. Probeer het later opnieuw."
   }
 }

@@ -43,6 +43,13 @@ export function createSelection({ visible, onChange }) {
       }
       update();
     },
+    /** Unpicks only these rows: acting on one keeps the others selected. */
+    drop(keys) {
+      for (const key of keys) selected.delete(key);
+      if (!selected.size) anchor = '';
+      update();
+      onChange();
+    },
     clear() {
       selected.clear();
       anchor = '';

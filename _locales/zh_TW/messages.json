@@ -394,5 +394,20 @@
   },
   "motionNote": {
     "message": "自動：系統要求減少動態效果或電量不足時關閉。"
+  },
+  "repeats": {
+    "message": "顯示造訪次數"
+  },
+  "checkNow": {
+    "message": "立即檢查"
+  },
+  "checking": {
+    "message": "正在檢查…"
+  },
+  "upToDate": {
+    "message": "已是最新版本"
+  },
+  "checkFailed": {
+    "message": "檢查失敗，請稍後再試。"
   }
 }

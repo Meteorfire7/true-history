@@ -50,6 +50,7 @@ export const FIELDS = {
   density: choice('comfortable', 'compact', 'cards'),
   open: choice('current', 'newtab'),
   merge: toggle(true),
+  repeats: toggle(true),
   domain: toggle(true),
   time: toggle(true),
   warnings: toggle(true),

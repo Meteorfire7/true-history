@@ -10,7 +10,7 @@
   --on-accent: light-dark(#ffffff, #062e6f);
   --warn: light-dark(#9a4600, #ffb77c);
   --hover: color-mix(in srgb, var(--text) 8%, transparent);
-  --row: 2.5rem;
+  --row: 2.9rem;
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -18,5 +18,5 @@
 :root[data-accent="purple"] { --accent: light-dark(#7438d2, #d0bcff); --on-accent: light-dark(#fff, #2f1065); }
 :root[data-accent="red"] { --accent: light-dark(#b3261e, #f2b8b5); --on-accent: light-dark(#fff, #601410); }
 :root[data-accent="orange"] { --accent: light-dark(#9a4600, #ffb77c); --on-accent: light-dark(#fff, #4f2500); }
-:root[data-density="compact"] { --row: 1.9rem; }
-:root[data-density="cards"] { --row: 4.2rem; }
+:root[data-density="compact"] { --row: 2.3rem; }
+:root[data-density="cards"] { --row: 3.2rem; }

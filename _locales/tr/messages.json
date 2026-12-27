@@ -394,5 +394,20 @@
   },
   "motionNote": {
     "message": "Otomatik: sistem daha az hareket isterse veya pil azsa kapanır."
+  },
+  "repeats": {
+    "message": "Ziyaret sayısını göster"
+  },
+  "checkNow": {
+    "message": "Şimdi denetle"
+  },
+  "checking": {
+    "message": "Denetleniyor…"
+  },
+  "upToDate": {
+    "message": "Sürümünüz güncel"
+  },
+  "checkFailed": {
+    "message": "Denetlenemedi. Daha sonra tekrar deneyin."
   }
 }

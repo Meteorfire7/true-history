@@ -6,6 +6,7 @@ import { t } from '../i18n/i18n.js';
 import { confirmAction } from './confirm.js';
 import { favicon } from './favicon.js';
 import { relativeFuture } from './format.js';
+import { toggleSheet } from './sheets.js';
 
 /** @param {() => import('../history/trash.js').TrashItem[]} current */
 export function createTrashSheet(current) {
@@ -31,14 +32,14 @@ export function createTrashSheet(current) {
 
   function sync() {
     const items = current();
-    $('trashButton').dataset.count = items.length ? String(Math.min(items.length, 99)) : '';
+    $('trashButton').dataset.count = items.length > 9 ? '9+' : String(items.length || '');
     if (!sheet.open) return;
     $('trashList').replaceChildren(...items.map(line));
     $('trashEmpty').hidden = items.length > 0;
     $('trashActions').hidden = !items.length;
   }
 
-  $('trashButton').addEventListener('click', () => { sheet.showModal(); sync(); });
+  $('trashButton').addEventListener('click', () => { if (toggleSheet(sheet)) sync(); });
   $('closeTrash').addEventListener('click', () => sheet.close());
   $('restoreAll').addEventListener('click', () => actions.restore(current().map(item => item.id)));
   $('emptyTrash').addEventListener('click', () => askPurge(current().map(item => item.id)));

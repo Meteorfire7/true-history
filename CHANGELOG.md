@@ -2,6 +2,24 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 1.2.0 - 2026-12-27
+
+### New
+- **Quick delete:** a trash button on each row, shown when you point at it. It moves the visit to the trash (or asks first, if the trash is off).
+- **History stays usable** while Settings or the Trash are open: nothing is darkened, and a click on an empty spot or Esc closes them.
+- **Check now:** a button under "Check for new versions" that looks for a release once and tells you the result.
+- **"!" on the toolbar icon** when a newer version is waiting.
+- **Show repeat count:** a switch to hide "3 times" and keep only the time range.
+
+### Changed
+- Cards are less tall; Comfortable and Compact rows are a little taller.
+- The spacing choices are now ordered Cards, Comfortable, Compact.
+- Bigger selection checkbox, roomier Settings and Trash.
+- Smaller trash counter, which shows 9+ above nine.
+
+### Fixed
+- Deleting one row no longer clears the rows you had selected.
+
 ## 1.1.0 - 2026-12-27
 
 ### New

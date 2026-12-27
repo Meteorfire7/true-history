@@ -1,12 +1,14 @@
 /** Draws the planned blocks, reusing the elements already on screen. */
 import { el, icon, syncChildren } from '../core/dom.js';
+import { displayName } from '../core/url.js';
+import { t } from '../i18n/i18n.js';
 import { dayLabel, monthLabel } from './format.js';
 import { createRow, rowSignature } from './row.js';
 
 /**
  * @param {HTMLElement} root
  * @param {{ settings: () => any, isSelected: (key: string) => boolean,
- *   onPick: Function, onOpen: Function, onMenu: Function,
+ *   onPick: Function, onOpen: Function, onMenu: Function, onQuick: Function,
  *   onToggle: (key: string, open: boolean) => void }} handlers
  */
 export function createList(root, handlers) {
@@ -44,6 +46,9 @@ export function createList(root, handlers) {
     }
     item.entry = entry;
     item.box.checked = selected;
+    const action = t(handlers.settings().trashHours ? 'moveToTrash' : 'deleteNow');
+    item.quick.title = action;
+    item.quick.ariaLabel = `${action}: ${displayName(entry.url, entry.title)}`;
     visible.push(entry);
     return item.node;
   }
@@ -84,6 +89,7 @@ export function createList(root, handlers) {
     },
     /** Slides the rows of these entries away, then resolves. */
     async leave(entries) {
+      for (const { key } of entries) rows.get(key)?.node.classList.add('leaving');
       if (document.documentElement.dataset.motion !== 'on') return;
       const away = document.documentElement.dir === 'rtl' ? '-40%' : '40%';
       await Promise.all(entries.map(({ key }) => rows.get(key)?.node.animate(

@@ -1,6 +1,8 @@
 /** Run with: node --test tests/ */
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { isNewer } from '../src/background/updates.js';
 import { dayKey, HOUR, timeRange } from '../src/core/dates.js';
@@ -104,4 +106,18 @@ test('every language has every key, with the same {marks}', () => {
     .map(name => readFileSync(new URL(`../src/${name}`, import.meta.url), 'utf8')).join('\n');
   const used = [...sources.matchAll(/(?:\bt\('|data-i18n(?:-label|-placeholder)?=")(\w+)['"]/g)].map(match => match[1]);
   assert.deepEqual(used.filter(key => !english[key]), []);
+});
+
+test('privacy: one external request, and the manifest blocks the rest', () => {
+  const src = fileURLToPath(new URL('../src/', import.meta.url));
+  const scripts = readdirSync(src, { recursive: true }).filter(file => file.endsWith('.js'));
+  const network = scripts.filter(file => {
+    const code = readFileSync(join(src, file), 'utf8');
+    return /XMLHttpRequest|WebSocket|EventSource|sendBeacon|fetch\((?!chrome\.runtime\.getURL)/.test(code);
+  });
+  assert.deepEqual(network.map(file => file.replaceAll('\\', '/')), ['background/updates.js']);
+  const manifest = JSON.parse(readFileSync(join(src, '../manifest.json'), 'utf8'));
+  const policy = manifest.content_security_policy.extension_pages;
+  assert.match(policy, /default-src 'none'/);
+  assert.match(policy, /connect-src 'self' https:\/\/api\.github\.com;/);
 });

@@ -3,22 +3,21 @@
 <img src="docs/banner.png" alt="True History: your history, in time order. No groups." width="100%">
 
 <p>
-<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.0-ffcf40" alt="Version 1.0.0"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-3da639" alt="License GPL-3.0"></a>
-<a href="#-install"><img src="https://img.shields.io/badge/Chrome-123%2B-4285F4?logo=googlechrome&logoColor=white" alt="Chrome 123 or newer"></a>
-<a href="#-languages"><img src="https://img.shields.io/badge/languages-8-ff7a59" alt="8 languages"></a>
-<a href="#-privacy"><img src="https://img.shields.io/badge/tracking-none-8a2be2" alt="No tracking"></a>
+<a href="CHANGELOG.md"><img src="docs/pills/version.png" alt="Version 1.0.0" height="36"></a>
+<a href="LICENSE"><img src="docs/pills/license.png" alt="License GPL-3.0" height="36"></a>
+<a href="#install"><img src="docs/pills/chrome.png" alt="Chrome 123 or newer" height="36"></a>
+<a href="#languages"><img src="docs/pills/languages.png" alt="8 languages" height="36"></a>
 </p>
 
-**[✨ Features](#-features)** &nbsp;·&nbsp; **[🎨 Themes](#-themes)** &nbsp;·&nbsp; **[📦 Install](#-install)** &nbsp;·&nbsp; **[🌍 Languages](#-languages)** &nbsp;·&nbsp; **[🔒 Privacy](#-privacy)**
+<a href="#privacy"><img src="docs/privacy.png" alt="No tracking. No data collection. No analytics, no ads, no account. True History never sends your history anywhere. The code is open." width="82%"></a>
+
+**[Features](#features)** &nbsp;·&nbsp; **[Themes](#themes)** &nbsp;·&nbsp; **[Install](#install)** &nbsp;·&nbsp; **[Languages](#languages)** &nbsp;·&nbsp; **[Privacy](#privacy)**
 
 </div>
 
 ---
 
-> 😤 Chrome's history button shows you **groups**. The real, plain list is a few clicks away.
->
-> 😌 True History is **one click** (or `Alt+Shift+H`): exactly what you visited, newest first, right next to your page.
+Chrome's history button opens a grouped view. True History opens the plain list in the side panel, newest first: one click, or `Alt+Shift+H`.
 
 <p align="center">
   <img src="docs/list.png" alt="The history list" width="31%">
@@ -29,22 +28,20 @@
 </p>
 <p align="center"><sub>The list · The trash · The settings</sub></p>
 
-## ✨ Features
+## Features
 
-| | What you get |
-| :-: | --- |
-| 🕒 | **Real time order.** Never grouped by site. |
-| 🔁 | **Repeats become one row**, with first and last time and how many visits. |
-| 🗜️ | **Old days shrink.** Today is fully open, older days fold up. Everything stays one click away. |
-| 📅 | **Jump** to a day or a range of days. |
-| 🔍 | **Search** by title or address. |
-| 📄 | **Local files** are marked apart from websites. |
-| ⚠️ | **Warnings** for unencrypted and look-alike addresses. |
-| 🗑️ | **Trash** with 48 hours to change your mind, or delete right away. |
-| ☑️ | **Select many** rows, `Shift` for a range. |
+- **Time order.** Never grouped by site.
+- **Repeated visits** on the same day become one row, with first time, last time and count.
+- **Older days are collapsed.** Today is fully open; everything else stays one click away.
+- **Jump** to a day or a range of days.
+- **Search** by title or address.
+- **Local files** are marked apart from websites.
+- **Warnings** for unencrypted and look-alike addresses.
+- **Trash** that keeps items for 48 hours, or immediate deletion.
+- **Multiple selection**, with `Shift` for a range.
 
 <details>
-<summary><b>🖱️ Clicks work like in Chrome</b></summary>
+<summary><b>Clicks work like in Chrome</b></summary>
 
 | Do | Opens |
 | --- | --- |
@@ -55,7 +52,7 @@
 
 </details>
 
-## 🎨 Themes
+## Themes
 
 Light, dark or like your system. Ready themes, **your own colors**, or **your own background picture**.
 
@@ -68,16 +65,16 @@ Light, dark or like your system. Ready themes, **your own colors**, or **your ow
 </p>
 <p align="center"><sub>Ocean · Forest · Sunset · Violet night · Paper</sub></p>
 
-## 📦 Install
+## Install
 
 1. **Download** the latest release (or this repository as a ZIP) and unpack it in a folder you will keep.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the folder.
-4. **Pin** the icon to the toolbar. Done 🎉
+4. **Pin** the icon to the toolbar.
 
 To update, replace the folder's content and press ↻ on the extension's card. An optional setting tells you when a new version is out.
 
-## 🌍 Languages
+## Languages
 
 True History follows your browser's language, or you pick one.
 
@@ -98,15 +95,27 @@ True History follows your browser's language, or you pick one.
 </tr>
 </table>
 
-**…and more are coming! 🚀**
+More languages will be added.
 
 </div>
 
-> 💬 **Found a clumsy translation? Want your language here?** The translations were written with AI help, so native speakers are very welcome: [see how to fix or add one](CONTRIBUTING.md#translations), or just [open an issue](https://github.com/Meteorfire7/true-history/issues).
+> **Found a clumsy translation? Want your language here?** The translations were written with AI help, so native speakers are very welcome: [see how to fix or add one](CONTRIBUTING.md#translations), or just [open an issue](https://github.com/Meteorfire7/true-history/issues).
 
-## 🔒 Privacy
+## Privacy
 
-**Your history never leaves your browser.** No account, no ads, no tracking. The only network request is the optional update check (off by default), which asks GitHub for the latest version number.
+**True History collects nothing and tracks nothing.** No analytics, no ads, no account, no server of ours. Your history, settings, trash and background picture stay in your browser. (Chrome's own sync, if you turned it on, is between you and Google: the extension has no part in it.)
+
+**The one exception, in full:** "Check for new versions" is **off** by default. If you turn it on, once a day the extension asks GitHub for the latest version number. As with any web request, GitHub sees your IP address and browser; nothing about your history or settings is sent.
+
+**Do not take our word for it:**
+
+- [`manifest.json`](manifest.json) has a `content_security_policy` that lets the extension connect only to itself and `api.github.com`.
+- The only internet request in the code is in [`src/background/updates.js`](src/background/updates.js).
+- A [test](tests/unit.test.js) fails if anyone adds another one.
+
+**Your choice, always:** every extra can be turned off, nothing is locked, and the GPL lets you change the code and share your own version.
+
+When you install it, Chrome warns that it can read and change your browsing history. That is what a history viewer has to do.
 
 <details>
 <summary><b>Why each permission is needed</b></summary>
@@ -121,7 +130,7 @@ True History follows your browser's language, or you pick one.
 
 </details>
 
-## 💡 Good to know
+## Good to know
 
 > [!IMPORTANT]
 > **The trash is not a deletion yet.** Trashed items are hidden only in True History until they expire: Chrome still shows them (`Ctrl+H`, address bar). Use **Delete now** when that matters.
@@ -130,7 +139,7 @@ True History follows your browser's language, or you pick one.
 - If you remove the extension while items are in the trash, they stay in Chrome.
 - Chrome itself keeps about 90 days of history.
 
-## 🛠️ Development
+## Development
 
 <details>
 <summary><b>Project layout and tests</b></summary>
@@ -161,10 +170,10 @@ npx -p typescript -p @types/chrome tsc -p jsconfig.json   # type check
 
 Ideas, bugs and pull requests are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## 📜 License
+## License
 
 [GPL-3.0](LICENSE) · Copyright (C) 2026 Meteorfire7
 
 Use it, study it, change it, share it. Published versions must stay open source under the same license and keep the credits.
 
-<sub>Interface icons: <a href="https://tabler.io/icons">Tabler Icons</a> (MIT). Extension icon: based on Google's Material Symbols (Apache 2.0). Flags: <a href="https://github.com/jdecked/twemoji">Twemoji</a> (CC BY 4.0). License files are next to each set. True History is not affiliated with Google.</sub>
+<sub>Interface icons: <a href="https://tabler.io/icons">Tabler Icons</a> (MIT). Extension icon: based on Google's Material Symbols (Apache 2.0). Flags: <a href="https://github.com/jdecked/twemoji">Twemoji</a> (CC BY 4.0). README header: Material Symbols (Apache 2.0) and Google Sans (OFL). License files are next to each set. True History is not affiliated with Google.</sub>

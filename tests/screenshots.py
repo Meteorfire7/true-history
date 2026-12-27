@@ -47,19 +47,60 @@ for theme in ('ocean', 'forest', 'sunset', 'violet', 'paper'):
     page.click('#closeSettings')
     shot(f'themes/{theme}')
 
-# The banner on top of the README.
-icon = base64.b64encode(open(f'{ROOT}/icons/app/icon128.png', 'rb').read()).decode()
-banner = context.new_page()
-banner.set_viewport_size({'width': 900, 'height': 260})
-banner.set_content(f'''<style>
-  body {{ margin: 0; height: 100vh; display: flex; align-items: center; justify-content: center; gap: 2rem;
-         background: radial-gradient(circle at 20% 20%, #4a3510, #17130b 70%); font-family: system-ui; color: #fff4d6; }}
-  img {{ width: 8rem; }}
-  h1 {{ margin: 0; font-size: 4rem; color: #ffcf40; letter-spacing: -0.02em; }}
-  p {{ margin: 0.25rem 0 0; font-size: 1.35rem; }}
-</style>
-<img src="data:image/png;base64,{icon}" alt="">
-<div><h1>True History</h1><p>Your history, in time order. No groups.</p></div>''')
-time.sleep(.5)
-banner.screenshot(path=f'{ROOT}/docs/banner.png')
+# The README header: banner, pills and privacy card, in the logo's colors and style.
+GOLD = ('#fdd247', '#ecb227', '#db9208')
+data = lambda path, kind: f'data:{kind};base64,' + base64.b64encode(open(f'{ROOT}/{path}', 'rb').read()).decode()
+fonts = ''.join(f"@font-face{{font-family:GS;font-weight:{w};src:url({data(f'docs/brand/google-sans-latin-{w}-normal.woff2', 'font/woff2')})}}" for w in (400, 700))
+
+
+def icon(name):
+    stops = ''.join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in zip((0, .5, 1), GOLD))
+    svg = open(f'{ROOT}/docs/brand/{name}.svg').read().replace('<svg ', f'<svg fill="url(#{name})" ', 1)
+    head, body = svg.split('>', 1)
+    return f'{head}><linearGradient id="{name}" x1="0" y1="0" x2="0" y2="1">{stops}</linearGradient>{body}'
+
+
+style = f"""<style>{fonts}
+body {{ margin: 0; font-family: GS; color: #fff4d6; }}
+.banner {{ position: relative; overflow: hidden; display: flex; justify-content: space-between; box-sizing: border-box; width: 54rem; height: 19rem;
+  border-radius: 1.6rem; border: 0.1rem solid #5a4618; background: radial-gradient(circle at 15% 0%, #4a3710, #17130b 65%); }}
+.ring {{ position: absolute; border: 0.1rem solid #ffcf4022; border-radius: 50%; }}
+.a {{ width: 26rem; height: 26rem; left: -9rem; top: -9rem; }}
+.b {{ width: 38rem; height: 38rem; left: -15rem; top: -15rem; }}
+.copy {{ position: relative; align-self: center; padding-left: 3rem; }}
+.logo {{ display: block; width: 5.5rem; margin-bottom: 0.8rem; }}
+h1 {{ margin: 0; width: fit-content; font-size: 3.7rem; line-height: 1.15; background: linear-gradient({GOLD[0]}, {GOLD[1]} 50%, {GOLD[2]});
+  background-clip: text; color: transparent; }}
+.tag {{ font-size: 1.4rem; margin-top: 0.5rem; }}
+.panel {{ width: 22rem; margin: 2rem 3rem 0 0; border: 0.1rem solid #6b5520; border-bottom: 0; border-radius: 1.2rem 1.2rem 0 0; overflow: hidden; }}
+.panel img {{ display: block; width: 100%; }}
+.pill {{ display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.9rem; border-radius: 2rem; background: #1d180e;
+  border: 0.1rem solid #6b5520; font-weight: 700; font-size: 0.95rem; }}
+.pill svg {{ width: 1.25rem; height: 1.25rem; }}
+.privacy {{ display: flex; align-items: center; gap: 1.4rem; box-sizing: border-box; width: 44rem; padding: 1.2rem 1.6rem;
+  border-radius: 1rem; background: #14110a; border: 0.15rem solid {GOLD[2]}; }}
+.privacy svg {{ flex: none; width: 3.6rem; height: 3.6rem; }}
+.privacy b {{ display: block; font-size: 1.35rem; color: #fff; margin-bottom: 0.3rem; }}
+.privacy span {{ font-size: 1rem; line-height: 1.5; color: #e8dfc4; }}
+</style>"""
+
+pieces = {
+    'banner': f"""<div class="banner"><div class="ring a"></div><div class="ring b"></div>
+      <div class="copy"><img class="logo" src="{data('icons/app/icon128.png', 'image/png')}"><h1>True History</h1>
+      <div class="tag">Your history, in time order.<br>No groups.</div></div>
+      <div class="panel"><img src="{data('docs/list.png', 'image/png')}"></div></div>""",
+    'privacy': f"""<div class="privacy">{icon('shield_lock')}<div><b>No tracking. No data collection.</b>
+      <span>No analytics, no ads, no account. True History never sends your history anywhere.<br>The code is open: you can check every line of this.</span></div></div>""",
+}
+for name, (symbol, text) in {'version': ('sell', 'Version 1.0.0'), 'license': ('balance', 'GPL-3.0'),
+                             'chrome': ('extension', 'Chrome 123+'), 'languages': ('language', '8 languages')}.items():
+    pieces[f'pills/{name}'] = f'<span class="pill">{icon(symbol)}{text}</span>'
+
+art = context.new_page()
+art.set_viewport_size({'width': 900, 'height': 600})
+for name, html in pieces.items():
+    art.set_content(style + html)
+    art.evaluate('document.fonts.ready')
+    time.sleep(.4)
+    art.locator('body > :not(style)').screenshot(path=f'{ROOT}/docs/{name}.png', omit_background=True)
 stop()

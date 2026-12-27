@@ -27,3 +27,6 @@ Translations were written with AI help, so corrections from native speakers are 
 ## Releases
 
 Set the version in `manifest.json`, describe it in `CHANGELOG.md`, and publish a GitHub release tagged `v1.2.3`. The update check reads that tag.
+
+Publishing the release runs `pack.sh` and attaches `true-history.zip`, which the README button downloads.
+The installation guide is `START HERE.html`: keep its eight languages in step with the extension.

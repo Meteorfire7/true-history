@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>True History</title>
+<style>
+  body { margin: 0; background: #17130b; color: #f4ecd4; font: 1.1rem/1.6 system-ui, "Segoe UI", sans-serif; }
+  main { max-width: 40rem; margin: auto; padding: 2rem 1.25rem 4rem; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+  header img { width: 3.5rem; }
+  h1 { margin: 0; flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; font-size: 1.8rem; color: #fdd247; line-height: 1.2; }
+  select { margin-left: auto; font: inherit; font-size: 0.9rem; padding: 0.3rem 0.5rem; border-radius: 0.5rem; border: 0.07rem solid #6b5520; background: #221c10; color: inherit; }
+  ol { list-style: none; padding: 0; counter-reset: step; }
+  li { counter-increment: step; position: relative; margin-bottom: 1rem; padding: 1rem 1.25rem 1rem 4rem; border-radius: 1rem; background: #221c10; }
+  li::before { content: counter(step); position: absolute; left: 1.1rem; top: 1.15rem; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(#fdd247, #db9208); color: #17130b; font-weight: 700; }
+  h2 { margin: 0 0 0.25rem; font-size: 1.15rem; color: #fff; }
+  p { margin: 0; }
+  b { color: #fdd247; }
+  .address { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 0.75rem; }
+  code { font-size: 1.1rem; overflow-wrap: anywhere; padding: 0.4rem 0.8rem; border-radius: 0.5rem; background: #0f0c07; user-select: all; }
+  button { font: inherit; font-weight: 600; cursor: pointer; padding: 0.4rem 1.2rem; border: 0; border-radius: 2rem; background: #ecb227; color: #17130b; }
+  .note { margin-top: 1rem; padding: 1rem 1.25rem; border-radius: 1rem; border: 0.12rem solid #db9208; }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="icons/app/icon128.png" alt=""><h1 id="title"></h1><select id="lang" aria-label="Language"></select></header>
+  <p id="intro"></p>
+  <ol id="steps"></ol>
+  <p class="note" id="keep"></p>
+  <p class="note" id="up"></p>
+</main>
+<script>
+const TEXTS = {
+ "en": {
+  "name": "English",
+  "title": "Install True History",
+  "intro": "Five minutes, no experience needed. Follow the steps in order.",
+  "copy": "Copy",
+  "copied": "Copied",
+  "s": [
+   [
+    "Make a place for your extensions",
+    "Open <b>Documents</b> and create a folder called <b>Extensions</b>. Inside it, create another folder called exactly <b>true-history</b>. One folder per extension."
+   ],
+   [
+    "Put the files inside",
+    "Right-click the downloaded true-history.zip, choose Extract all, press Browse and select the <b>true-history</b> folder you just made. Opening the zip is not enough. At the end, manifest.json must be directly inside <b>true-history</b>."
+   ],
+   [
+    "Open the extensions page",
+    "Chrome does not let any page open it for you. Copy this address, paste it in the bar at the top of Chrome and press Enter."
+   ],
+   [
+    "Turn on the switch",
+    "At the top right, turn on <b>Developer mode</b>."
+   ],
+   [
+    "Add the extension",
+    "At the top left, press <b>Load unpacked</b> and choose the <b>true-history</b> folder."
+   ],
+   [
+    "Pin it",
+    "Click the puzzle piece next to the address bar, then the pin next to True History. Done."
+   ]
+  ],
+  "keep": "Do not move or delete the true-history folder: Chrome reads the extension from there.",
+  "up": "To update, download the new zip, replace the files inside the same folder, then press the round arrow on the True History card."
+ },
+ "it": {
+  "name": "Italiano",
+  "title": "Installa True History",
+  "intro": "Cinque minuti, non serve essere esperti. Segui i passi in ordine.",
+  "copy": "Copia",
+  "copied": "Copiato",
+  "s": [
+   [
+    "Fai posto alle estensioni",
+    "Apri <b>Documenti</b> e crea una cartella chiamata <b>Estensioni</b>. Lì dentro creane un'altra chiamata esattamente <b>true-history</b>. Una cartella per ogni estensione."
+   ],
+   [
+    "Metti dentro i file",
+    "Tasto destro sul file scaricato true-history.zip, scegli Estrai tutto, premi Sfoglia e seleziona la cartella <b>true-history</b> appena creata. Aprire lo zip non basta. Alla fine manifest.json deve stare direttamente dentro <b>true-history</b>."
+   ],
+   [
+    "Apri la pagina delle estensioni",
+    "Chrome non permette a nessuna pagina di aprirla al posto tuo. Copia questo indirizzo, incollalo nella barra in alto di Chrome e premi Invio."
+   ],
+   [
+    "Accendi l'interruttore",
+    "In alto a destra accendi <b>Modalità sviluppatore</b> (Developer mode)."
+   ],
+   [
+    "Aggiungi l'estensione",
+    "In alto a sinistra premi <b>Carica estensione non pacchettizzata</b> (Load unpacked) e scegli la cartella <b>true-history</b>."
+   ],
+   [
+    "Fissala",
+    "Clicca il pezzo di puzzle accanto alla barra degli indirizzi, poi la puntina vicino a True History. Finito."
+   ]
+  ],
+  "keep": "Non spostare e non cancellare la cartella true-history: Chrome legge l'estensione da lì.",
+  "up": "Per aggiornare, scarica il nuovo zip, sostituisci i file nella stessa cartella e premi la freccia tonda sulla scheda di True History."
+ },
+ "es": {
+  "name": "Español",
+  "title": "Instalar True History",
+  "intro": "Cinco minutos, sin necesidad de experiencia. Sigue los pasos en orden.",
+  "copy": "Copiar",
+  "copied": "Copiado",
+  "s": [
+   [
+    "Prepara un sitio para las extensiones",
+    "Abre <b>Documentos</b> y crea una carpeta llamada <b>Extensiones</b>. Dentro, crea otra llamada exactamente <b>true-history</b>. Una carpeta por extensión."
+   ],
+   [
+    "Mete los archivos dentro",
+    "Haz clic derecho en true-history.zip, elige Extraer todo, pulsa Examinar y selecciona la carpeta <b>true-history</b> que acabas de crear. No basta con abrir el zip. Al final, manifest.json debe estar directamente dentro de <b>true-history</b>."
+   ],
+   [
+    "Abre la página de extensiones",
+    "Chrome no deja que ninguna página la abra por ti. Copia esta dirección, pégala en la barra superior de Chrome y pulsa Intro."
+   ],
+   [
+    "Activa el interruptor",
+    "Arriba a la derecha, activa <b>Modo de desarrollador</b> (Developer mode)."
+   ],
+   [
+    "Añade la extensión",
+    "Arriba a la izquierda, pulsa <b>Cargar descomprimida</b> (Load unpacked) y elige la carpeta <b>true-history</b>."
+   ],
+   [
+    "Fíjala",
+    "Pulsa la pieza de puzle junto a la barra de direcciones y luego la chincheta junto a True History. Listo."
+   ]
+  ],
+  "keep": "No muevas ni borres la carpeta true-history: Chrome lee la extensión desde ahí.",
+  "up": "Para actualizar, descarga el nuevo zip, sustituye los archivos en la misma carpeta y pulsa la flecha circular en la tarjeta de True History."
+ },
+ "fr": {
+  "name": "Français",
+  "title": "Installer True History",
+  "intro": "Cinq minutes, aucune expérience requise. Suivez les étapes dans l'ordre.",
+  "copy": "Copier",
+  "copied": "Copié",
+  "s": [
+   [
+    "Préparez une place pour les extensions",
+    "Ouvrez <b>Documents</b> et créez un dossier appelé <b>Extensions</b>. À l'intérieur, créez-en un autre appelé exactement <b>true-history</b>. Un dossier par extension."
+   ],
+   [
+    "Placez-y les fichiers",
+    "Faites un clic droit sur true-history.zip, choisissez Extraire tout, cliquez sur Parcourir et sélectionnez le dossier <b>true-history</b> que vous venez de créer. Ouvrir le zip ne suffit pas. À la fin, manifest.json doit se trouver directement dans <b>true-history</b>."
+   ],
+   [
+    "Ouvrez la page des extensions",
+    "Chrome ne laisse aucune page l'ouvrir à votre place. Copiez cette adresse, collez-la dans la barre en haut de Chrome et appuyez sur Entrée."
+   ],
+   [
+    "Activez l'interrupteur",
+    "En haut à droite, activez <b>Mode développeur</b> (Developer mode)."
+   ],
+   [
+    "Ajoutez l'extension",
+    "En haut à gauche, cliquez sur <b>Charger l'extension non empaquetée</b> (Load unpacked) et choisissez le dossier <b>true-history</b>."
+   ],
+   [
+    "Épinglez-la",
+    "Cliquez sur la pièce de puzzle près de la barre d'adresse, puis sur l'épingle à côté de True History. Terminé."
+   ]
+  ],
+  "keep": "Ne déplacez pas et ne supprimez pas le dossier true-history : Chrome lit l'extension depuis cet endroit.",
+  "up": "Pour mettre à jour, téléchargez le nouveau zip, remplacez les fichiers dans le même dossier, puis cliquez sur la flèche ronde sur la carte True History."
+ },
+ "de": {
+  "name": "Deutsch",
+  "title": "True History installieren",
+  "intro": "Fünf Minuten, ohne Vorkenntnisse. Folge den Schritten der Reihe nach.",
+  "copy": "Kopieren",
+  "copied": "Kopiert",
+  "s": [
+   [
+    "Platz für Erweiterungen schaffen",
+    "Öffne <b>Dokumente</b> und erstelle einen Ordner namens <b>Erweiterungen</b>. Erstelle darin einen weiteren Ordner, der genau <b>true-history</b> heißt. Ein Ordner pro Erweiterung."
+   ],
+   [
+    "Dateien hineinlegen",
+    "Rechtsklick auf true-history.zip, Alle extrahieren wählen, auf Durchsuchen klicken und den gerade erstellten Ordner <b>true-history</b> auswählen. Die Zip-Datei nur zu öffnen reicht nicht. Am Ende muss manifest.json direkt in <b>true-history</b> liegen."
+   ],
+   [
+    "Erweiterungsseite öffnen",
+    "Chrome erlaubt keiner Webseite, sie für dich zu öffnen. Kopiere diese Adresse, füge sie oben in die Adressleiste ein und drücke Enter."
+   ],
+   [
+    "Schalter einschalten",
+    "Oben rechts den <b>Entwicklermodus</b> (Developer mode) einschalten."
+   ],
+   [
+    "Erweiterung hinzufügen",
+    "Oben links auf <b>Entpackte Erweiterung laden</b> (Load unpacked) klicken und den Ordner <b>true-history</b> auswählen."
+   ],
+   [
+    "Anheften",
+    "Auf das Puzzleteil neben der Adressleiste klicken, dann auf die Stecknadel neben True History. Fertig."
+   ]
+  ],
+  "keep": "Den Ordner true-history nicht verschieben oder löschen: Chrome liest die Erweiterung von dort.",
+  "up": "Zum Aktualisieren die neue Zip-Datei laden, die Dateien im selben Ordner ersetzen und auf der Karte von True History auf den runden Pfeil klicken."
+ },
+ "pt_BR": {
+  "name": "Português (Brasil)",
+  "title": "Instalar o True History",
+  "intro": "Cinco minutos, sem precisar de experiência. Siga os passos em ordem.",
+  "copy": "Copiar",
+  "copied": "Copiado",
+  "s": [
+   [
+    "Prepare um lugar para as extensões",
+    "Abra <b>Documentos</b> e crie uma pasta chamada <b>Extensões</b>. Dentro dela, crie outra chamada exatamente <b>true-history</b>. Uma pasta por extensão."
+   ],
+   [
+    "Coloque os arquivos dentro",
+    "Clique com o botão direito em true-history.zip, escolha Extrair tudo, clique em Procurar e selecione a pasta <b>true-history</b> que você acabou de criar. Só abrir o zip não basta. No final, manifest.json deve estar diretamente dentro de <b>true-history</b>."
+   ],
+   [
+    "Abra a página de extensões",
+    "O Chrome não deixa nenhuma página abri-la por você. Copie este endereço, cole na barra no topo do Chrome e pressione Enter."
+   ],
+   [
+    "Ligue a chave",
+    "No canto superior direito, ative o <b>Modo do desenvolvedor</b> (Developer mode)."
+   ],
+   [
+    "Adicione a extensão",
+    "No canto superior esquerdo, clique em <b>Carregar sem compactação</b> (Load unpacked) e escolha a pasta <b>true-history</b>."
+   ],
+   [
+    "Fixe",
+    "Clique na peça de quebra-cabeça ao lado da barra de endereço e depois no alfinete ao lado de True History. Pronto."
+   ]
+  ],
+  "keep": "Não mova nem apague a pasta true-history: o Chrome lê a extensão dali.",
+  "up": "Para atualizar, baixe o novo zip, substitua os arquivos na mesma pasta e clique na seta redonda no cartão do True History."
+ },
+ "ja": {
+  "name": "日本語",
+  "title": "True History のインストール",
+  "intro": "5分ほどで終わります。専門知識は不要です。順番に進めてください。",
+  "copy": "コピー",
+  "copied": "コピーしました",
+  "s": [
+   [
+    "拡張機能の置き場所を作る",
+    "<b>ドキュメント</b>を開き、「<b>拡張機能</b>」という名前のフォルダーを作ります。その中に、<b>true-history</b> という名前のフォルダーをもう一つ作ります。拡張機能ごとに一つのフォルダーです。"
+   ],
+   [
+    "ファイルを入れる",
+    "ダウンロードした true-history.zip を右クリックして「すべて展開」を選び、「参照」を押して、今作った <b>true-history</b> フォルダーを指定します。開くだけでは不十分です。最後に manifest.json が <b>true-history</b> の直下にあれば正しいです。"
+   ],
+   [
+    "拡張機能のページを開く",
+    "Chrome はウェブページからこの画面を開くことを許可していません。このアドレスをコピーし、Chrome 上部のアドレスバーに貼り付けて Enter を押します。"
+   ],
+   [
+    "スイッチをオンにする",
+    "右上の「<b>デベロッパー モード</b> (Developer mode)」をオンにします。"
+   ],
+   [
+    "拡張機能を追加する",
+    "左上の「<b>パッケージ化されていない拡張機能を読み込む</b> (Load unpacked)」を押し、<b>true-history</b> フォルダーを選びます。"
+   ],
+   [
+    "ピン留めする",
+    "アドレスバー横のパズルのアイコンを押し、True History の横のピンを押します。完了です。"
+   ]
+  ],
+  "keep": "true-history フォルダーは移動も削除もしないでください。Chrome はここから拡張機能を読み込みます。",
+  "up": "更新するには、新しい zip をダウンロードして同じフォルダー内のファイルを置き換え、True History のカードの丸い矢印を押します。"
+ },
+ "zh_CN": {
+  "name": "简体中文",
+  "title": "安装 True History",
+  "intro": "大约五分钟，无需任何经验。请按顺序操作。",
+  "copy": "复制",
+  "copied": "已复制",
+  "s": [
+   [
+    "为扩展程序准备位置",
+    "打开“<b>文档</b>”，新建一个名为“<b>扩展程序</b>”的文件夹。在里面再新建一个文件夹，名称必须是 <b>true-history</b>。每个扩展程序一个文件夹。"
+   ],
+   [
+    "把文件放进去",
+    "右键点击下载的 true-history.zip，选择“全部解压缩”，点击“浏览”，选中刚刚创建的 <b>true-history</b> 文件夹。只打开压缩包是不够的。最后，manifest.json 应直接位于 <b>true-history</b> 中。"
+   ],
+   [
+    "打开扩展程序页面",
+    "Chrome 不允许任何网页替你打开它。复制下面的地址，粘贴到 Chrome 顶部的地址栏，然后按回车。"
+   ],
+   [
+    "打开开关",
+    "在右上角打开“<b>开发者模式</b> (Developer mode)”。"
+   ],
+   [
+    "添加扩展程序",
+    "在左上角点击“<b>加载已解压的扩展程序</b> (Load unpacked)”，选择 <b>true-history</b> 文件夹。"
+   ],
+   [
+    "固定图标",
+    "点击地址栏旁的拼图图标，再点 True History 旁的图钉。完成。"
+   ]
+  ],
+  "keep": "不要移动或删除 true-history 文件夹：Chrome 从这里读取扩展程序。",
+  "up": "更新时，下载新的压缩包，替换同一文件夹中的文件，然后点击 True History 卡片上的圆形箭头。"
+ }
+};
+const byId = id => document.getElementById(id);
+const make = (tag, props) => Object.assign(document.createElement(tag), props);
+
+function show(code) {
+  const text = TEXTS[code];
+  document.documentElement.lang = code.replace('_', '-');
+  document.title = byId('title').textContent = text.title;
+  for (const id of ['intro', 'keep', 'up']) byId(id).textContent = text[id];
+  byId('steps').replaceChildren(...text.s.map(([title, body], index) => {
+    const paragraph = make('p', {});
+    paragraph.innerHTML = body; // fixed text written in this file
+    const step = make('li', {});
+    step.append(make('h2', { textContent: title }), paragraph);
+    if (index === 2) step.append(address(text));
+    return step;
+  }));
+}
+
+function address(text) {
+  const code = make('code', { textContent: 'chrome://extensions' });
+  const button = make('button', { type: 'button', textContent: text.copy });
+  button.onclick = async () => {
+    getSelection().selectAllChildren(code);
+    try { await navigator.clipboard.writeText(code.textContent); } catch { document.execCommand('copy'); }
+    button.textContent = text.copied;
+  };
+  const row = make('div', { className: 'address' });
+  row.append(code, button);
+  return row;
+}
+
+const wanted = (navigator.language || 'en').toLowerCase();
+const first = wanted.startsWith('pt') ? 'pt_BR' : wanted.startsWith('zh') ? 'zh_CN'
+  : TEXTS[wanted.slice(0, 2)] ? wanted.slice(0, 2) : 'en';
+for (const [code, text] of Object.entries(TEXTS)) byId('lang').append(make('option', { value: code, textContent: text.name }));
+byId('lang').value = first;
+byId('lang').onchange = () => show(byId('lang').value);
+show(first);
+</script>
+</body>
+</html>

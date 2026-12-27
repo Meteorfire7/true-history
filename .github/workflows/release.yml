@@ -1,0 +1,18 @@
+# Attaches true-history.zip to every published release: the README button downloads it.
+name: release
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check that the tag matches the manifest
+        run: test "${GITHUB_REF_NAME#v}" = "$(jq -r .version manifest.json)"
+      - run: ./pack.sh
+      - run: gh release upload "$GITHUB_REF_NAME" true-history.zip --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}

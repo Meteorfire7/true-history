@@ -67,12 +67,21 @@ Light, dark or like your system. Ready themes, **your own colors**, or **your ow
 
 ## Install
 
-1. **Download** the latest release (or this repository as a ZIP) and unpack it in a folder you will keep.
-2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and choose the folder.
-4. **Pin** the icon to the toolbar.
+<p align="center">
+  <a href="https://github.com/Meteorfire7/true-history/releases/latest/download/true-history.zip"><img src="docs/download.png" alt="Download True History" height="64"></a>
+</p>
 
-To update, replace the folder's content and press ↻ on the extension's card. An optional setting tells you when a new version is out.
+1. **Download** the zip with the button above.
+2. In **Documents**, create a folder called **Extensions**, and inside it one called exactly **true-history**. Extract the zip into `true-history`.
+3. Open this page in Chrome (copy the address and paste it in the top bar):
+
+```
+chrome://extensions
+```
+
+4. Turn on **Developer mode**, click **Load unpacked** and choose the `true-history` folder.
+
+The zip contains **START HERE.html**: the same steps, explained calmly, in 8 languages. Double-click it.
 
 ## Languages
 

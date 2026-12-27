@@ -13,3 +13,4 @@ First public release.
 - Themes, custom colors and background picture.
 - Eight languages, automatic or chosen.
 - Optional check for new versions.
+- One-button download, with a START HERE guide in eight languages.

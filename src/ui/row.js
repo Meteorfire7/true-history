@@ -27,9 +27,10 @@ function linkContent(entry, name) {
     title: hints.filter(Boolean).join('\n'),
     nodes: [
       favicon(entry.url),
-      el('span', { className: 'title', textContent: name }),
-      place,
-      ...(risk ? [el('span', { className: 'warning', textContent: t(risk) })] : []),
+      el('span', { className: 'text' },
+        el('span', { className: 'title', textContent: name }),
+        el('span', { className: 'meta' }, place,
+          ...(risk ? [el('span', { className: 'warning', textContent: t(risk) })] : []))),
       el('time', { title: entry.times.map(clock).join(', ') }, ...whenLines(entry).map(line => el('span', { textContent: line }))),
     ],
   };

@@ -55,7 +55,7 @@ fonts = ''.join(f"@font-face{{font-family:GS;font-weight:{w};src:url({data(f'doc
 
 def icon(name):
     stops = ''.join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in zip((0, .5, 1), GOLD))
-    svg = open(f'{ROOT}/docs/brand/{name}.svg').read().replace('<svg ', f'<svg fill="url(#{name})" ', 1)
+    svg = open(f'{ROOT}/docs/brand/{name}.svg').read().replace('<svg ', f'<svg fill="{"#17130b" if name == "download" else f"url(#{name})"}" ', 1)
     head, body = svg.split('>', 1)
     return f'{head}><linearGradient id="{name}" x1="0" y1="0" x2="0" y2="1">{stops}</linearGradient>{body}'
 
@@ -82,6 +82,9 @@ h1 {{ margin: 0; width: fit-content; font-size: 3.7rem; line-height: 1.15; backg
 .privacy svg {{ flex: none; width: 3.6rem; height: 3.6rem; }}
 .privacy b {{ display: block; font-size: 1.35rem; color: #fff; margin-bottom: 0.3rem; }}
 .privacy span {{ font-size: 1rem; line-height: 1.5; color: #e8dfc4; }}
+.download {{ display: inline-flex; align-items: center; gap: 0.8rem; padding: 0.9rem 2rem; border-radius: 3rem; font-weight: 700; font-size: 1.5rem;
+  color: #17130b; background: linear-gradient({GOLD[0]}, {GOLD[1]} 50%, {GOLD[2]}); }}
+.download svg {{ width: 2rem; height: 2rem; fill: #17130b !important; }}
 </style>"""
 
 pieces = {
@@ -96,6 +99,7 @@ for name, (symbol, text) in {'version': ('sell', 'Version 1.0.0'), 'license': ('
                              'chrome': ('extension', 'Chrome 123+'), 'languages': ('language', '8 languages')}.items():
     pieces[f'pills/{name}'] = f'<span class="pill">{icon(symbol)}{text}</span>'
 
+pieces['download'] = f'<span class="download">{icon("download")}Download True History</span>'
 art = context.new_page()
 art.set_viewport_size({'width': 900, 'height': 600})
 for name, html in pieces.items():

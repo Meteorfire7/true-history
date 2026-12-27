@@ -99,7 +99,7 @@ pieces = {
       <span>No analytics, no ads, no account. True History never sends your history anywhere.<br>The code is open: you can check every line of this.</span></div></div>""",
 }
 for name, (symbol, text) in {'version': ('sell', 'Version 1.0.0'), 'license': ('balance', 'GPL-3.0'),
-                             'chrome': ('extension', 'Chrome 123+'), 'languages': ('language', '8 languages')}.items():
+                             'chrome': ('extension', 'Chrome 123+'), 'languages': ('language', '18 languages')}.items():
     pieces[f'pills/{name}'] = f'<span class="pill">{icon(symbol)}{text}</span>'
 
 pieces['download'] = f'<span class="download">{icon("download")}Download True History</span>'

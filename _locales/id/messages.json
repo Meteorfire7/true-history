@@ -1,0 +1,377 @@
+{
+  "description": {
+    "message": "Riwayat Anda berurutan menurut waktu di panel samping. Tanpa pengelompokan."
+  },
+  "search": {
+    "message": "Telusuri riwayat"
+  },
+  "clear": {
+    "message": "Hapus teks"
+  },
+  "settings": {
+    "message": "Setelan"
+  },
+  "close": {
+    "message": "Tutup"
+  },
+  "cancel": {
+    "message": "Batal"
+  },
+  "today": {
+    "message": "Hari ini"
+  },
+  "yesterday": {
+    "message": "Kemarin"
+  },
+  "loading": {
+    "message": "Memuat…"
+  },
+  "empty": {
+    "message": "Tidak ada hasil"
+  },
+  "error": {
+    "message": "Riwayat tidak dapat dibaca"
+  },
+  "showMore": {
+    "message": "Tampilkan {n} lagi"
+  },
+  "times": {
+    "message": "{n} kali"
+  },
+  "selected": {
+    "message": "Dipilih: {n}"
+  },
+  "select": {
+    "message": "Pilih"
+  },
+  "more": {
+    "message": "Tindakan lain"
+  },
+  "openTab": {
+    "message": "Buka di tab baru"
+  },
+  "openWindow": {
+    "message": "Buka di jendela baru"
+  },
+  "copy": {
+    "message": "Salin link"
+  },
+  "cleanCopy": {
+    "message": "Salin link tanpa pelacakan"
+  },
+  "site": {
+    "message": "Lainnya dari situs ini"
+  },
+  "moveToTrash": {
+    "message": "Pindahkan ke sampah"
+  },
+  "deleteNow": {
+    "message": "Hapus sekarang"
+  },
+  "delete": {
+    "message": "Hapus"
+  },
+  "confirmTitle": {
+    "message": "Hapus permanen?"
+  },
+  "confirmText": {
+    "message": "Kunjungan ini dihapus dari riwayat Chrome. Tindakan ini tidak dapat dibatalkan."
+  },
+  "jumpToDate": {
+    "message": "Lompat ke tanggal"
+  },
+  "from": {
+    "message": "Dari"
+  },
+  "to": {
+    "message": "Sampai"
+  },
+  "trash": {
+    "message": "Sampah"
+  },
+  "trashNote": {
+    "message": "Item di sini disembunyikan di True History, tetapi Chrome masih menyimpannya (Ctrl+H dan kolom alamat) sampai kedaluwarsa. Jika ekstensi dihapus, item tetap ada di Chrome."
+  },
+  "trashEmpty": {
+    "message": "Sampah kosong."
+  },
+  "restore": {
+    "message": "Pulihkan"
+  },
+  "restoreAll": {
+    "message": "Pulihkan semua"
+  },
+  "emptyTrash": {
+    "message": "Kosongkan sampah"
+  },
+  "expires": {
+    "message": "Dihapus permanen {when}"
+  },
+  "updateAvailable": {
+    "message": "Versi {version} tersedia"
+  },
+  "updateCheck": {
+    "message": "Periksa versi baru"
+  },
+  "updateNote": {
+    "message": "Bertanya ke GitHub sekali sehari. Ini satu-satunya permintaan jaringan dan tidak mengirim riwayat."
+  },
+  "website": {
+    "message": "Situs web"
+  },
+  "onDevice": {
+    "message": "File di komputer ini"
+  },
+  "htmlFile": {
+    "message": "File HTML"
+  },
+  "otherFile": {
+    "message": "File"
+  },
+  "insecure": {
+    "message": "Tidak aman"
+  },
+  "insecureHint": {
+    "message": "Situs tanpa enkripsi (http)"
+  },
+  "lookalike": {
+    "message": "Periksa"
+  },
+  "lookalikeHint": {
+    "message": "Alamat dengan karakter khusus, mungkin meniru situs lain"
+  },
+  "secGeneral": {
+    "message": "Umum"
+  },
+  "secList": {
+    "message": "Daftar"
+  },
+  "secThemes": {
+    "message": "Tema siap pakai"
+  },
+  "secColors": {
+    "message": "Warna"
+  },
+  "secImage": {
+    "message": "Gambar latar"
+  },
+  "language": {
+    "message": "Bahasa"
+  },
+  "automatic": {
+    "message": "Otomatis"
+  },
+  "open": {
+    "message": "Klik membuka di"
+  },
+  "current": {
+    "message": "Tab saat ini"
+  },
+  "newtab": {
+    "message": "Tab baru"
+  },
+  "listPreset": {
+    "message": "Hari sebelumnya"
+  },
+  "gradual": {
+    "message": "Bertahap"
+  },
+  "allOpen": {
+    "message": "Buka semua"
+  },
+  "compactList": {
+    "message": "Ringkas"
+  },
+  "custom": {
+    "message": "Kustom"
+  },
+  "fullDays": {
+    "message": "Hari yang dibuka penuh"
+  },
+  "previewDays": {
+    "message": "Hari dengan pratinjau"
+  },
+  "previewRows": {
+    "message": "Baris dalam pratinjau"
+  },
+  "monthAfter": {
+    "message": "Kelompokkan per bulan setelah (hari)"
+  },
+  "trashDuration": {
+    "message": "Simpan di sampah"
+  },
+  "hours48": {
+    "message": "48 jam"
+  },
+  "hours24": {
+    "message": "24 jam"
+  },
+  "hours1": {
+    "message": "1 jam"
+  },
+  "off": {
+    "message": "Mati"
+  },
+  "density": {
+    "message": "Jarak"
+  },
+  "comfortable": {
+    "message": "Longgar"
+  },
+  "compact": {
+    "message": "Rapat"
+  },
+  "merge": {
+    "message": "Gabungkan kunjungan berulang"
+  },
+  "domain": {
+    "message": "Tampilkan situs"
+  },
+  "time": {
+    "message": "Tampilkan waktu"
+  },
+  "warnings": {
+    "message": "Peringatkan situs berisiko"
+  },
+  "blur": {
+    "message": "Buramkan sampai disorot"
+  },
+  "theme": {
+    "message": "Tema"
+  },
+  "system": {
+    "message": "Sistem"
+  },
+  "light": {
+    "message": "Terang"
+  },
+  "dark": {
+    "message": "Gelap"
+  },
+  "accent": {
+    "message": "Aksen"
+  },
+  "blue": {
+    "message": "Biru"
+  },
+  "green": {
+    "message": "Hijau"
+  },
+  "purple": {
+    "message": "Ungu"
+  },
+  "red": {
+    "message": "Merah"
+  },
+  "orange": {
+    "message": "Oranye"
+  },
+  "themeNote": {
+    "message": "Dengan latar sendiri, mode terang atau gelap mengikuti warnanya."
+  },
+  "cBg": {
+    "message": "Latar"
+  },
+  "cCard": {
+    "message": "Kartu"
+  },
+  "cText": {
+    "message": "Teks"
+  },
+  "autoColor": {
+    "message": "Otomatis"
+  },
+  "customColor": {
+    "message": "Pilih warna"
+  },
+  "hue": {
+    "message": "Rona"
+  },
+  "dropper": {
+    "message": "Pipet warna"
+  },
+  "contrastNote": {
+    "message": "Teks sulit dibaca di warna ini."
+  },
+  "chooseImage": {
+    "message": "Pilih gambar"
+  },
+  "removeImage": {
+    "message": "Hapus"
+  },
+  "imageBad": {
+    "message": "File ini bukan gambar yang dapat dibaca."
+  },
+  "imageBig": {
+    "message": "Gambar terlalu besar untuk disimpan."
+  },
+  "cover": {
+    "message": "Penuhi"
+  },
+  "contain": {
+    "message": "Pas"
+  },
+  "stretch": {
+    "message": "Regangkan"
+  },
+  "tile": {
+    "message": "Ubin"
+  },
+  "centerImg": {
+    "message": "Di tengah"
+  },
+  "imgPos": {
+    "message": "Perataan"
+  },
+  "top": {
+    "message": "Atas"
+  },
+  "middle": {
+    "message": "Tengah"
+  },
+  "bottom": {
+    "message": "Bawah"
+  },
+  "tileSize": {
+    "message": "Ukuran ubin"
+  },
+  "dim": {
+    "message": "Lapisan di atas gambar"
+  },
+  "soft": {
+    "message": "Keburaman"
+  },
+  "alpha": {
+    "message": "Opasitas kartu"
+  },
+  "resetLook": {
+    "message": "Reset tampilan"
+  },
+  "clearData": {
+    "message": "Hapus data penjelajahan"
+  },
+  "fullPage": {
+    "message": "Halaman riwayat Chrome"
+  },
+  "privacy": {
+    "message": "Riwayat Anda tetap di browser: tidak pernah dikirim ke mana pun."
+  },
+  "theme_chrome": {
+    "message": "Chrome"
+  },
+  "theme_ocean": {
+    "message": "Samudra"
+  },
+  "theme_forest": {
+    "message": "Hutan"
+  },
+  "theme_sunset": {
+    "message": "Senja"
+  },
+  "theme_violet": {
+    "message": "Malam ungu"
+  },
+  "theme_paper": {
+    "message": "Kertas"
+  }
+}

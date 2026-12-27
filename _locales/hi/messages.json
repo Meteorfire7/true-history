@@ -1,0 +1,377 @@
+{
+  "description": {
+    "message": "साइड पैनल में आपका इतिहास समय के क्रम में। कोई समूह नहीं।"
+  },
+  "search": {
+    "message": "इतिहास में खोजें"
+  },
+  "clear": {
+    "message": "मिटाएँ"
+  },
+  "settings": {
+    "message": "सेटिंग"
+  },
+  "close": {
+    "message": "बंद करें"
+  },
+  "cancel": {
+    "message": "रद्द करें"
+  },
+  "today": {
+    "message": "आज"
+  },
+  "yesterday": {
+    "message": "कल"
+  },
+  "loading": {
+    "message": "लोड हो रहा है…"
+  },
+  "empty": {
+    "message": "कोई नतीजा नहीं"
+  },
+  "error": {
+    "message": "इतिहास पढ़ा नहीं जा सका"
+  },
+  "showMore": {
+    "message": "{n} और दिखाएँ"
+  },
+  "times": {
+    "message": "{n} बार"
+  },
+  "selected": {
+    "message": "चुने गए: {n}"
+  },
+  "select": {
+    "message": "चुनें"
+  },
+  "more": {
+    "message": "और कार्रवाइयाँ"
+  },
+  "openTab": {
+    "message": "नए टैब में खोलें"
+  },
+  "openWindow": {
+    "message": "नई विंडो में खोलें"
+  },
+  "copy": {
+    "message": "लिंक कॉपी करें"
+  },
+  "cleanCopy": {
+    "message": "ट्रैकिंग के बिना लिंक कॉपी करें"
+  },
+  "site": {
+    "message": "इस साइट से और"
+  },
+  "moveToTrash": {
+    "message": "ट्रैश में डालें"
+  },
+  "deleteNow": {
+    "message": "अभी मिटाएँ"
+  },
+  "delete": {
+    "message": "मिटाएँ"
+  },
+  "confirmTitle": {
+    "message": "हमेशा के लिए मिटाएँ?"
+  },
+  "confirmText": {
+    "message": "ये विज़िट Chrome के इतिहास से हट जाएँगी। इसे वापस नहीं लाया जा सकता।"
+  },
+  "jumpToDate": {
+    "message": "तारीख पर जाएँ"
+  },
+  "from": {
+    "message": "से"
+  },
+  "to": {
+    "message": "तक"
+  },
+  "trash": {
+    "message": "ट्रैश"
+  },
+  "trashNote": {
+    "message": "यहाँ के आइटम True History में छिपे हैं, पर समय पूरा होने तक Chrome में रहते हैं (Ctrl+H और पता बार)। एक्सटेंशन हटाने पर वे Chrome में ही रहेंगे।"
+  },
+  "trashEmpty": {
+    "message": "ट्रैश खाली है।"
+  },
+  "restore": {
+    "message": "वापस लाएँ"
+  },
+  "restoreAll": {
+    "message": "सब वापस लाएँ"
+  },
+  "emptyTrash": {
+    "message": "ट्रैश खाली करें"
+  },
+  "expires": {
+    "message": "हमेशा के लिए हटेगा: {when}"
+  },
+  "updateAvailable": {
+    "message": "वर्शन {version} उपलब्ध है"
+  },
+  "updateCheck": {
+    "message": "नए वर्शन जाँचें"
+  },
+  "updateNote": {
+    "message": "दिन में एक बार GitHub से पूछता है। यही अकेला नेटवर्क अनुरोध है और इतिहास नहीं भेजा जाता।"
+  },
+  "website": {
+    "message": "वेबसाइट"
+  },
+  "onDevice": {
+    "message": "इस कंप्यूटर की फ़ाइल"
+  },
+  "htmlFile": {
+    "message": "HTML फ़ाइल"
+  },
+  "otherFile": {
+    "message": "फ़ाइल"
+  },
+  "insecure": {
+    "message": "सुरक्षित नहीं"
+  },
+  "insecureHint": {
+    "message": "बिना एन्क्रिप्शन वाली साइट (http)"
+  },
+  "lookalike": {
+    "message": "जाँचें"
+  },
+  "lookalikeHint": {
+    "message": "खास अक्षरों वाला पता, किसी दूसरी साइट की नकल हो सकता है"
+  },
+  "secGeneral": {
+    "message": "सामान्य"
+  },
+  "secList": {
+    "message": "सूची"
+  },
+  "secThemes": {
+    "message": "तैयार थीम"
+  },
+  "secColors": {
+    "message": "रंग"
+  },
+  "secImage": {
+    "message": "बैकग्राउंड इमेज"
+  },
+  "language": {
+    "message": "भाषा"
+  },
+  "automatic": {
+    "message": "अपने-आप"
+  },
+  "open": {
+    "message": "क्लिक करने पर खुले"
+  },
+  "current": {
+    "message": "मौजूदा टैब"
+  },
+  "newtab": {
+    "message": "नया टैब"
+  },
+  "listPreset": {
+    "message": "पिछले दिन"
+  },
+  "gradual": {
+    "message": "धीरे-धीरे"
+  },
+  "allOpen": {
+    "message": "सब खुले"
+  },
+  "compactList": {
+    "message": "संक्षिप्त"
+  },
+  "custom": {
+    "message": "अपनी पसंद"
+  },
+  "fullDays": {
+    "message": "पूरे खुले दिन"
+  },
+  "previewDays": {
+    "message": "झलक वाले दिन"
+  },
+  "previewRows": {
+    "message": "झलक में पंक्तियाँ"
+  },
+  "monthAfter": {
+    "message": "महीने के हिसाब से समूह (दिनों के बाद)"
+  },
+  "trashDuration": {
+    "message": "ट्रैश में रखें"
+  },
+  "hours48": {
+    "message": "48 घं"
+  },
+  "hours24": {
+    "message": "24 घं"
+  },
+  "hours1": {
+    "message": "1 घं"
+  },
+  "off": {
+    "message": "बंद"
+  },
+  "density": {
+    "message": "अंतर"
+  },
+  "comfortable": {
+    "message": "खुला"
+  },
+  "compact": {
+    "message": "घना"
+  },
+  "merge": {
+    "message": "दोहराई गई विज़िट जोड़ें"
+  },
+  "domain": {
+    "message": "साइट दिखाएँ"
+  },
+  "time": {
+    "message": "समय दिखाएँ"
+  },
+  "warnings": {
+    "message": "जोखिम वाली साइटों की चेतावनी"
+  },
+  "blur": {
+    "message": "कर्सर ले जाने तक धुंधला"
+  },
+  "theme": {
+    "message": "थीम"
+  },
+  "system": {
+    "message": "सिस्टम"
+  },
+  "light": {
+    "message": "हल्की"
+  },
+  "dark": {
+    "message": "गहरी"
+  },
+  "accent": {
+    "message": "मुख्य रंग"
+  },
+  "blue": {
+    "message": "नीला"
+  },
+  "green": {
+    "message": "हरा"
+  },
+  "purple": {
+    "message": "बैंगनी"
+  },
+  "red": {
+    "message": "लाल"
+  },
+  "orange": {
+    "message": "नारंगी"
+  },
+  "themeNote": {
+    "message": "अपनी बैकग्राउंड के साथ हल्का या गहरा रूप आपके रंग के हिसाब से होता है।"
+  },
+  "cBg": {
+    "message": "बैकग्राउंड"
+  },
+  "cCard": {
+    "message": "कार्ड"
+  },
+  "cText": {
+    "message": "टेक्स्ट"
+  },
+  "autoColor": {
+    "message": "अपने-आप"
+  },
+  "customColor": {
+    "message": "रंग चुनें"
+  },
+  "hue": {
+    "message": "रंगत"
+  },
+  "dropper": {
+    "message": "आईड्रॉपर"
+  },
+  "contrastNote": {
+    "message": "इस रंग पर टेक्स्ट पढ़ना मुश्किल है।"
+  },
+  "chooseImage": {
+    "message": "इमेज चुनें"
+  },
+  "removeImage": {
+    "message": "हटाएँ"
+  },
+  "imageBad": {
+    "message": "यह फ़ाइल पढ़ने लायक इमेज नहीं है।"
+  },
+  "imageBig": {
+    "message": "इमेज सेव करने के लिए बहुत बड़ी है।"
+  },
+  "cover": {
+    "message": "भरें"
+  },
+  "contain": {
+    "message": "पूरी दिखाएँ"
+  },
+  "stretch": {
+    "message": "खींचें"
+  },
+  "tile": {
+    "message": "टाइल"
+  },
+  "centerImg": {
+    "message": "बीच में"
+  },
+  "imgPos": {
+    "message": "अलाइनमेंट"
+  },
+  "top": {
+    "message": "ऊपर"
+  },
+  "middle": {
+    "message": "बीच"
+  },
+  "bottom": {
+    "message": "नीचे"
+  },
+  "tileSize": {
+    "message": "टाइल का आकार"
+  },
+  "dim": {
+    "message": "इमेज पर परदा"
+  },
+  "soft": {
+    "message": "धुंधलापन"
+  },
+  "alpha": {
+    "message": "कार्ड की अपारदर्शिता"
+  },
+  "resetLook": {
+    "message": "रूप रीसेट करें"
+  },
+  "clearData": {
+    "message": "ब्राउज़िंग डेटा मिटाएँ"
+  },
+  "fullPage": {
+    "message": "Chrome इतिहास पेज"
+  },
+  "privacy": {
+    "message": "आपका इतिहास आपके ब्राउज़र में ही रहता है: कहीं नहीं भेजा जाता।"
+  },
+  "theme_chrome": {
+    "message": "Chrome"
+  },
+  "theme_ocean": {
+    "message": "महासागर"
+  },
+  "theme_forest": {
+    "message": "जंगल"
+  },
+  "theme_sunset": {
+    "message": "सूर्यास्त"
+  },
+  "theme_violet": {
+    "message": "बैंगनी रात"
+  },
+  "theme_paper": {
+    "message": "कागज़"
+  }
+}

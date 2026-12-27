@@ -1,0 +1,377 @@
+{
+  "description": {
+    "message": "سجلّك مرتّبًا حسب الوقت في اللوحة الجانبية، بلا تجميع."
+  },
+  "search": {
+    "message": "البحث في السجلّ"
+  },
+  "clear": {
+    "message": "مسح"
+  },
+  "settings": {
+    "message": "الإعدادات"
+  },
+  "close": {
+    "message": "إغلاق"
+  },
+  "cancel": {
+    "message": "إلغاء"
+  },
+  "today": {
+    "message": "اليوم"
+  },
+  "yesterday": {
+    "message": "أمس"
+  },
+  "loading": {
+    "message": "جارٍ التحميل…"
+  },
+  "empty": {
+    "message": "لا توجد نتائج"
+  },
+  "error": {
+    "message": "تعذّرت قراءة السجلّ"
+  },
+  "showMore": {
+    "message": "عرض المزيد: {n}"
+  },
+  "times": {
+    "message": "الزيارات: {n}"
+  },
+  "selected": {
+    "message": "المحدَّد: {n}"
+  },
+  "select": {
+    "message": "تحديد"
+  },
+  "more": {
+    "message": "إجراءات أخرى"
+  },
+  "openTab": {
+    "message": "فتح في علامة تبويب جديدة"
+  },
+  "openWindow": {
+    "message": "فتح في نافذة جديدة"
+  },
+  "copy": {
+    "message": "نسخ الرابط"
+  },
+  "cleanCopy": {
+    "message": "نسخ الرابط بدون تتبّع"
+  },
+  "site": {
+    "message": "المزيد من هذا الموقع"
+  },
+  "moveToTrash": {
+    "message": "نقل إلى المهملات"
+  },
+  "deleteNow": {
+    "message": "حذف الآن"
+  },
+  "delete": {
+    "message": "حذف"
+  },
+  "confirmTitle": {
+    "message": "هل تريد الحذف نهائيًا؟"
+  },
+  "confirmText": {
+    "message": "ستُزال هذه الزيارات من سجلّ Chrome، ولا يمكن التراجع عن ذلك."
+  },
+  "jumpToDate": {
+    "message": "الانتقال إلى تاريخ"
+  },
+  "from": {
+    "message": "من"
+  },
+  "to": {
+    "message": "إلى"
+  },
+  "trash": {
+    "message": "المهملات"
+  },
+  "trashNote": {
+    "message": "العناصر هنا مخفية في True History، لكنها تبقى في Chrome (عبر Ctrl+H وشريط العناوين) حتى تنتهي مدتها. وإذا أزلت الإضافة فستبقى في Chrome."
+  },
+  "trashEmpty": {
+    "message": "المهملات فارغة."
+  },
+  "restore": {
+    "message": "استعادة"
+  },
+  "restoreAll": {
+    "message": "استعادة الكل"
+  },
+  "emptyTrash": {
+    "message": "إفراغ المهملات"
+  },
+  "expires": {
+    "message": "الحذف النهائي {when}"
+  },
+  "updateAvailable": {
+    "message": "الإصدار {version} متاح"
+  },
+  "updateCheck": {
+    "message": "التحقّق من الإصدارات الجديدة"
+  },
+  "updateNote": {
+    "message": "يسأل GitHub مرة في اليوم. هذا هو طلب الشبكة الوحيد ولا يرسل أي سجلّ."
+  },
+  "website": {
+    "message": "موقع ويب"
+  },
+  "onDevice": {
+    "message": "ملف على هذا الكمبيوتر"
+  },
+  "htmlFile": {
+    "message": "ملف HTML"
+  },
+  "otherFile": {
+    "message": "ملف"
+  },
+  "insecure": {
+    "message": "غير آمن"
+  },
+  "insecureHint": {
+    "message": "موقع غير مشفّر (http)"
+  },
+  "lookalike": {
+    "message": "تحقّق"
+  },
+  "lookalikeHint": {
+    "message": "عنوان يحتوي على رموز خاصة وقد يقلّد موقعًا آخر"
+  },
+  "secGeneral": {
+    "message": "عام"
+  },
+  "secList": {
+    "message": "القائمة"
+  },
+  "secThemes": {
+    "message": "سمات جاهزة"
+  },
+  "secColors": {
+    "message": "الألوان"
+  },
+  "secImage": {
+    "message": "صورة الخلفية"
+  },
+  "language": {
+    "message": "اللغة"
+  },
+  "automatic": {
+    "message": "تلقائي"
+  },
+  "open": {
+    "message": "النقر يفتح في"
+  },
+  "current": {
+    "message": "علامة التبويب الحالية"
+  },
+  "newtab": {
+    "message": "علامة تبويب جديدة"
+  },
+  "listPreset": {
+    "message": "الأيام السابقة"
+  },
+  "gradual": {
+    "message": "تدريجي"
+  },
+  "allOpen": {
+    "message": "الكل مفتوح"
+  },
+  "compactList": {
+    "message": "مختصر"
+  },
+  "custom": {
+    "message": "مخصّص"
+  },
+  "fullDays": {
+    "message": "أيام مفتوحة بالكامل"
+  },
+  "previewDays": {
+    "message": "أيام مع معاينة"
+  },
+  "previewRows": {
+    "message": "أسطر المعاينة"
+  },
+  "monthAfter": {
+    "message": "التجميع حسب الشهر بعد (أيام)"
+  },
+  "trashDuration": {
+    "message": "مدة البقاء في المهملات"
+  },
+  "hours48": {
+    "message": "48 س"
+  },
+  "hours24": {
+    "message": "24 س"
+  },
+  "hours1": {
+    "message": "ساعة"
+  },
+  "off": {
+    "message": "إيقاف"
+  },
+  "density": {
+    "message": "التباعد"
+  },
+  "comfortable": {
+    "message": "مريح"
+  },
+  "compact": {
+    "message": "متقارب"
+  },
+  "merge": {
+    "message": "دمج الزيارات المتكررة"
+  },
+  "domain": {
+    "message": "عرض الموقع"
+  },
+  "time": {
+    "message": "عرض الوقت"
+  },
+  "warnings": {
+    "message": "التحذير من المواقع الخطرة"
+  },
+  "blur": {
+    "message": "تمويه حتى تمرير المؤشر"
+  },
+  "theme": {
+    "message": "المظهر"
+  },
+  "system": {
+    "message": "النظام"
+  },
+  "light": {
+    "message": "فاتح"
+  },
+  "dark": {
+    "message": "داكن"
+  },
+  "accent": {
+    "message": "لون التمييز"
+  },
+  "blue": {
+    "message": "أزرق"
+  },
+  "green": {
+    "message": "أخضر"
+  },
+  "purple": {
+    "message": "بنفسجي"
+  },
+  "red": {
+    "message": "أحمر"
+  },
+  "orange": {
+    "message": "برتقالي"
+  },
+  "themeNote": {
+    "message": "عند استخدام خلفية مخصّصة يتبع الوضع الفاتح أو الداكن لونك."
+  },
+  "cBg": {
+    "message": "الخلفية"
+  },
+  "cCard": {
+    "message": "البطاقات"
+  },
+  "cText": {
+    "message": "النص"
+  },
+  "autoColor": {
+    "message": "تلقائي"
+  },
+  "customColor": {
+    "message": "اختيار لون"
+  },
+  "hue": {
+    "message": "درجة اللون"
+  },
+  "dropper": {
+    "message": "القطّارة"
+  },
+  "contrastNote": {
+    "message": "تصعب قراءة النص على هذا اللون."
+  },
+  "chooseImage": {
+    "message": "اختيار صورة"
+  },
+  "removeImage": {
+    "message": "إزالة"
+  },
+  "imageBad": {
+    "message": "هذا الملف ليس صورة قابلة للقراءة."
+  },
+  "imageBig": {
+    "message": "الصورة أكبر من أن تُحفظ."
+  },
+  "cover": {
+    "message": "ملء"
+  },
+  "contain": {
+    "message": "احتواء"
+  },
+  "stretch": {
+    "message": "تمديد"
+  },
+  "tile": {
+    "message": "تجانب"
+  },
+  "centerImg": {
+    "message": "في الوسط"
+  },
+  "imgPos": {
+    "message": "المحاذاة"
+  },
+  "top": {
+    "message": "أعلى"
+  },
+  "middle": {
+    "message": "وسط"
+  },
+  "bottom": {
+    "message": "أسفل"
+  },
+  "tileSize": {
+    "message": "حجم المربّع"
+  },
+  "dim": {
+    "message": "غشاوة فوق الصورة"
+  },
+  "soft": {
+    "message": "التمويه"
+  },
+  "alpha": {
+    "message": "عتامة البطاقات"
+  },
+  "resetLook": {
+    "message": "إعادة ضبط المظهر"
+  },
+  "clearData": {
+    "message": "حذف بيانات التصفّح"
+  },
+  "fullPage": {
+    "message": "صفحة سجلّ Chrome"
+  },
+  "privacy": {
+    "message": "يبقى سجلّك في متصفّحك ولا يُرسل إلى أي مكان."
+  },
+  "theme_chrome": {
+    "message": "Chrome"
+  },
+  "theme_ocean": {
+    "message": "المحيط"
+  },
+  "theme_forest": {
+    "message": "الغابة"
+  },
+  "theme_sunset": {
+    "message": "الغروب"
+  },
+  "theme_violet": {
+    "message": "ليل بنفسجي"
+  },
+  "theme_paper": {
+    "message": "ورق"
+  }
+}

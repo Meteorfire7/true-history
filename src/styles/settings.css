@@ -6,13 +6,13 @@ h3 { margin: 1rem 0 0.4rem; font-size: 0.75rem; font-weight: 600; color: var(--a
 .line:has(> .chips) { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0.35rem; padding: 0.5rem 0; }
 .warn { color: var(--warn); }
 select { padding: 0.3rem 0.5rem; border: 0; border-radius: 0.5rem; background: var(--card); }
-output { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+output { margin-inline-start: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
 #themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: 0.4rem; }
 #themes button { display: grid; justify-items: center; gap: 0.3rem; padding: 0.5rem 0.25rem; border: 0.12rem solid transparent; border-radius: 0.75rem; background: var(--hover); font-size: 0.75rem; }
 #themes button[aria-pressed="true"] { border-color: var(--accent); }
 #themes span { display: flex; }
 #themes b { font-weight: 400; }
-#themes i { width: 1.1rem; height: 1.1rem; margin-left: -0.25rem; border-radius: 50%; border: 0.07rem solid var(--muted); background: var(--bg); }
+#themes i { width: 1.1rem; height: 1.1rem; margin-inline-start: -0.25rem; border-radius: 50%; border: 0.07rem solid var(--muted); background: var(--bg); }
 
 .chips { display: flex; flex-wrap: wrap; gap: 0.25rem; }
 .chips label { position: relative; }
@@ -49,10 +49,10 @@ output { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-n
 .slider { row-gap: 0.25rem; }
 .slider input { flex: 0 0 100%; margin: 0; accent-color: var(--accent); }
 .line:has(> #thumb) { justify-content: flex-end; }
-#thumb { margin-right: auto; width: 3.5rem; height: 2.5rem; border-radius: 0.4rem; background: var(--bg) center / cover no-repeat; border: 0.07rem solid var(--muted); }
+#thumb { margin-inline-end: auto; width: 3.5rem; height: 2.5rem; border-radius: 0.4rem; background: var(--bg) center / cover no-repeat; border: 0.07rem solid var(--muted); }
 #imageOptions > .chips { padding: 0.4rem 0; }
 
 .switch { appearance: none; position: relative; width: 2rem !important; height: 1.15rem !important; margin: 0; border-radius: 2rem; background: color-mix(in srgb, var(--muted) 45%, transparent); cursor: pointer; }
-.switch::after { content: ""; position: absolute; top: 0.15rem; left: 0.15rem; width: 0.85rem; height: 0.85rem; border-radius: 50%; background: #fff; }
+.switch::after { content: ""; position: absolute; top: 0.15rem; inset-inline-start: 0.15rem; width: 0.85rem; height: 0.85rem; border-radius: 50%; background: #fff; }
 .switch:checked { background: var(--accent); }
-.switch:checked::after { left: 1rem; }
+.switch:checked::after { inset-inline-start: 1rem; }

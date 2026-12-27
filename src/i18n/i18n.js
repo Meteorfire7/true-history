@@ -4,6 +4,8 @@
  */
 import { LANGUAGES } from '../settings/schema.js';
 
+const RIGHT_TO_LEFT = ['ar', 'he'];
+
 let messages = {};
 let fallback = {};
 export let locale = 'en';
@@ -15,9 +17,13 @@ async function read(code) {
 
 /** Browser language to one of ours, e.g. "es-419" -> "es". */
 export function matchLanguage(uiLanguage) {
-  const [base] = uiLanguage.split(/[-_]/);
+  const [base, ...rest] = uiLanguage.split(/[-_]/);
   if (base === 'pt') return 'pt_BR';
-  if (base === 'zh') return 'zh_CN';
+  // Traditional characters: Taiwan, Hong Kong, Macau.
+  if (base === 'zh') return rest.some(part => ['TW', 'HK', 'MO', 'Hant'].includes(part)) ? 'zh_TW' : 'zh_CN';
+  // Old codes some systems still report.
+  if (base === 'iw') return 'he';
+  if (base === 'in') return 'id';
   return Object.hasOwn(LANGUAGES, base) ? base : 'en';
 }
 
@@ -29,6 +35,7 @@ export async function setLanguage(setting) {
   // In automatic mode keep the regional date format, e.g. en-GB.
   locale = setting === 'auto' && browser.startsWith(code.slice(0, 2)) ? browser : code.replace('_', '-');
   document.documentElement.lang = locale;
+  document.documentElement.dir = RIGHT_TO_LEFT.includes(code) ? 'rtl' : 'ltr';
 }
 
 /** @param {string} key @param {Record<string, string | number>} [values] fills {name} marks */

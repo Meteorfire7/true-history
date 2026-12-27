@@ -1,0 +1,377 @@
+{
+  "description": {
+    "message": "Je geschiedenis op tijdvolgorde in het zijpaneel. Zonder groepen."
+  },
+  "search": {
+    "message": "Zoeken in geschiedenis"
+  },
+  "clear": {
+    "message": "Wissen"
+  },
+  "settings": {
+    "message": "Instellingen"
+  },
+  "close": {
+    "message": "Sluiten"
+  },
+  "cancel": {
+    "message": "Annuleren"
+  },
+  "today": {
+    "message": "Vandaag"
+  },
+  "yesterday": {
+    "message": "Gisteren"
+  },
+  "loading": {
+    "message": "Laden…"
+  },
+  "empty": {
+    "message": "Geen resultaten"
+  },
+  "error": {
+    "message": "Kan de geschiedenis niet lezen"
+  },
+  "showMore": {
+    "message": "Nog {n} tonen"
+  },
+  "times": {
+    "message": "{n} keer"
+  },
+  "selected": {
+    "message": "Geselecteerd: {n}"
+  },
+  "select": {
+    "message": "Selecteren"
+  },
+  "more": {
+    "message": "Meer acties"
+  },
+  "openTab": {
+    "message": "Openen in nieuw tabblad"
+  },
+  "openWindow": {
+    "message": "Openen in nieuw venster"
+  },
+  "copy": {
+    "message": "Link kopiëren"
+  },
+  "cleanCopy": {
+    "message": "Link zonder tracking kopiëren"
+  },
+  "site": {
+    "message": "Meer van deze site"
+  },
+  "moveToTrash": {
+    "message": "Naar prullenbak"
+  },
+  "deleteNow": {
+    "message": "Nu verwijderen"
+  },
+  "delete": {
+    "message": "Verwijderen"
+  },
+  "confirmTitle": {
+    "message": "Definitief verwijderen?"
+  },
+  "confirmText": {
+    "message": "Deze bezoeken worden uit de Chrome-geschiedenis verwijderd. Dit kan niet ongedaan worden gemaakt."
+  },
+  "jumpToDate": {
+    "message": "Naar datum"
+  },
+  "from": {
+    "message": "Van"
+  },
+  "to": {
+    "message": "Tot"
+  },
+  "trash": {
+    "message": "Prullenbak"
+  },
+  "trashNote": {
+    "message": "Deze items zijn verborgen in True History, maar Chrome heeft ze nog (Ctrl+H en adresbalk) tot ze verlopen. Verwijder je de extensie, dan blijven ze in Chrome."
+  },
+  "trashEmpty": {
+    "message": "De prullenbak is leeg."
+  },
+  "restore": {
+    "message": "Herstellen"
+  },
+  "restoreAll": {
+    "message": "Alles herstellen"
+  },
+  "emptyTrash": {
+    "message": "Prullenbak legen"
+  },
+  "expires": {
+    "message": "Definitief verwijderd {when}"
+  },
+  "updateAvailable": {
+    "message": "Versie {version} is beschikbaar"
+  },
+  "updateCheck": {
+    "message": "Controleren op nieuwe versies"
+  },
+  "updateNote": {
+    "message": "Vraagt het één keer per dag aan GitHub. Dit is het enige netwerkverzoek en er gaat geen geschiedenis mee."
+  },
+  "website": {
+    "message": "Website"
+  },
+  "onDevice": {
+    "message": "Bestand op deze computer"
+  },
+  "htmlFile": {
+    "message": "HTML-bestand"
+  },
+  "otherFile": {
+    "message": "Bestand"
+  },
+  "insecure": {
+    "message": "Niet beveiligd"
+  },
+  "insecureHint": {
+    "message": "Site zonder versleuteling (http)"
+  },
+  "lookalike": {
+    "message": "Controleer"
+  },
+  "lookalikeHint": {
+    "message": "Adres met speciale tekens, kan een andere site nabootsen"
+  },
+  "secGeneral": {
+    "message": "Algemeen"
+  },
+  "secList": {
+    "message": "Lijst"
+  },
+  "secThemes": {
+    "message": "Kant-en-klare thema's"
+  },
+  "secColors": {
+    "message": "Kleuren"
+  },
+  "secImage": {
+    "message": "Achtergrondafbeelding"
+  },
+  "language": {
+    "message": "Taal"
+  },
+  "automatic": {
+    "message": "Automatisch"
+  },
+  "open": {
+    "message": "Klik opent in"
+  },
+  "current": {
+    "message": "Huidig tabblad"
+  },
+  "newtab": {
+    "message": "Nieuw tabblad"
+  },
+  "listPreset": {
+    "message": "Oudere dagen"
+  },
+  "gradual": {
+    "message": "Geleidelijk"
+  },
+  "allOpen": {
+    "message": "Alles open"
+  },
+  "compactList": {
+    "message": "Compact"
+  },
+  "custom": {
+    "message": "Aangepast"
+  },
+  "fullDays": {
+    "message": "Dagen volledig open"
+  },
+  "previewDays": {
+    "message": "Dagen met voorbeeld"
+  },
+  "previewRows": {
+    "message": "Regels in een voorbeeld"
+  },
+  "monthAfter": {
+    "message": "Per maand groeperen na (dagen)"
+  },
+  "trashDuration": {
+    "message": "Bewaren in prullenbak"
+  },
+  "hours48": {
+    "message": "48 u"
+  },
+  "hours24": {
+    "message": "24 u"
+  },
+  "hours1": {
+    "message": "1 u"
+  },
+  "off": {
+    "message": "Uit"
+  },
+  "density": {
+    "message": "Afstand"
+  },
+  "comfortable": {
+    "message": "Ruim"
+  },
+  "compact": {
+    "message": "Compact"
+  },
+  "merge": {
+    "message": "Herhaalde bezoeken samenvoegen"
+  },
+  "domain": {
+    "message": "Site tonen"
+  },
+  "time": {
+    "message": "Tijd tonen"
+  },
+  "warnings": {
+    "message": "Waarschuwen voor riskante sites"
+  },
+  "blur": {
+    "message": "Vervagen tot je aanwijst"
+  },
+  "theme": {
+    "message": "Thema"
+  },
+  "system": {
+    "message": "Systeem"
+  },
+  "light": {
+    "message": "Licht"
+  },
+  "dark": {
+    "message": "Donker"
+  },
+  "accent": {
+    "message": "Accent"
+  },
+  "blue": {
+    "message": "Blauw"
+  },
+  "green": {
+    "message": "Groen"
+  },
+  "purple": {
+    "message": "Paars"
+  },
+  "red": {
+    "message": "Rood"
+  },
+  "orange": {
+    "message": "Oranje"
+  },
+  "themeNote": {
+    "message": "Bij een eigen achtergrond volgt licht of donker jouw kleur."
+  },
+  "cBg": {
+    "message": "Achtergrond"
+  },
+  "cCard": {
+    "message": "Kaarten"
+  },
+  "cText": {
+    "message": "Tekst"
+  },
+  "autoColor": {
+    "message": "Auto"
+  },
+  "customColor": {
+    "message": "Kies een kleur"
+  },
+  "hue": {
+    "message": "Tint"
+  },
+  "dropper": {
+    "message": "Pipet"
+  },
+  "contrastNote": {
+    "message": "Tekst is moeilijk leesbaar op deze kleur."
+  },
+  "chooseImage": {
+    "message": "Afbeelding kiezen"
+  },
+  "removeImage": {
+    "message": "Verwijderen"
+  },
+  "imageBad": {
+    "message": "Dit bestand is geen leesbare afbeelding."
+  },
+  "imageBig": {
+    "message": "Afbeelding is te groot om op te slaan."
+  },
+  "cover": {
+    "message": "Vullen"
+  },
+  "contain": {
+    "message": "Passend"
+  },
+  "stretch": {
+    "message": "Uitrekken"
+  },
+  "tile": {
+    "message": "Tegels"
+  },
+  "centerImg": {
+    "message": "Gecentreerd"
+  },
+  "imgPos": {
+    "message": "Uitlijnen"
+  },
+  "top": {
+    "message": "Boven"
+  },
+  "middle": {
+    "message": "Midden"
+  },
+  "bottom": {
+    "message": "Onder"
+  },
+  "tileSize": {
+    "message": "Tegelgrootte"
+  },
+  "dim": {
+    "message": "Waas over afbeelding"
+  },
+  "soft": {
+    "message": "Vervaging"
+  },
+  "alpha": {
+    "message": "Dekking van kaarten"
+  },
+  "resetLook": {
+    "message": "Uiterlijk herstellen"
+  },
+  "clearData": {
+    "message": "Browsegegevens wissen"
+  },
+  "fullPage": {
+    "message": "Chrome-geschiedenispagina"
+  },
+  "privacy": {
+    "message": "Je geschiedenis blijft in je browser: ze wordt nergens heen gestuurd."
+  },
+  "theme_chrome": {
+    "message": "Chrome"
+  },
+  "theme_ocean": {
+    "message": "Oceaan"
+  },
+  "theme_forest": {
+    "message": "Bos"
+  },
+  "theme_sunset": {
+    "message": "Zonsondergang"
+  },
+  "theme_violet": {
+    "message": "Violette nacht"
+  },
+  "theme_paper": {
+    "message": "Papier"
+  }
+}

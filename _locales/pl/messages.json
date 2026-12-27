@@ -1,0 +1,377 @@
+{
+  "description": {
+    "message": "Twoja historia w kolejności czasu w panelu bocznym. Bez grup."
+  },
+  "search": {
+    "message": "Szukaj w historii"
+  },
+  "clear": {
+    "message": "Wyczyść"
+  },
+  "settings": {
+    "message": "Ustawienia"
+  },
+  "close": {
+    "message": "Zamknij"
+  },
+  "cancel": {
+    "message": "Anuluj"
+  },
+  "today": {
+    "message": "Dzisiaj"
+  },
+  "yesterday": {
+    "message": "Wczoraj"
+  },
+  "loading": {
+    "message": "Wczytywanie…"
+  },
+  "empty": {
+    "message": "Brak wyników"
+  },
+  "error": {
+    "message": "Nie udało się odczytać historii"
+  },
+  "showMore": {
+    "message": "Pokaż więcej: {n}"
+  },
+  "times": {
+    "message": "Odwiedziny: {n}"
+  },
+  "selected": {
+    "message": "Zaznaczone: {n}"
+  },
+  "select": {
+    "message": "Zaznacz"
+  },
+  "more": {
+    "message": "Więcej działań"
+  },
+  "openTab": {
+    "message": "Otwórz w nowej karcie"
+  },
+  "openWindow": {
+    "message": "Otwórz w nowym oknie"
+  },
+  "copy": {
+    "message": "Kopiuj link"
+  },
+  "cleanCopy": {
+    "message": "Kopiuj link bez śledzenia"
+  },
+  "site": {
+    "message": "Więcej z tej witryny"
+  },
+  "moveToTrash": {
+    "message": "Przenieś do kosza"
+  },
+  "deleteNow": {
+    "message": "Usuń teraz"
+  },
+  "delete": {
+    "message": "Usuń"
+  },
+  "confirmTitle": {
+    "message": "Usunąć na zawsze?"
+  },
+  "confirmText": {
+    "message": "Te odwiedziny znikną z historii Chrome. Tego nie można cofnąć."
+  },
+  "jumpToDate": {
+    "message": "Przejdź do daty"
+  },
+  "from": {
+    "message": "Od"
+  },
+  "to": {
+    "message": "Do"
+  },
+  "trash": {
+    "message": "Kosz"
+  },
+  "trashNote": {
+    "message": "Te pozycje są ukryte w True History, ale Chrome nadal je ma (Ctrl+H i pasek adresu), dopóki nie wygasną. Jeśli usuniesz rozszerzenie, zostaną w Chrome."
+  },
+  "trashEmpty": {
+    "message": "Kosz jest pusty."
+  },
+  "restore": {
+    "message": "Przywróć"
+  },
+  "restoreAll": {
+    "message": "Przywróć wszystko"
+  },
+  "emptyTrash": {
+    "message": "Opróżnij kosz"
+  },
+  "expires": {
+    "message": "Trwałe usunięcie {when}"
+  },
+  "updateAvailable": {
+    "message": "Dostępna jest wersja {version}"
+  },
+  "updateCheck": {
+    "message": "Sprawdzaj nowe wersje"
+  },
+  "updateNote": {
+    "message": "Raz dziennie pyta GitHub. To jedyne połączenie z siecią i nie wysyła historii."
+  },
+  "website": {
+    "message": "Witryna"
+  },
+  "onDevice": {
+    "message": "Plik na tym komputerze"
+  },
+  "htmlFile": {
+    "message": "Plik HTML"
+  },
+  "otherFile": {
+    "message": "Plik"
+  },
+  "insecure": {
+    "message": "Niezabezpieczona"
+  },
+  "insecureHint": {
+    "message": "Witryna bez szyfrowania (http)"
+  },
+  "lookalike": {
+    "message": "Sprawdź"
+  },
+  "lookalikeHint": {
+    "message": "Adres ze znakami specjalnymi, może udawać inną witrynę"
+  },
+  "secGeneral": {
+    "message": "Ogólne"
+  },
+  "secList": {
+    "message": "Lista"
+  },
+  "secThemes": {
+    "message": "Gotowe motywy"
+  },
+  "secColors": {
+    "message": "Kolory"
+  },
+  "secImage": {
+    "message": "Obraz w tle"
+  },
+  "language": {
+    "message": "Język"
+  },
+  "automatic": {
+    "message": "Automatycznie"
+  },
+  "open": {
+    "message": "Kliknięcie otwiera w"
+  },
+  "current": {
+    "message": "Bieżącej karcie"
+  },
+  "newtab": {
+    "message": "Nowej karcie"
+  },
+  "listPreset": {
+    "message": "Starsze dni"
+  },
+  "gradual": {
+    "message": "Stopniowo"
+  },
+  "allOpen": {
+    "message": "Wszystko otwarte"
+  },
+  "compactList": {
+    "message": "Zwarty"
+  },
+  "custom": {
+    "message": "Własny"
+  },
+  "fullDays": {
+    "message": "Dni w pełni otwarte"
+  },
+  "previewDays": {
+    "message": "Dni z podglądem"
+  },
+  "previewRows": {
+    "message": "Wiersze w podglądzie"
+  },
+  "monthAfter": {
+    "message": "Grupuj według miesięcy po (dniach)"
+  },
+  "trashDuration": {
+    "message": "Trzymaj w koszu"
+  },
+  "hours48": {
+    "message": "48 godz."
+  },
+  "hours24": {
+    "message": "24 godz."
+  },
+  "hours1": {
+    "message": "1 godz."
+  },
+  "off": {
+    "message": "Wył."
+  },
+  "density": {
+    "message": "Odstępy"
+  },
+  "comfortable": {
+    "message": "Wygodne"
+  },
+  "compact": {
+    "message": "Zwarte"
+  },
+  "merge": {
+    "message": "Łącz powtórne odwiedziny"
+  },
+  "domain": {
+    "message": "Pokazuj witrynę"
+  },
+  "time": {
+    "message": "Pokazuj godzinę"
+  },
+  "warnings": {
+    "message": "Ostrzegaj przed ryzykownymi witrynami"
+  },
+  "blur": {
+    "message": "Rozmywaj do najechania"
+  },
+  "theme": {
+    "message": "Motyw"
+  },
+  "system": {
+    "message": "Systemowy"
+  },
+  "light": {
+    "message": "Jasny"
+  },
+  "dark": {
+    "message": "Ciemny"
+  },
+  "accent": {
+    "message": "Akcent"
+  },
+  "blue": {
+    "message": "Niebieski"
+  },
+  "green": {
+    "message": "Zielony"
+  },
+  "purple": {
+    "message": "Fioletowy"
+  },
+  "red": {
+    "message": "Czerwony"
+  },
+  "orange": {
+    "message": "Pomarańczowy"
+  },
+  "themeNote": {
+    "message": "Przy własnym tle jasny lub ciemny motyw wynika z jego koloru."
+  },
+  "cBg": {
+    "message": "Tło"
+  },
+  "cCard": {
+    "message": "Karty"
+  },
+  "cText": {
+    "message": "Tekst"
+  },
+  "autoColor": {
+    "message": "Auto"
+  },
+  "customColor": {
+    "message": "Wybierz kolor"
+  },
+  "hue": {
+    "message": "Odcień"
+  },
+  "dropper": {
+    "message": "Kroplomierz"
+  },
+  "contrastNote": {
+    "message": "Tekst jest słabo czytelny na tym kolorze."
+  },
+  "chooseImage": {
+    "message": "Wybierz obraz"
+  },
+  "removeImage": {
+    "message": "Usuń"
+  },
+  "imageBad": {
+    "message": "Ten plik nie jest czytelnym obrazem."
+  },
+  "imageBig": {
+    "message": "Obraz jest zbyt duży, aby go zapisać."
+  },
+  "cover": {
+    "message": "Wypełnij"
+  },
+  "contain": {
+    "message": "Dopasuj"
+  },
+  "stretch": {
+    "message": "Rozciągnij"
+  },
+  "tile": {
+    "message": "Kafelki"
+  },
+  "centerImg": {
+    "message": "Wyśrodkowany"
+  },
+  "imgPos": {
+    "message": "Wyrównanie"
+  },
+  "top": {
+    "message": "Góra"
+  },
+  "middle": {
+    "message": "Środek"
+  },
+  "bottom": {
+    "message": "Dół"
+  },
+  "tileSize": {
+    "message": "Rozmiar kafelka"
+  },
+  "dim": {
+    "message": "Przesłona na obrazie"
+  },
+  "soft": {
+    "message": "Rozmycie"
+  },
+  "alpha": {
+    "message": "Krycie kart"
+  },
+  "resetLook": {
+    "message": "Przywróć wygląd"
+  },
+  "clearData": {
+    "message": "Usuń dane przeglądania"
+  },
+  "fullPage": {
+    "message": "Strona historii Chrome"
+  },
+  "privacy": {
+    "message": "Twoja historia zostaje w przeglądarce: nigdzie nie jest wysyłana."
+  },
+  "theme_chrome": {
+    "message": "Chrome"
+  },
+  "theme_ocean": {
+    "message": "Ocean"
+  },
+  "theme_forest": {
+    "message": "Las"
+  },
+  "theme_sunset": {
+    "message": "Zachód słońca"
+  },
+  "theme_violet": {
+    "message": "Fioletowa noc"
+  },
+  "theme_paper": {
+    "message": "Papier"
+  }
+}

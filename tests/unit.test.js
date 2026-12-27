@@ -10,6 +10,7 @@ import { riskOf, withoutTracking } from '../src/core/url.js';
 import { planView, PRESETS } from '../src/history/bands.js';
 import { hiddenIds, readTrash, toTrashItems } from '../src/history/trash.js';
 import { VisitIndex } from '../src/history/visit-index.js';
+import { matchLanguage } from '../src/i18n/i18n.js';
 import { FIELDS, LANGUAGES, sanitize } from '../src/settings/schema.js';
 import { targetOf } from '../src/ui/row.js';
 
@@ -106,6 +107,11 @@ test('every language has every key, with the same {marks}', () => {
     .map(name => readFileSync(new URL(`../src/${name}`, import.meta.url), 'utf8')).join('\n');
   const used = [...sources.matchAll(/(?:\bt\('|data-i18n(?:-label|-placeholder)?=")(\w+)['"]/g)].map(match => match[1]);
   assert.deepEqual(used.filter(key => !english[key]), []);
+});
+
+test('browser languages map to ours', () => {
+  const cases = { 'es-419': 'es', 'pt-PT': 'pt_BR', 'zh-TW': 'zh_TW', 'zh-HK': 'zh_TW', 'zh-CN': 'zh_CN', iw: 'he', 'ar-EG': 'ar', sv: 'en' };
+  for (const [browser, ours] of Object.entries(cases)) assert.equal(matchLanguage(browser), ours, browser);
 });
 
 test('privacy: one external request, and the manifest blocks the rest', () => {

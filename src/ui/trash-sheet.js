@@ -20,7 +20,7 @@ export function createTrashSheet(current) {
     return el('div', { className: 'trash-row' },
       favicon(item.url),
       el('div', { className: 'trash-text' },
-        el('span', { className: 'title', textContent: name, title: item.url }),
+        el('span', { className: 'title', dir: 'auto', textContent: name, title: item.url }),
         el('small', { textContent: t('expires', { when: relativeFuture(item.expiresAt) }) })),
       restore, remove);
   }

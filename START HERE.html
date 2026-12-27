@@ -10,10 +10,10 @@
   header { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
   header img { width: 3.5rem; }
   h1 { margin: 0; flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; font-size: 1.8rem; color: #fdd247; line-height: 1.2; }
-  select { margin-left: auto; font: inherit; font-size: 0.9rem; padding: 0.3rem 0.5rem; border-radius: 0.5rem; border: 0.07rem solid #6b5520; background: #221c10; color: inherit; }
+  select { margin-inline-start: auto; font: inherit; font-size: 0.9rem; padding: 0.3rem 0.5rem; border-radius: 0.5rem; border: 0.07rem solid #6b5520; background: #221c10; color: inherit; }
   ol { list-style: none; padding: 0; counter-reset: step; }
-  li { counter-increment: step; position: relative; margin-bottom: 1rem; padding: 1rem 1.25rem 1rem 4rem; border-radius: 1rem; background: #221c10; }
-  li::before { content: counter(step); position: absolute; left: 1.1rem; top: 1.15rem; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(#fdd247, #db9208); color: #17130b; font-weight: 700; }
+  li { counter-increment: step; position: relative; margin-bottom: 1rem; padding-block: 1rem; padding-inline: 4rem 1.25rem; border-radius: 1rem; background: #221c10; }
+  li::before { content: counter(step); position: absolute; inset-inline-start: 1.1rem; top: 1.15rem; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(#fdd247, #db9208); color: #17130b; font-weight: 700; }
   h2 { margin: 0 0 0.25rem; font-size: 1.15rem; color: #fff; }
   p { margin: 0; }
   b { color: #fdd247; }
@@ -312,6 +312,356 @@ const TEXTS = {
   ],
   "keep": "不要移动或删除 true-history 文件夹：Chrome 从这里读取扩展程序。",
   "up": "更新时，下载新的压缩包，替换同一文件夹中的文件，然后点击 True History 卡片上的圆形箭头。"
+ },
+ "zh_TW": {
+  "name": "繁體中文",
+  "title": "安裝 True History",
+  "intro": "大約五分鐘，不需要任何經驗。請依序操作。",
+  "copy": "複製",
+  "copied": "已複製",
+  "s": [
+   [
+    "替擴充功能準備位置",
+    "開啟「<b>文件</b>」，建立名為「<b>擴充功能</b>」的資料夾。在裡面再建立一個名稱必須是 <bdi><b>true-history</b></bdi> 的資料夾。每個擴充功能一個資料夾。"
+   ],
+   [
+    "把檔案放進去",
+    "在下載的 true-history.zip 上按右鍵，選「解壓縮全部」，按「瀏覽」，選取剛建立的 <bdi><b>true-history</b></bdi> 資料夾。只打開壓縮檔是不夠的。最後 manifest.json 應直接位於 <bdi><b>true-history</b></bdi> 內。"
+   ],
+   [
+    "開啟擴充功能頁面",
+    "Chrome 不允許任何網頁替你開啟它。請複製下面的網址，貼到 Chrome 上方的網址列，再按 Enter。"
+   ],
+   [
+    "打開開關",
+    "在右上角開啟「<b>開發人員模式</b> <bdi>(Developer mode)</bdi>」。"
+   ],
+   [
+    "加入擴充功能",
+    "在左上角按「<b>載入未封裝項目</b> <bdi>(Load unpacked)</bdi>」，選取 <bdi><b>true-history</b></bdi> 資料夾。"
+   ],
+   [
+    "固定圖示",
+    "點網址列旁的拼圖圖示，再點 True History 旁的圖釘。完成。"
+   ]
+  ],
+  "keep": "請勿移動或刪除 true-history 資料夾：Chrome 是從這裡讀取擴充功能。",
+  "up": "更新時，下載新的壓縮檔，取代同一資料夾中的檔案，再按 True History 卡片上的圓形箭頭。"
+ },
+ "ru": {
+  "name": "Русский",
+  "title": "Установка True History",
+  "intro": "Пять минут, опыт не нужен. Выполняйте шаги по порядку.",
+  "copy": "Копировать",
+  "copied": "Скопировано",
+  "s": [
+   [
+    "Подготовьте место для расширений",
+    "Откройте «<b>Документы</b>» и создайте папку «<b>Расширения</b>». Внутри создайте ещё одну с точным названием <bdi><b>true-history</b></bdi>. Одна папка на каждое расширение."
+   ],
+   [
+    "Положите туда файлы",
+    "Щёлкните правой кнопкой по скачанному true-history.zip, выберите «Извлечь все», нажмите «Обзор» и укажите только что созданную папку <bdi><b>true-history</b></bdi>. Просто открыть архив недостаточно. В итоге manifest.json должен лежать прямо в <bdi><b>true-history</b></bdi>."
+   ],
+   [
+    "Откройте страницу расширений",
+    "Chrome не позволяет сайтам открывать её за вас. Скопируйте этот адрес, вставьте в строку вверху Chrome и нажмите Enter."
+   ],
+   [
+    "Включите переключатель",
+    "Справа вверху включите «<b>Режим разработчика</b> <bdi>(Developer mode)</bdi>»."
+   ],
+   [
+    "Добавьте расширение",
+    "Слева вверху нажмите «<b>Загрузить распакованное расширение</b> <bdi>(Load unpacked)</bdi>» и выберите папку <bdi><b>true-history</b></bdi>."
+   ],
+   [
+    "Закрепите",
+    "Нажмите на значок пазла рядом с адресной строкой, затем на булавку возле True History. Готово."
+   ]
+  ],
+  "keep": "Не перемещайте и не удаляйте папку true-history: Chrome читает расширение оттуда.",
+  "up": "Чтобы обновить, скачайте новый архив, замените файлы в той же папке и нажмите круглую стрелку на карточке True History."
+ },
+ "pl": {
+  "name": "Polski",
+  "title": "Instalacja True History",
+  "intro": "Pięć minut, bez żadnego doświadczenia. Wykonuj kroki po kolei.",
+  "copy": "Kopiuj",
+  "copied": "Skopiowano",
+  "s": [
+   [
+    "Przygotuj miejsce na rozszerzenia",
+    "Otwórz „<b>Dokumenty</b>” i utwórz folder „<b>Rozszerzenia</b>”. W środku utwórz drugi o nazwie dokładnie <bdi><b>true-history</b></bdi>. Jeden folder na każde rozszerzenie."
+   ],
+   [
+    "Włóż tam pliki",
+    "Kliknij prawym przyciskiem pobrany true-history.zip, wybierz „Wyodrębnij wszystkie”, naciśnij „Przeglądaj” i wskaż utworzony przed chwilą folder <bdi><b>true-history</b></bdi>. Samo otwarcie archiwum nie wystarczy. Na koniec manifest.json musi leżeć bezpośrednio w <bdi><b>true-history</b></bdi>."
+   ],
+   [
+    "Otwórz stronę rozszerzeń",
+    "Chrome nie pozwala żadnej stronie otworzyć jej za ciebie. Skopiuj ten adres, wklej go w pasku u góry Chrome i naciśnij Enter."
+   ],
+   [
+    "Włącz przełącznik",
+    "W prawym górnym rogu włącz „<b>Tryb dewelopera</b> <bdi>(Developer mode)</bdi>”."
+   ],
+   [
+    "Dodaj rozszerzenie",
+    "W lewym górnym rogu kliknij „<b>Załaduj rozpakowane</b> <bdi>(Load unpacked)</bdi>” i wybierz folder <bdi><b>true-history</b></bdi>."
+   ],
+   [
+    "Przypnij",
+    "Kliknij ikonę puzzla obok paska adresu, a potem pinezkę przy True History. Gotowe."
+   ]
+  ],
+  "keep": "Nie przenoś ani nie usuwaj folderu true-history: Chrome czyta rozszerzenie właśnie stamtąd.",
+  "up": "Aby zaktualizować, pobierz nowy zip, podmień pliki w tym samym folderze i kliknij okrągłą strzałkę na karcie True History."
+ },
+ "tr": {
+  "name": "Türkçe",
+  "title": "True History kurulumu",
+  "intro": "Beş dakika sürer, deneyim gerekmez. Adımları sırayla izleyin.",
+  "copy": "Kopyala",
+  "copied": "Kopyalandı",
+  "s": [
+   [
+    "Uzantılara yer açın",
+    "“<b>Belgeler</b>” klasörünü açın ve “<b>Uzantılar</b>” adlı bir klasör oluşturun. İçinde adı tam olarak <bdi><b>true-history</b></bdi> olan bir klasör daha oluşturun. Her uzantıya bir klasör."
+   ],
+   [
+    "Dosyaları içine koyun",
+    "İndirdiğiniz true-history.zip dosyasına sağ tıklayın, “Tümünü ayıkla”yı seçin, “Gözat”a basın ve az önce oluşturduğunuz <bdi><b>true-history</b></bdi> klasörünü seçin. Zip dosyasını açmak yetmez. Sonunda manifest.json doğrudan <bdi><b>true-history</b></bdi> içinde olmalı."
+   ],
+   [
+    "Uzantılar sayfasını açın",
+    "Chrome hiçbir sayfanın bunu sizin yerinize açmasına izin vermez. Bu adresi kopyalayın, Chrome’un üstündeki çubuğa yapıştırın ve Enter’a basın."
+   ],
+   [
+    "Anahtarı açın",
+    "Sağ üstte “<b>Geliştirici modu</b> <bdi>(Developer mode)</bdi>” seçeneğini açın."
+   ],
+   [
+    "Uzantıyı ekleyin",
+    "Sol üstte “<b>Paketlenmemiş öğe yükle</b> <bdi>(Load unpacked)</bdi>” düğmesine basın ve <bdi><b>true-history</b></bdi> klasörünü seçin."
+   ],
+   [
+    "Sabitleyin",
+    "Adres çubuğunun yanındaki yapboz simgesine, sonra True History yanındaki raptiyeye tıklayın. Bitti."
+   ]
+  ],
+  "keep": "true-history klasörünü taşımayın ve silmeyin: Chrome uzantıyı oradan okur.",
+  "up": "Güncellemek için yeni zip’i indirin, aynı klasördeki dosyaları değiştirin ve True History kartındaki yuvarlak oka basın."
+ },
+ "ko": {
+  "name": "한국어",
+  "title": "True History 설치",
+  "intro": "5분이면 끝나고 경험이 없어도 됩니다. 순서대로 따라 하세요.",
+  "copy": "복사",
+  "copied": "복사됨",
+  "s": [
+   [
+    "확장 프로그램을 둘 곳 만들기",
+    "‘<b>문서</b>’를 열고 ‘<b>확장 프로그램</b>’라는 폴더를 만드세요. 그 안에 이름이 정확히 <bdi><b>true-history</b></bdi>인 폴더를 하나 더 만드세요. 확장 프로그램마다 폴더 하나입니다."
+   ],
+   [
+    "파일 넣기",
+    "내려받은 true-history.zip을 오른쪽 클릭하고 ‘압축 풀기’를 선택한 뒤 ‘찾아보기’를 눌러 방금 만든 <bdi><b>true-history</b></bdi> 폴더를 고르세요. 압축 파일을 열기만 해서는 안 됩니다. 마지막에 manifest.json이 <bdi><b>true-history</b></bdi> 바로 안에 있어야 합니다."
+   ],
+   [
+    "확장 프로그램 페이지 열기",
+    "Chrome은 어떤 웹페이지도 이 페이지를 대신 열지 못하게 합니다. 아래 주소를 복사해 Chrome 상단 주소창에 붙여넣고 Enter를 누르세요."
+   ],
+   [
+    "스위치 켜기",
+    "오른쪽 위의 ‘<b>개발자 모드</b> <bdi>(Developer mode)</bdi>’를 켜세요."
+   ],
+   [
+    "확장 프로그램 추가",
+    "왼쪽 위의 ‘<b>압축해제된 확장 프로그램을 로드합니다</b> <bdi>(Load unpacked)</bdi>’를 누르고 <bdi><b>true-history</b></bdi> 폴더를 선택하세요."
+   ],
+   [
+    "고정하기",
+    "주소창 옆 퍼즐 아이콘을 누른 다음 True History 옆의 핀을 누르세요. 끝입니다."
+   ]
+  ],
+  "keep": "true-history 폴더를 옮기거나 지우지 마세요. Chrome이 여기서 확장 프로그램을 읽습니다.",
+  "up": "업데이트하려면 새 zip을 내려받아 같은 폴더의 파일을 바꾼 뒤 True History 카드의 둥근 화살표를 누르세요."
+ },
+ "nl": {
+  "name": "Nederlands",
+  "title": "True History installeren",
+  "intro": "Vijf minuten, geen ervaring nodig. Volg de stappen op volgorde.",
+  "copy": "Kopiëren",
+  "copied": "Gekopieerd",
+  "s": [
+   [
+    "Maak plek voor je extensies",
+    "Open <b>Documenten</b> en maak een map met de naam <b>Extensies</b>. Maak daarin nog een map die precies <bdi><b>true-history</b></bdi> heet. Eén map per extensie."
+   ],
+   [
+    "Zet de bestanden erin",
+    "Klik met rechts op de gedownloade true-history.zip, kies Alles uitpakken, klik op Bladeren en selecteer de map <bdi><b>true-history</b></bdi> die je net hebt gemaakt. Alleen de zip openen is niet genoeg. Aan het eind moet manifest.json direct in <bdi><b>true-history</b></bdi> staan."
+   ],
+   [
+    "Open de extensiepagina",
+    "Chrome laat geen enkele webpagina dit voor je doen. Kopieer dit adres, plak het in de balk bovenaan Chrome en druk op Enter."
+   ],
+   [
+    "Zet de schakelaar aan",
+    "Zet rechtsboven <b>Ontwikkelaarsmodus</b> <bdi>(Developer mode)</bdi> aan."
+   ],
+   [
+    "Voeg de extensie toe",
+    "Klik linksboven op <b>Uitgepakte extensie laden</b> <bdi>(Load unpacked)</bdi> en kies de map <bdi><b>true-history</b></bdi>."
+   ],
+   [
+    "Vastzetten",
+    "Klik op het puzzelstukje naast de adresbalk en dan op de punaise bij True History. Klaar."
+   ]
+  ],
+  "keep": "Verplaats of verwijder de map true-history niet: Chrome leest de extensie daaruit.",
+  "up": "Bijwerken: download de nieuwe zip, vervang de bestanden in dezelfde map en klik op de ronde pijl op de kaart van True History."
+ },
+ "id": {
+  "name": "Bahasa Indonesia",
+  "title": "Pasang True History",
+  "intro": "Lima menit, tidak perlu pengalaman. Ikuti langkahnya secara berurutan.",
+  "copy": "Salin",
+  "copied": "Tersalin",
+  "s": [
+   [
+    "Siapkan tempat untuk ekstensi",
+    "Buka <b>Dokumen</b> dan buat folder bernama <b>Ekstensi</b>. Di dalamnya buat satu folder lagi bernama persis <bdi><b>true-history</b></bdi>. Satu folder untuk tiap ekstensi."
+   ],
+   [
+    "Masukkan filenya",
+    "Klik kanan true-history.zip yang diunduh, pilih Ekstrak semua, tekan Telusuri, lalu pilih folder <bdi><b>true-history</b></bdi> yang baru dibuat. Membuka zip saja tidak cukup. Hasil akhirnya, manifest.json harus berada langsung di dalam <bdi><b>true-history</b></bdi>."
+   ],
+   [
+    "Buka halaman ekstensi",
+    "Chrome tidak mengizinkan halaman mana pun membukanya untuk Anda. Salin alamat ini, tempel di kolom atas Chrome, lalu tekan Enter."
+   ],
+   [
+    "Nyalakan tombolnya",
+    "Di kanan atas, aktifkan <b>Mode developer</b> <bdi>(Developer mode)</bdi>."
+   ],
+   [
+    "Tambahkan ekstensi",
+    "Di kiri atas, tekan <b>Muat yang belum dikemas</b> <bdi>(Load unpacked)</bdi> dan pilih folder <bdi><b>true-history</b></bdi>."
+   ],
+   [
+    "Sematkan",
+    "Klik ikon puzzle di samping kolom alamat, lalu pin di samping True History. Selesai."
+   ]
+  ],
+  "keep": "Jangan pindahkan atau hapus folder true-history: Chrome membaca ekstensi dari sana.",
+  "up": "Untuk memperbarui, unduh zip baru, ganti file di folder yang sama, lalu tekan panah bulat pada kartu True History."
+ },
+ "hi": {
+  "name": "हिन्दी",
+  "title": "True History इंस्टॉल करें",
+  "intro": "पाँच मिनट, किसी अनुभव की ज़रूरत नहीं। चरण क्रम से करें।",
+  "copy": "कॉपी करें",
+  "copied": "कॉपी हो गया",
+  "s": [
+   [
+    "एक्सटेंशन के लिए जगह बनाएँ",
+    "<b>दस्तावेज़</b> खोलें और <b>एक्सटेंशन</b> नाम का फ़ोल्डर बनाएँ। उसके अंदर ठीक <bdi><b>true-history</b></bdi> नाम का एक और फ़ोल्डर बनाएँ। हर एक्सटेंशन के लिए एक फ़ोल्डर।"
+   ],
+   [
+    "फ़ाइलें अंदर रखें",
+    "डाउनलोड की गई true-history.zip पर राइट क्लिक करें, Extract All चुनें, Browse दबाएँ और अभी बनाया <bdi><b>true-history</b></bdi> फ़ोल्डर चुनें। सिर्फ़ zip खोलना काफ़ी नहीं है। आख़िर में manifest.json सीधे <bdi><b>true-history</b></bdi> के अंदर होना चाहिए।"
+   ],
+   [
+    "एक्सटेंशन पेज खोलें",
+    "Chrome किसी भी वेब पेज को इसे आपके लिए खोलने नहीं देता। यह पता कॉपी करें, Chrome के ऊपर वाले बार में चिपकाएँ और Enter दबाएँ।"
+   ],
+   [
+    "स्विच चालू करें",
+    "ऊपर दाईं ओर <b>डेवलपर मोड</b> <bdi>(Developer mode)</bdi> चालू करें।"
+   ],
+   [
+    "एक्सटेंशन जोड़ें",
+    "ऊपर बाईं ओर <b>अनपैक किया हुआ एक्सटेंशन लोड करें</b> <bdi>(Load unpacked)</bdi> दबाएँ और <bdi><b>true-history</b></bdi> फ़ोल्डर चुनें।"
+   ],
+   [
+    "पिन करें",
+    "पता बार के पास पहेली वाले आइकन पर, फिर True History के पास वाले पिन पर क्लिक करें। हो गया।"
+   ]
+  ],
+  "keep": "true-history फ़ोल्डर को न हटाएँ और न कहीं ले जाएँ: Chrome एक्सटेंशन वहीं से पढ़ता है।",
+  "up": "अपडेट करने के लिए नई zip डाउनलोड करें, उसी फ़ोल्डर की फ़ाइलें बदलें और True History कार्ड पर गोल तीर दबाएँ।"
+ },
+ "ar": {
+  "name": "العربية",
+  "title": "تثبيت True History",
+  "intro": "خمس دقائق دون أي خبرة. اتبع الخطوات بالترتيب.",
+  "copy": "نسخ",
+  "copied": "تم النسخ",
+  "s": [
+   [
+    "جهّز مكانًا للإضافات",
+    "افتح «<b>المستندات</b>» وأنشئ مجلدًا باسم «<b>الإضافات</b>». بداخله أنشئ مجلدًا آخر باسم <bdi><b>true-history</b></bdi> بالضبط. مجلد واحد لكل إضافة."
+   ],
+   [
+    "ضع الملفات بداخله",
+    "انقر بزر الفأرة الأيمن على الملف true-history.zip الذي نزّلته، واختر «استخراج الكل»، ثم اضغط «استعراض» وحدّد المجلد <bdi><b>true-history</b></bdi> الذي أنشأته للتو. فتح الملف المضغوط لا يكفي. في النهاية يجب أن يكون manifest.json مباشرة داخل <bdi><b>true-history</b></bdi>."
+   ],
+   [
+    "افتح صفحة الإضافات",
+    "لا يسمح Chrome لأي صفحة بفتحها نيابةً عنك. انسخ هذا العنوان والصقه في الشريط العلوي في Chrome ثم اضغط Enter."
+   ],
+   [
+    "شغّل المفتاح",
+    "في أعلى الصفحة فعّل «<b>وضع مطوّر البرامج</b> <bdi>(Developer mode)</bdi>»."
+   ],
+   [
+    "أضف الإضافة",
+    "اضغط «<b>تحميل إضافة غير محزَّمة</b> <bdi>(Load unpacked)</bdi>» في أعلى الصفحة واختر المجلد <bdi><b>true-history</b></bdi>."
+   ],
+   [
+    "ثبّتها",
+    "انقر على أيقونة قطعة التركيب بجانب شريط العناوين ثم على الدبّوس بجانب True History. انتهيت."
+   ]
+  ],
+  "keep": "لا تنقل المجلد true-history ولا تحذفه: فمنه يقرأ Chrome الإضافة.",
+  "up": "للتحديث، نزّل الملف المضغوط الجديد، واستبدل الملفات في المجلد نفسه، ثم اضغط السهم الدائري على بطاقة True History."
+ },
+ "he": {
+  "name": "עברית",
+  "title": "התקנת True History",
+  "intro": "חמש דקות, בלי צורך בניסיון. עקבו אחר השלבים לפי הסדר.",
+  "copy": "העתקה",
+  "copied": "הועתק",
+  "s": [
+   [
+    "מכינים מקום לתוספים",
+    "פותחים את „<b>מסמכים</b>” ויוצרים תיקייה בשם „<b>תוספים</b>”. בתוכה יוצרים תיקייה נוספת בשם <bdi><b>true-history</b></bdi> בדיוק. תיקייה אחת לכל תוסף."
+   ],
+   [
+    "מכניסים את הקבצים",
+    "לוחצים לחיצה ימנית על true-history.zip שהורדתם, בוחרים „חלץ הכול”, לוחצים „עיון” ובוחרים את התיקייה <bdi><b>true-history</b></bdi> שיצרתם. לא מספיק לפתוח את קובץ ה-zip. בסוף manifest.json צריך להיות ישירות בתוך <bdi><b>true-history</b></bdi>."
+   ],
+   [
+    "פותחים את דף התוספים",
+    "Chrome לא מאפשר לאף דף לפתוח אותו בשבילכם. מעתיקים את הכתובת, מדביקים בשורה העליונה של Chrome ולוחצים Enter."
+   ],
+   [
+    "מפעילים את המתג",
+    "בחלק העליון מפעילים את „<b>מצב למפתחים</b> <bdi>(Developer mode)</bdi>”."
+   ],
+   [
+    "מוסיפים את התוסף",
+    "לוחצים למעלה על „<b>טעינת תוסף שלא ארוז</b> <bdi>(Load unpacked)</bdi>” ובוחרים את התיקייה <bdi><b>true-history</b></bdi>."
+   ],
+   [
+    "מצמידים",
+    "לוחצים על סמל הפאזל ליד שורת הכתובת ואז על הנעץ ליד True History. זהו."
+   ]
+  ],
+  "keep": "אל תזיזו ואל תמחקו את התיקייה true-history: משם Chrome קורא את התוסף.",
+  "up": "לעדכון מורידים את ה-zip החדש, מחליפים את הקבצים באותה תיקייה ולוחצים על החץ העגול בכרטיס של True History."
  }
 };
 const byId = id => document.getElementById(id);
@@ -320,6 +670,7 @@ const make = (tag, props) => Object.assign(document.createElement(tag), props);
 function show(code) {
   const text = TEXTS[code];
   document.documentElement.lang = code.replace('_', '-');
+  document.documentElement.dir = ['ar', 'he'].includes(code) ? 'rtl' : 'ltr';
   document.title = byId('title').textContent = text.title;
   for (const id of ['intro', 'keep', 'up']) byId(id).textContent = text[id];
   byId('steps').replaceChildren(...text.s.map(([title, body], index) => {
@@ -333,7 +684,7 @@ function show(code) {
 }
 
 function address(text) {
-  const code = make('code', { textContent: 'chrome://extensions' });
+  const code = make('code', { dir: 'ltr', textContent: 'chrome://extensions' });
   const button = make('button', { type: 'button', textContent: text.copy });
   button.onclick = async () => {
     getSelection().selectAllChildren(code);
@@ -346,8 +697,9 @@ function address(text) {
 }
 
 const wanted = (navigator.language || 'en').toLowerCase();
-const first = wanted.startsWith('pt') ? 'pt_BR' : wanted.startsWith('zh') ? 'zh_CN'
-  : TEXTS[wanted.slice(0, 2)] ? wanted.slice(0, 2) : 'en';
+const base = { iw: 'he', in: 'id' }[wanted.slice(0, 2)] || wanted.slice(0, 2);
+const first = base === 'pt' ? 'pt_BR' : base === 'zh' ? (/-(tw|hk|mo|hant)/.test(wanted) ? 'zh_TW' : 'zh_CN')
+  : TEXTS[base] ? base : 'en';
 for (const [code, text] of Object.entries(TEXTS)) byId('lang').append(make('option', { value: code, textContent: text.name }));
 byId('lang').value = first;
 byId('lang').onchange = () => show(byId('lang').value);

@@ -1,0 +1,377 @@
+{
+  "description": {
+    "message": "ההיסטוריה שלך לפי סדר הזמן בחלונית הצד. בלי קבוצות."
+  },
+  "search": {
+    "message": "חיפוש בהיסטוריה"
+  },
+  "clear": {
+    "message": "ניקוי"
+  },
+  "settings": {
+    "message": "הגדרות"
+  },
+  "close": {
+    "message": "סגירה"
+  },
+  "cancel": {
+    "message": "ביטול"
+  },
+  "today": {
+    "message": "היום"
+  },
+  "yesterday": {
+    "message": "אתמול"
+  },
+  "loading": {
+    "message": "בטעינה…"
+  },
+  "empty": {
+    "message": "אין תוצאות"
+  },
+  "error": {
+    "message": "לא ניתן לקרוא את ההיסטוריה"
+  },
+  "showMore": {
+    "message": "הצגת עוד: {n}"
+  },
+  "times": {
+    "message": "ביקורים: {n}"
+  },
+  "selected": {
+    "message": "נבחרו: {n}"
+  },
+  "select": {
+    "message": "בחירה"
+  },
+  "more": {
+    "message": "פעולות נוספות"
+  },
+  "openTab": {
+    "message": "פתיחה בכרטיסייה חדשה"
+  },
+  "openWindow": {
+    "message": "פתיחה בחלון חדש"
+  },
+  "copy": {
+    "message": "העתקת הקישור"
+  },
+  "cleanCopy": {
+    "message": "העתקת קישור בלי מעקב"
+  },
+  "site": {
+    "message": "עוד מהאתר הזה"
+  },
+  "moveToTrash": {
+    "message": "העברה לאשפה"
+  },
+  "deleteNow": {
+    "message": "מחיקה עכשיו"
+  },
+  "delete": {
+    "message": "מחיקה"
+  },
+  "confirmTitle": {
+    "message": "למחוק לצמיתות?"
+  },
+  "confirmText": {
+    "message": "הביקורים האלה יוסרו מההיסטוריה של Chrome. אי אפשר לבטל את הפעולה."
+  },
+  "jumpToDate": {
+    "message": "מעבר לתאריך"
+  },
+  "from": {
+    "message": "מתאריך"
+  },
+  "to": {
+    "message": "עד"
+  },
+  "trash": {
+    "message": "אשפה"
+  },
+  "trashNote": {
+    "message": "הפריטים כאן מוסתרים ב-True History, אבל Chrome עדיין שומר אותם (Ctrl+H ושורת הכתובת) עד שיפוג תוקפם. אם תסירו את התוסף, הם יישארו ב-Chrome."
+  },
+  "trashEmpty": {
+    "message": "האשפה ריקה."
+  },
+  "restore": {
+    "message": "שחזור"
+  },
+  "restoreAll": {
+    "message": "שחזור הכול"
+  },
+  "emptyTrash": {
+    "message": "ריקון האשפה"
+  },
+  "expires": {
+    "message": "מחיקה לצמיתות {when}"
+  },
+  "updateAvailable": {
+    "message": "גרסה {version} זמינה"
+  },
+  "updateCheck": {
+    "message": "בדיקת גרסאות חדשות"
+  },
+  "updateNote": {
+    "message": "שואל את GitHub פעם ביום. זו בקשת הרשת היחידה והיא לא שולחת היסטוריה."
+  },
+  "website": {
+    "message": "אתר"
+  },
+  "onDevice": {
+    "message": "קובץ במחשב הזה"
+  },
+  "htmlFile": {
+    "message": "קובץ HTML"
+  },
+  "otherFile": {
+    "message": "קובץ"
+  },
+  "insecure": {
+    "message": "לא מאובטח"
+  },
+  "insecureHint": {
+    "message": "אתר ללא הצפנה (http)"
+  },
+  "lookalike": {
+    "message": "כדאי לבדוק"
+  },
+  "lookalikeHint": {
+    "message": "כתובת עם תווים מיוחדים, ייתכן שמחקה אתר אחר"
+  },
+  "secGeneral": {
+    "message": "כללי"
+  },
+  "secList": {
+    "message": "רשימה"
+  },
+  "secThemes": {
+    "message": "ערכות מוכנות"
+  },
+  "secColors": {
+    "message": "צבעים"
+  },
+  "secImage": {
+    "message": "תמונת רקע"
+  },
+  "language": {
+    "message": "שפה"
+  },
+  "automatic": {
+    "message": "אוטומטי"
+  },
+  "open": {
+    "message": "לחיצה פותחת ב"
+  },
+  "current": {
+    "message": "כרטיסייה נוכחית"
+  },
+  "newtab": {
+    "message": "כרטיסייה חדשה"
+  },
+  "listPreset": {
+    "message": "ימים קודמים"
+  },
+  "gradual": {
+    "message": "הדרגתי"
+  },
+  "allOpen": {
+    "message": "הכול פתוח"
+  },
+  "compactList": {
+    "message": "מצומצם"
+  },
+  "custom": {
+    "message": "מותאם אישית"
+  },
+  "fullDays": {
+    "message": "ימים פתוחים במלואם"
+  },
+  "previewDays": {
+    "message": "ימים עם תצוגה מקדימה"
+  },
+  "previewRows": {
+    "message": "שורות בתצוגה מקדימה"
+  },
+  "monthAfter": {
+    "message": "קיבוץ לפי חודש אחרי (ימים)"
+  },
+  "trashDuration": {
+    "message": "שמירה באשפה"
+  },
+  "hours48": {
+    "message": "48 שע'"
+  },
+  "hours24": {
+    "message": "24 שע'"
+  },
+  "hours1": {
+    "message": "שעה"
+  },
+  "off": {
+    "message": "כבוי"
+  },
+  "density": {
+    "message": "מרווח"
+  },
+  "comfortable": {
+    "message": "מרווח נוח"
+  },
+  "compact": {
+    "message": "צפוף"
+  },
+  "merge": {
+    "message": "איחוד ביקורים חוזרים"
+  },
+  "domain": {
+    "message": "הצגת האתר"
+  },
+  "time": {
+    "message": "הצגת השעה"
+  },
+  "warnings": {
+    "message": "אזהרה מאתרים מסוכנים"
+  },
+  "blur": {
+    "message": "טשטוש עד ריחוף"
+  },
+  "theme": {
+    "message": "מצב תצוגה"
+  },
+  "system": {
+    "message": "מערכת"
+  },
+  "light": {
+    "message": "בהיר"
+  },
+  "dark": {
+    "message": "כהה"
+  },
+  "accent": {
+    "message": "צבע הדגשה"
+  },
+  "blue": {
+    "message": "כחול"
+  },
+  "green": {
+    "message": "ירוק"
+  },
+  "purple": {
+    "message": "סגול"
+  },
+  "red": {
+    "message": "אדום"
+  },
+  "orange": {
+    "message": "כתום"
+  },
+  "themeNote": {
+    "message": "עם רקע מותאם אישית, המצב הבהיר או הכהה נקבע לפי הצבע שלך."
+  },
+  "cBg": {
+    "message": "רקע"
+  },
+  "cCard": {
+    "message": "כרטיסים"
+  },
+  "cText": {
+    "message": "טקסט"
+  },
+  "autoColor": {
+    "message": "אוטומטי"
+  },
+  "customColor": {
+    "message": "בחירת צבע"
+  },
+  "hue": {
+    "message": "גוון"
+  },
+  "dropper": {
+    "message": "טפטפת"
+  },
+  "contrastNote": {
+    "message": "קשה לקרוא את הטקסט על הצבע הזה."
+  },
+  "chooseImage": {
+    "message": "בחירת תמונה"
+  },
+  "removeImage": {
+    "message": "הסרה"
+  },
+  "imageBad": {
+    "message": "הקובץ הזה אינו תמונה קריאה."
+  },
+  "imageBig": {
+    "message": "התמונה גדולה מדי לשמירה."
+  },
+  "cover": {
+    "message": "מילוי"
+  },
+  "contain": {
+    "message": "התאמה"
+  },
+  "stretch": {
+    "message": "מתיחה"
+  },
+  "tile": {
+    "message": "אריחים"
+  },
+  "centerImg": {
+    "message": "במרכז"
+  },
+  "imgPos": {
+    "message": "יישור"
+  },
+  "top": {
+    "message": "למעלה"
+  },
+  "middle": {
+    "message": "אמצע"
+  },
+  "bottom": {
+    "message": "למטה"
+  },
+  "tileSize": {
+    "message": "גודל אריח"
+  },
+  "dim": {
+    "message": "מעטה מעל התמונה"
+  },
+  "soft": {
+    "message": "טשטוש"
+  },
+  "alpha": {
+    "message": "אטימות כרטיסים"
+  },
+  "resetLook": {
+    "message": "איפוס המראה"
+  },
+  "clearData": {
+    "message": "מחיקת נתוני גלישה"
+  },
+  "fullPage": {
+    "message": "דף ההיסטוריה של Chrome"
+  },
+  "privacy": {
+    "message": "ההיסטוריה שלך נשארת בדפדפן ולא נשלחת לשום מקום."
+  },
+  "theme_chrome": {
+    "message": "Chrome"
+  },
+  "theme_ocean": {
+    "message": "אוקיינוס"
+  },
+  "theme_forest": {
+    "message": "יער"
+  },
+  "theme_sunset": {
+    "message": "שקיעה"
+  },
+  "theme_violet": {
+    "message": "לילה סגול"
+  },
+  "theme_paper": {
+    "message": "נייר"
+  }
+}

@@ -14,6 +14,16 @@ export const LANGUAGES = {
   pt_BR: 'Português (Brasil)',
   ja: '日本語',
   zh_CN: '简体中文',
+  zh_TW: '繁體中文',
+  ru: 'Русский',
+  pl: 'Polski',
+  tr: 'Türkçe',
+  ko: '한국어',
+  nl: 'Nederlands',
+  id: 'Bahasa Indonesia',
+  hi: 'हिन्दी',
+  ar: 'العربية',
+  he: 'עברית',
 };
 
 const choice = (...values) => ({ fallback: values[0], accepts: value => values.includes(value) });

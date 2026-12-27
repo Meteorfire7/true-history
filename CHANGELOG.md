@@ -11,6 +11,6 @@ First public release.
 - Jump to a date or a range; search.
 - Trash with restore, and immediate deletion.
 - Themes, custom colors and background picture.
-- Eight languages, automatic or chosen.
+- Eighteen languages, automatic or chosen, with a right-to-left layout for Arabic and Hebrew.
 - Optional check for new versions.
-- One-button download, with a START HERE guide in eight languages.
+- One-button download, with a START HERE guide in eighteen languages.

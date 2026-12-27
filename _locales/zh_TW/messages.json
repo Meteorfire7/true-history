@@ -1,0 +1,377 @@
+{
+  "description": {
+    "message": "在側邊面板依時間順序顯示瀏覽記錄，不分組。"
+  },
+  "search": {
+    "message": "搜尋記錄"
+  },
+  "clear": {
+    "message": "清除"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "close": {
+    "message": "關閉"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "today": {
+    "message": "今天"
+  },
+  "yesterday": {
+    "message": "昨天"
+  },
+  "loading": {
+    "message": "載入中…"
+  },
+  "empty": {
+    "message": "沒有結果"
+  },
+  "error": {
+    "message": "無法讀取瀏覽記錄"
+  },
+  "showMore": {
+    "message": "再顯示 {n} 筆"
+  },
+  "times": {
+    "message": "{n} 次"
+  },
+  "selected": {
+    "message": "已選取：{n}"
+  },
+  "select": {
+    "message": "選取"
+  },
+  "more": {
+    "message": "更多動作"
+  },
+  "openTab": {
+    "message": "在新分頁中開啟"
+  },
+  "openWindow": {
+    "message": "在新視窗中開啟"
+  },
+  "copy": {
+    "message": "複製連結"
+  },
+  "cleanCopy": {
+    "message": "複製不含追蹤碼的連結"
+  },
+  "site": {
+    "message": "查看此網站的更多記錄"
+  },
+  "moveToTrash": {
+    "message": "移至垃圾桶"
+  },
+  "deleteNow": {
+    "message": "立即刪除"
+  },
+  "delete": {
+    "message": "刪除"
+  },
+  "confirmTitle": {
+    "message": "要永久刪除嗎？"
+  },
+  "confirmText": {
+    "message": "這些造訪記錄會從 Chrome 記錄中移除，且無法復原。"
+  },
+  "jumpToDate": {
+    "message": "跳至日期"
+  },
+  "from": {
+    "message": "從"
+  },
+  "to": {
+    "message": "到"
+  },
+  "trash": {
+    "message": "垃圾桶"
+  },
+  "trashNote": {
+    "message": "這裡的項目只在 True History 中隱藏，到期前仍保留在 Chrome（Ctrl+H 與網址列）。如果移除擴充功能，它們會留在 Chrome。"
+  },
+  "trashEmpty": {
+    "message": "垃圾桶是空的。"
+  },
+  "restore": {
+    "message": "還原"
+  },
+  "restoreAll": {
+    "message": "全部還原"
+  },
+  "emptyTrash": {
+    "message": "清空垃圾桶"
+  },
+  "expires": {
+    "message": "永久刪除：{when}"
+  },
+  "updateAvailable": {
+    "message": "已推出 {version} 版"
+  },
+  "updateCheck": {
+    "message": "檢查新版本"
+  },
+  "updateNote": {
+    "message": "每天向 GitHub 詢問一次。這是唯一的網路要求，不會傳送任何記錄。"
+  },
+  "website": {
+    "message": "網站"
+  },
+  "onDevice": {
+    "message": "這部電腦上的檔案"
+  },
+  "htmlFile": {
+    "message": "HTML 檔案"
+  },
+  "otherFile": {
+    "message": "檔案"
+  },
+  "insecure": {
+    "message": "不安全"
+  },
+  "insecureHint": {
+    "message": "未加密的網站（http）"
+  },
+  "lookalike": {
+    "message": "請留意"
+  },
+  "lookalikeHint": {
+    "message": "網址含特殊字元，可能仿冒其他網站"
+  },
+  "secGeneral": {
+    "message": "一般"
+  },
+  "secList": {
+    "message": "清單"
+  },
+  "secThemes": {
+    "message": "現成主題"
+  },
+  "secColors": {
+    "message": "顏色"
+  },
+  "secImage": {
+    "message": "背景圖片"
+  },
+  "language": {
+    "message": "語言"
+  },
+  "automatic": {
+    "message": "自動"
+  },
+  "open": {
+    "message": "點擊後開啟於"
+  },
+  "current": {
+    "message": "目前分頁"
+  },
+  "newtab": {
+    "message": "新分頁"
+  },
+  "listPreset": {
+    "message": "較早的日期"
+  },
+  "gradual": {
+    "message": "漸進"
+  },
+  "allOpen": {
+    "message": "全部展開"
+  },
+  "compactList": {
+    "message": "精簡"
+  },
+  "custom": {
+    "message": "自訂"
+  },
+  "fullDays": {
+    "message": "完整展開的天數"
+  },
+  "previewDays": {
+    "message": "預覽顯示的天數"
+  },
+  "previewRows": {
+    "message": "預覽列數"
+  },
+  "monthAfter": {
+    "message": "超過幾天後按月分組"
+  },
+  "trashDuration": {
+    "message": "垃圾桶保留時間"
+  },
+  "hours48": {
+    "message": "48 小時"
+  },
+  "hours24": {
+    "message": "24 小時"
+  },
+  "hours1": {
+    "message": "1 小時"
+  },
+  "off": {
+    "message": "關閉"
+  },
+  "density": {
+    "message": "間距"
+  },
+  "comfortable": {
+    "message": "寬鬆"
+  },
+  "compact": {
+    "message": "緊密"
+  },
+  "merge": {
+    "message": "合併重複造訪"
+  },
+  "domain": {
+    "message": "顯示網站"
+  },
+  "time": {
+    "message": "顯示時間"
+  },
+  "warnings": {
+    "message": "危險網站警告"
+  },
+  "blur": {
+    "message": "滑鼠移上前保持模糊"
+  },
+  "theme": {
+    "message": "主題"
+  },
+  "system": {
+    "message": "系統"
+  },
+  "light": {
+    "message": "淺色"
+  },
+  "dark": {
+    "message": "深色"
+  },
+  "accent": {
+    "message": "強調色"
+  },
+  "blue": {
+    "message": "藍"
+  },
+  "green": {
+    "message": "綠"
+  },
+  "purple": {
+    "message": "紫"
+  },
+  "red": {
+    "message": "紅"
+  },
+  "orange": {
+    "message": "橘"
+  },
+  "themeNote": {
+    "message": "使用自訂背景時，淺色或深色依你選的顏色決定。"
+  },
+  "cBg": {
+    "message": "背景"
+  },
+  "cCard": {
+    "message": "卡片"
+  },
+  "cText": {
+    "message": "文字"
+  },
+  "autoColor": {
+    "message": "自動"
+  },
+  "customColor": {
+    "message": "選擇顏色"
+  },
+  "hue": {
+    "message": "色相"
+  },
+  "dropper": {
+    "message": "滴管"
+  },
+  "contrastNote": {
+    "message": "在這個顏色上文字不易閱讀。"
+  },
+  "chooseImage": {
+    "message": "選擇圖片"
+  },
+  "removeImage": {
+    "message": "移除"
+  },
+  "imageBad": {
+    "message": "這個檔案不是可讀取的圖片。"
+  },
+  "imageBig": {
+    "message": "圖片太大，無法儲存。"
+  },
+  "cover": {
+    "message": "填滿"
+  },
+  "contain": {
+    "message": "符合大小"
+  },
+  "stretch": {
+    "message": "拉伸"
+  },
+  "tile": {
+    "message": "並排"
+  },
+  "centerImg": {
+    "message": "置中"
+  },
+  "imgPos": {
+    "message": "對齊"
+  },
+  "top": {
+    "message": "頂端"
+  },
+  "middle": {
+    "message": "中間"
+  },
+  "bottom": {
+    "message": "底部"
+  },
+  "tileSize": {
+    "message": "拼貼大小"
+  },
+  "dim": {
+    "message": "圖片遮罩"
+  },
+  "soft": {
+    "message": "模糊"
+  },
+  "alpha": {
+    "message": "卡片不透明度"
+  },
+  "resetLook": {
+    "message": "重設外觀"
+  },
+  "clearData": {
+    "message": "清除瀏覽資料"
+  },
+  "fullPage": {
+    "message": "Chrome 記錄頁面"
+  },
+  "privacy": {
+    "message": "瀏覽記錄只留在你的瀏覽器中，不會傳送到任何地方。"
+  },
+  "theme_chrome": {
+    "message": "Chrome"
+  },
+  "theme_ocean": {
+    "message": "海洋"
+  },
+  "theme_forest": {
+    "message": "森林"
+  },
+  "theme_sunset": {
+    "message": "夕陽"
+  },
+  "theme_violet": {
+    "message": "紫夜"
+  },
+  "theme_paper": {
+    "message": "紙張"
+  }
+}

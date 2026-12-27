@@ -1,0 +1,377 @@
+{
+  "description": {
+    "message": "측면 패널에서 방문 기록을 시간순으로 봅니다. 그룹 없음."
+  },
+  "search": {
+    "message": "방문 기록 검색"
+  },
+  "clear": {
+    "message": "지우기"
+  },
+  "settings": {
+    "message": "설정"
+  },
+  "close": {
+    "message": "닫기"
+  },
+  "cancel": {
+    "message": "취소"
+  },
+  "today": {
+    "message": "오늘"
+  },
+  "yesterday": {
+    "message": "어제"
+  },
+  "loading": {
+    "message": "불러오는 중…"
+  },
+  "empty": {
+    "message": "결과 없음"
+  },
+  "error": {
+    "message": "방문 기록을 읽을 수 없습니다"
+  },
+  "showMore": {
+    "message": "{n}개 더 보기"
+  },
+  "times": {
+    "message": "{n}회"
+  },
+  "selected": {
+    "message": "선택됨: {n}"
+  },
+  "select": {
+    "message": "선택"
+  },
+  "more": {
+    "message": "추가 작업"
+  },
+  "openTab": {
+    "message": "새 탭에서 열기"
+  },
+  "openWindow": {
+    "message": "새 창에서 열기"
+  },
+  "copy": {
+    "message": "링크 복사"
+  },
+  "cleanCopy": {
+    "message": "추적 코드 없이 링크 복사"
+  },
+  "site": {
+    "message": "이 사이트의 기록 더 보기"
+  },
+  "moveToTrash": {
+    "message": "휴지통으로 이동"
+  },
+  "deleteNow": {
+    "message": "지금 삭제"
+  },
+  "delete": {
+    "message": "삭제"
+  },
+  "confirmTitle": {
+    "message": "영구 삭제할까요?"
+  },
+  "confirmText": {
+    "message": "이 방문 기록은 Chrome 기록에서 삭제되며 되돌릴 수 없습니다."
+  },
+  "jumpToDate": {
+    "message": "날짜로 이동"
+  },
+  "from": {
+    "message": "시작"
+  },
+  "to": {
+    "message": "끝"
+  },
+  "trash": {
+    "message": "휴지통"
+  },
+  "trashNote": {
+    "message": "여기 항목은 True History에서만 숨겨지며 만료될 때까지 Chrome에는 남아 있습니다(Ctrl+H와 주소창). 확장 프로그램을 삭제하면 Chrome에 그대로 남습니다."
+  },
+  "trashEmpty": {
+    "message": "휴지통이 비어 있습니다."
+  },
+  "restore": {
+    "message": "복원"
+  },
+  "restoreAll": {
+    "message": "모두 복원"
+  },
+  "emptyTrash": {
+    "message": "휴지통 비우기"
+  },
+  "expires": {
+    "message": "영구 삭제: {when}"
+  },
+  "updateAvailable": {
+    "message": "{version} 버전을 사용할 수 있습니다"
+  },
+  "updateCheck": {
+    "message": "새 버전 확인"
+  },
+  "updateNote": {
+    "message": "하루에 한 번 GitHub에 확인합니다. 유일한 네트워크 요청이며 방문 기록은 보내지 않습니다."
+  },
+  "website": {
+    "message": "웹사이트"
+  },
+  "onDevice": {
+    "message": "이 컴퓨터의 파일"
+  },
+  "htmlFile": {
+    "message": "HTML 파일"
+  },
+  "otherFile": {
+    "message": "파일"
+  },
+  "insecure": {
+    "message": "안전하지 않음"
+  },
+  "insecureHint": {
+    "message": "암호화되지 않은 사이트(http)"
+  },
+  "lookalike": {
+    "message": "확인 필요"
+  },
+  "lookalikeHint": {
+    "message": "특수 문자가 있는 주소로, 다른 사이트를 흉내 낼 수 있습니다"
+  },
+  "secGeneral": {
+    "message": "일반"
+  },
+  "secList": {
+    "message": "목록"
+  },
+  "secThemes": {
+    "message": "기본 테마"
+  },
+  "secColors": {
+    "message": "색상"
+  },
+  "secImage": {
+    "message": "배경 이미지"
+  },
+  "language": {
+    "message": "언어"
+  },
+  "automatic": {
+    "message": "자동"
+  },
+  "open": {
+    "message": "클릭 시 열 위치"
+  },
+  "current": {
+    "message": "현재 탭"
+  },
+  "newtab": {
+    "message": "새 탭"
+  },
+  "listPreset": {
+    "message": "지난 날짜"
+  },
+  "gradual": {
+    "message": "단계별"
+  },
+  "allOpen": {
+    "message": "모두 펼침"
+  },
+  "compactList": {
+    "message": "간략히"
+  },
+  "custom": {
+    "message": "사용자 설정"
+  },
+  "fullDays": {
+    "message": "전체를 펼칠 일수"
+  },
+  "previewDays": {
+    "message": "미리보기 일수"
+  },
+  "previewRows": {
+    "message": "미리보기 줄 수"
+  },
+  "monthAfter": {
+    "message": "월별로 묶기(일 이후)"
+  },
+  "trashDuration": {
+    "message": "휴지통 보관 기간"
+  },
+  "hours48": {
+    "message": "48시간"
+  },
+  "hours24": {
+    "message": "24시간"
+  },
+  "hours1": {
+    "message": "1시간"
+  },
+  "off": {
+    "message": "끔"
+  },
+  "density": {
+    "message": "간격"
+  },
+  "comfortable": {
+    "message": "넓게"
+  },
+  "compact": {
+    "message": "좁게"
+  },
+  "merge": {
+    "message": "반복 방문 합치기"
+  },
+  "domain": {
+    "message": "사이트 표시"
+  },
+  "time": {
+    "message": "시간 표시"
+  },
+  "warnings": {
+    "message": "위험한 사이트 경고"
+  },
+  "blur": {
+    "message": "마우스를 올릴 때까지 흐리게"
+  },
+  "theme": {
+    "message": "테마"
+  },
+  "system": {
+    "message": "시스템"
+  },
+  "light": {
+    "message": "밝게"
+  },
+  "dark": {
+    "message": "어둡게"
+  },
+  "accent": {
+    "message": "강조색"
+  },
+  "blue": {
+    "message": "파랑"
+  },
+  "green": {
+    "message": "초록"
+  },
+  "purple": {
+    "message": "보라"
+  },
+  "red": {
+    "message": "빨강"
+  },
+  "orange": {
+    "message": "주황"
+  },
+  "themeNote": {
+    "message": "사용자 배경을 쓰면 밝기 모드는 선택한 색을 따릅니다."
+  },
+  "cBg": {
+    "message": "배경"
+  },
+  "cCard": {
+    "message": "카드"
+  },
+  "cText": {
+    "message": "글자"
+  },
+  "autoColor": {
+    "message": "자동"
+  },
+  "customColor": {
+    "message": "색 선택"
+  },
+  "hue": {
+    "message": "색조"
+  },
+  "dropper": {
+    "message": "스포이트"
+  },
+  "contrastNote": {
+    "message": "이 색에서는 글자가 잘 보이지 않습니다."
+  },
+  "chooseImage": {
+    "message": "이미지 선택"
+  },
+  "removeImage": {
+    "message": "제거"
+  },
+  "imageBad": {
+    "message": "읽을 수 있는 이미지 파일이 아닙니다."
+  },
+  "imageBig": {
+    "message": "이미지가 너무 커서 저장할 수 없습니다."
+  },
+  "cover": {
+    "message": "채우기"
+  },
+  "contain": {
+    "message": "맞추기"
+  },
+  "stretch": {
+    "message": "늘이기"
+  },
+  "tile": {
+    "message": "바둑판식"
+  },
+  "centerImg": {
+    "message": "가운데"
+  },
+  "imgPos": {
+    "message": "정렬"
+  },
+  "top": {
+    "message": "위"
+  },
+  "middle": {
+    "message": "중간"
+  },
+  "bottom": {
+    "message": "아래"
+  },
+  "tileSize": {
+    "message": "타일 크기"
+  },
+  "dim": {
+    "message": "이미지 위 막"
+  },
+  "soft": {
+    "message": "흐림"
+  },
+  "alpha": {
+    "message": "카드 불투명도"
+  },
+  "resetLook": {
+    "message": "모양 초기화"
+  },
+  "clearData": {
+    "message": "인터넷 사용 기록 삭제"
+  },
+  "fullPage": {
+    "message": "Chrome 방문 기록 페이지"
+  },
+  "privacy": {
+    "message": "방문 기록은 브라우저에만 있으며 어디로도 전송되지 않습니다."
+  },
+  "theme_chrome": {
+    "message": "Chrome"
+  },
+  "theme_ocean": {
+    "message": "바다"
+  },
+  "theme_forest": {
+    "message": "숲"
+  },
+  "theme_sunset": {
+    "message": "노을"
+  },
+  "theme_violet": {
+    "message": "보랏빛 밤"
+  },
+  "theme_paper": {
+    "message": "종이"
+  }
+}

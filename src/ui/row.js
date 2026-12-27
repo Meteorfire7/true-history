@@ -21,14 +21,14 @@ function linkContent(entry, name) {
   const risk = riskOf(entry.url);
   const place = kind.isFile
     ? el('span', { className: 'badge', textContent: t(kind.isHtml ? 'htmlFile' : 'otherFile') })
-    : el('span', { className: 'site', textContent: kind.host });
+    : el('span', { className: 'site', dir: 'ltr', textContent: kind.host });
   const hints = [name, t(kind.isFile ? 'onDevice' : 'website'), risk ? t(`${risk}Hint`) : '', entry.url];
   return {
     title: hints.filter(Boolean).join('\n'),
     nodes: [
       favicon(entry.url),
       el('span', { className: 'text' },
-        el('span', { className: 'title', textContent: name }),
+        el('span', { className: 'title', dir: 'auto', textContent: name }),
         el('span', { className: 'meta' }, place,
           ...(risk ? [el('span', { className: 'warning', textContent: t(risk) })] : []))),
       el('time', { title: entry.times.map(clock).join(', ') }, ...whenLines(entry).map(line => el('span', { textContent: line }))),

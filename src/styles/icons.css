@@ -11,4 +11,6 @@
 .icon-chevron { --icon: url(../../icons/ui/chevron-right.svg); }
 .icon-restore { --icon: url(../../icons/ui/arrow-back-up.svg); }
 .icon-update { --icon: url(../../icons/ui/arrow-up-circle.svg); }
+/* "Back" points the other way when reading right to left. */
+:root[dir="rtl"] .icon-restore { scale: -1 1; }
 .icon-html, .icon-file { color: var(--accent); }

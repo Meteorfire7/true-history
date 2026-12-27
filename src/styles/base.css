@@ -11,7 +11,7 @@ button { cursor: pointer; }
 .btn:hover { background: var(--hover); }
 .pill { padding: 0.4rem 0.9rem; border: 0.07rem solid var(--muted); border-radius: 2rem; background: none; color: var(--accent); }
 .pill.primary { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
-.link { display: block; width: 100%; padding: 0.45rem 0; border: 0; background: none; color: var(--accent); text-align: left; }
+.link { display: block; width: 100%; padding: 0.45rem 0; border: 0; background: none; color: var(--accent); text-align: start; }
 .group + .link { margin-top: 0.75rem; }
 .link:hover { background: var(--hover); }
 

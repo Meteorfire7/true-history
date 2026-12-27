@@ -6,7 +6,7 @@
 <a href="CHANGELOG.md"><img src="docs/pills/version.png" alt="Version 1.0.0" height="36"></a>
 <a href="LICENSE"><img src="docs/pills/license.png" alt="License GPL-3.0" height="36"></a>
 <a href="#install"><img src="docs/pills/chrome.png" alt="Chrome 123 or newer" height="36"></a>
-<a href="#languages"><img src="docs/pills/languages.png" alt="8 languages" height="36"></a>
+<a href="#languages"><img src="docs/pills/languages.png" alt="18 languages" height="36"></a>
 </p>
 
 <a href="#privacy"><img src="docs/privacy.png" alt="No tracking. No data collection. No analytics, no ads, no account. True History never sends your history anywhere. The code is open." width="82%"></a>
@@ -81,26 +81,38 @@ Light, dark or like your system. Ready themes, **your own colors**, or **your ow
 
 4. Turn on **Developer mode**, click **Load unpacked** and choose the `true-history` folder.
 
-The zip contains **START HERE.html**: the same steps, explained calmly, in 8 languages. Double-click it.
+The zip contains **START HERE.html**: the same steps, explained calmly, in 18 languages. Double-click it.
 
 ## Languages
 
-True History follows your browser's language, or you pick one.
+True History follows your browser's language, or you pick one. Arabic and Hebrew are laid out right to left.
 
 <div align="center">
 
 <table>
 <tr>
-<td align="center" width="25%"><img src="docs/flags/en.svg" alt="" width="40"><br><b>English</b></td>
-<td align="center" width="25%"><img src="docs/flags/it.svg" alt="" width="40"><br><b>Italiano</b></td>
-<td align="center" width="25%"><img src="docs/flags/es.svg" alt="" width="40"><br><b>Español</b></td>
-<td align="center" width="25%"><img src="docs/flags/fr.svg" alt="" width="40"><br><b>Français</b></td>
+<td align="center" width="16%"><img src="docs/flags/en.svg" alt="" width="40"><br><b>English</b></td>
+<td align="center" width="16%"><img src="docs/flags/it.svg" alt="" width="40"><br><b>Italiano</b></td>
+<td align="center" width="16%"><img src="docs/flags/es.svg" alt="" width="40"><br><b>Español</b></td>
+<td align="center" width="16%"><img src="docs/flags/fr.svg" alt="" width="40"><br><b>Français</b></td>
+<td align="center" width="16%"><img src="docs/flags/de.svg" alt="" width="40"><br><b>Deutsch</b></td>
+<td align="center" width="16%"><img src="docs/flags/pt_BR.svg" alt="" width="40"><br><b>Português (Brasil)</b></td>
 </tr>
 <tr>
-<td align="center" width="25%"><img src="docs/flags/de.svg" alt="" width="40"><br><b>Deutsch</b></td>
-<td align="center" width="25%"><img src="docs/flags/pt_BR.svg" alt="" width="40"><br><b>Português (Brasil)</b></td>
-<td align="center" width="25%"><img src="docs/flags/ja.svg" alt="" width="40"><br><b>日本語</b></td>
-<td align="center" width="25%"><img src="docs/flags/zh_CN.svg" alt="" width="40"><br><b>简体中文</b></td>
+<td align="center" width="16%"><img src="docs/flags/ja.svg" alt="" width="40"><br><b>日本語</b></td>
+<td align="center" width="16%"><img src="docs/flags/zh_CN.svg" alt="" width="40"><br><b>简体中文</b></td>
+<td align="center" width="16%"><img src="docs/flags/zh_TW.svg" alt="" width="40"><br><b>繁體中文</b></td>
+<td align="center" width="16%"><img src="docs/flags/ru.svg" alt="" width="40"><br><b>Русский</b></td>
+<td align="center" width="16%"><img src="docs/flags/pl.svg" alt="" width="40"><br><b>Polski</b></td>
+<td align="center" width="16%"><img src="docs/flags/tr.svg" alt="" width="40"><br><b>Türkçe</b></td>
+</tr>
+<tr>
+<td align="center" width="16%"><img src="docs/flags/ko.svg" alt="" width="40"><br><b>한국어</b></td>
+<td align="center" width="16%"><img src="docs/flags/nl.svg" alt="" width="40"><br><b>Nederlands</b></td>
+<td align="center" width="16%"><img src="docs/flags/id.svg" alt="" width="40"><br><b>Bahasa Indonesia</b></td>
+<td align="center" width="16%"><img src="docs/flags/hi.svg" alt="" width="40"><br><b>हिन्दी</b></td>
+<td align="center" width="16%"><img src="docs/flags/ar.svg" alt="" width="40"><br><b>العربية</b></td>
+<td align="center" width="16%"><img src="docs/flags/he.svg" alt="" width="40"><br><b>עברית</b></td>
 </tr>
 </table>
 

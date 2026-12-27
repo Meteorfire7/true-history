@@ -1,0 +1,377 @@
+{
+  "description": {
+    "message": "Ваша история по порядку времени в боковой панели. Без групп."
+  },
+  "search": {
+    "message": "Поиск в истории"
+  },
+  "clear": {
+    "message": "Очистить"
+  },
+  "settings": {
+    "message": "Настройки"
+  },
+  "close": {
+    "message": "Закрыть"
+  },
+  "cancel": {
+    "message": "Отмена"
+  },
+  "today": {
+    "message": "Сегодня"
+  },
+  "yesterday": {
+    "message": "Вчера"
+  },
+  "loading": {
+    "message": "Загрузка…"
+  },
+  "empty": {
+    "message": "Ничего не найдено"
+  },
+  "error": {
+    "message": "Не удалось прочитать историю"
+  },
+  "showMore": {
+    "message": "Показать ещё: {n}"
+  },
+  "times": {
+    "message": "Посещений: {n}"
+  },
+  "selected": {
+    "message": "Выбрано: {n}"
+  },
+  "select": {
+    "message": "Выбрать"
+  },
+  "more": {
+    "message": "Другие действия"
+  },
+  "openTab": {
+    "message": "Открыть в новой вкладке"
+  },
+  "openWindow": {
+    "message": "Открыть в новом окне"
+  },
+  "copy": {
+    "message": "Копировать ссылку"
+  },
+  "cleanCopy": {
+    "message": "Копировать ссылку без трекинга"
+  },
+  "site": {
+    "message": "Ещё с этого сайта"
+  },
+  "moveToTrash": {
+    "message": "В корзину"
+  },
+  "deleteNow": {
+    "message": "Удалить сейчас"
+  },
+  "delete": {
+    "message": "Удалить"
+  },
+  "confirmTitle": {
+    "message": "Удалить навсегда?"
+  },
+  "confirmText": {
+    "message": "Эти посещения будут удалены из истории Chrome. Это нельзя отменить."
+  },
+  "jumpToDate": {
+    "message": "Перейти к дате"
+  },
+  "from": {
+    "message": "С"
+  },
+  "to": {
+    "message": "По"
+  },
+  "trash": {
+    "message": "Корзина"
+  },
+  "trashNote": {
+    "message": "Эти записи скрыты в True History, но остаются в Chrome (Ctrl+H и адресная строка), пока не истечёт срок. Если удалить расширение, они останутся в Chrome."
+  },
+  "trashEmpty": {
+    "message": "Корзина пуста."
+  },
+  "restore": {
+    "message": "Восстановить"
+  },
+  "restoreAll": {
+    "message": "Восстановить всё"
+  },
+  "emptyTrash": {
+    "message": "Очистить корзину"
+  },
+  "expires": {
+    "message": "Окончательное удаление {when}"
+  },
+  "updateAvailable": {
+    "message": "Доступна версия {version}"
+  },
+  "updateCheck": {
+    "message": "Проверять новые версии"
+  },
+  "updateNote": {
+    "message": "Раз в день запрашивает GitHub. Это единственный сетевой запрос, история не отправляется."
+  },
+  "website": {
+    "message": "Сайт"
+  },
+  "onDevice": {
+    "message": "Файл на этом компьютере"
+  },
+  "htmlFile": {
+    "message": "Файл HTML"
+  },
+  "otherFile": {
+    "message": "Файл"
+  },
+  "insecure": {
+    "message": "Не защищено"
+  },
+  "insecureHint": {
+    "message": "Сайт без шифрования (http)"
+  },
+  "lookalike": {
+    "message": "Проверьте"
+  },
+  "lookalikeHint": {
+    "message": "Адрес со специальными символами: может имитировать другой сайт"
+  },
+  "secGeneral": {
+    "message": "Общие"
+  },
+  "secList": {
+    "message": "Список"
+  },
+  "secThemes": {
+    "message": "Готовые темы"
+  },
+  "secColors": {
+    "message": "Цвета"
+  },
+  "secImage": {
+    "message": "Фоновое изображение"
+  },
+  "language": {
+    "message": "Язык"
+  },
+  "automatic": {
+    "message": "Автоматически"
+  },
+  "open": {
+    "message": "Щелчок открывает в"
+  },
+  "current": {
+    "message": "Текущая вкладка"
+  },
+  "newtab": {
+    "message": "Новая вкладка"
+  },
+  "listPreset": {
+    "message": "Прошлые дни"
+  },
+  "gradual": {
+    "message": "Постепенно"
+  },
+  "allOpen": {
+    "message": "Всё открыто"
+  },
+  "compactList": {
+    "message": "Компактно"
+  },
+  "custom": {
+    "message": "Своё"
+  },
+  "fullDays": {
+    "message": "Дней открыто полностью"
+  },
+  "previewDays": {
+    "message": "Дней с предпросмотром"
+  },
+  "previewRows": {
+    "message": "Строк в предпросмотре"
+  },
+  "monthAfter": {
+    "message": "Группировать по месяцам после (дней)"
+  },
+  "trashDuration": {
+    "message": "Хранить в корзине"
+  },
+  "hours48": {
+    "message": "48 ч"
+  },
+  "hours24": {
+    "message": "24 ч"
+  },
+  "hours1": {
+    "message": "1 ч"
+  },
+  "off": {
+    "message": "Выкл."
+  },
+  "density": {
+    "message": "Отступы"
+  },
+  "comfortable": {
+    "message": "Обычные"
+  },
+  "compact": {
+    "message": "Плотные"
+  },
+  "merge": {
+    "message": "Объединять повторные посещения"
+  },
+  "domain": {
+    "message": "Показывать сайт"
+  },
+  "time": {
+    "message": "Показывать время"
+  },
+  "warnings": {
+    "message": "Предупреждать об опасных сайтах"
+  },
+  "blur": {
+    "message": "Размывать до наведения"
+  },
+  "theme": {
+    "message": "Тема"
+  },
+  "system": {
+    "message": "Системная"
+  },
+  "light": {
+    "message": "Светлая"
+  },
+  "dark": {
+    "message": "Тёмная"
+  },
+  "accent": {
+    "message": "Акцент"
+  },
+  "blue": {
+    "message": "Синий"
+  },
+  "green": {
+    "message": "Зелёный"
+  },
+  "purple": {
+    "message": "Фиолетовый"
+  },
+  "red": {
+    "message": "Красный"
+  },
+  "orange": {
+    "message": "Оранжевый"
+  },
+  "themeNote": {
+    "message": "Со своим фоном светлая или тёмная тема зависит от его цвета."
+  },
+  "cBg": {
+    "message": "Фон"
+  },
+  "cCard": {
+    "message": "Карточки"
+  },
+  "cText": {
+    "message": "Текст"
+  },
+  "autoColor": {
+    "message": "Авто"
+  },
+  "customColor": {
+    "message": "Выбрать цвет"
+  },
+  "hue": {
+    "message": "Оттенок"
+  },
+  "dropper": {
+    "message": "Пипетка"
+  },
+  "contrastNote": {
+    "message": "Текст плохо читается на этом цвете."
+  },
+  "chooseImage": {
+    "message": "Выбрать картинку"
+  },
+  "removeImage": {
+    "message": "Убрать"
+  },
+  "imageBad": {
+    "message": "Этот файл не читается как изображение."
+  },
+  "imageBig": {
+    "message": "Изображение слишком велико для сохранения."
+  },
+  "cover": {
+    "message": "Заполнить"
+  },
+  "contain": {
+    "message": "Вписать"
+  },
+  "stretch": {
+    "message": "Растянуть"
+  },
+  "tile": {
+    "message": "Плиткой"
+  },
+  "centerImg": {
+    "message": "По центру"
+  },
+  "imgPos": {
+    "message": "Выравнивание"
+  },
+  "top": {
+    "message": "Сверху"
+  },
+  "middle": {
+    "message": "Посередине"
+  },
+  "bottom": {
+    "message": "Снизу"
+  },
+  "tileSize": {
+    "message": "Размер плитки"
+  },
+  "dim": {
+    "message": "Вуаль поверх картинки"
+  },
+  "soft": {
+    "message": "Размытие"
+  },
+  "alpha": {
+    "message": "Непрозрачность карточек"
+  },
+  "resetLook": {
+    "message": "Сбросить оформление"
+  },
+  "clearData": {
+    "message": "Удалить данные браузера"
+  },
+  "fullPage": {
+    "message": "Страница истории Chrome"
+  },
+  "privacy": {
+    "message": "Ваша история остаётся в браузере и никуда не отправляется."
+  },
+  "theme_chrome": {
+    "message": "Chrome"
+  },
+  "theme_ocean": {
+    "message": "Океан"
+  },
+  "theme_forest": {
+    "message": "Лес"
+  },
+  "theme_sunset": {
+    "message": "Закат"
+  },
+  "theme_violet": {
+    "message": "Фиолетовая ночь"
+  },
+  "theme_paper": {
+    "message": "Бумага"
+  }
+}

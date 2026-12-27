@@ -1,0 +1,377 @@
+{
+  "description": {
+    "message": "Geçmişiniz yan panelde zaman sırasıyla. Gruplama yok."
+  },
+  "search": {
+    "message": "Geçmişte ara"
+  },
+  "clear": {
+    "message": "Temizle"
+  },
+  "settings": {
+    "message": "Ayarlar"
+  },
+  "close": {
+    "message": "Kapat"
+  },
+  "cancel": {
+    "message": "İptal"
+  },
+  "today": {
+    "message": "Bugün"
+  },
+  "yesterday": {
+    "message": "Dün"
+  },
+  "loading": {
+    "message": "Yükleniyor…"
+  },
+  "empty": {
+    "message": "Sonuç yok"
+  },
+  "error": {
+    "message": "Geçmiş okunamadı"
+  },
+  "showMore": {
+    "message": "{n} tane daha göster"
+  },
+  "times": {
+    "message": "{n} kez"
+  },
+  "selected": {
+    "message": "Seçili: {n}"
+  },
+  "select": {
+    "message": "Seç"
+  },
+  "more": {
+    "message": "Diğer işlemler"
+  },
+  "openTab": {
+    "message": "Yeni sekmede aç"
+  },
+  "openWindow": {
+    "message": "Yeni pencerede aç"
+  },
+  "copy": {
+    "message": "Bağlantıyı kopyala"
+  },
+  "cleanCopy": {
+    "message": "İzleme kodsuz kopyala"
+  },
+  "site": {
+    "message": "Bu siteden daha fazlası"
+  },
+  "moveToTrash": {
+    "message": "Çöp kutusuna taşı"
+  },
+  "deleteNow": {
+    "message": "Şimdi sil"
+  },
+  "delete": {
+    "message": "Sil"
+  },
+  "confirmTitle": {
+    "message": "Kalıcı olarak silinsin mi?"
+  },
+  "confirmText": {
+    "message": "Bu ziyaretler Chrome geçmişinden kaldırılır. Geri alınamaz."
+  },
+  "jumpToDate": {
+    "message": "Tarihe git"
+  },
+  "from": {
+    "message": "Başlangıç"
+  },
+  "to": {
+    "message": "Bitiş"
+  },
+  "trash": {
+    "message": "Çöp kutusu"
+  },
+  "trashNote": {
+    "message": "Buradaki öğeler True History'de gizlidir ama süreleri dolana kadar Chrome'da durur (Ctrl+H ve adres çubuğu). Uzantıyı kaldırırsanız Chrome'da kalırlar."
+  },
+  "trashEmpty": {
+    "message": "Çöp kutusu boş."
+  },
+  "restore": {
+    "message": "Geri yükle"
+  },
+  "restoreAll": {
+    "message": "Tümünü geri yükle"
+  },
+  "emptyTrash": {
+    "message": "Çöpü boşalt"
+  },
+  "expires": {
+    "message": "Kalıcı silme: {when}"
+  },
+  "updateAvailable": {
+    "message": "{version} sürümü hazır"
+  },
+  "updateCheck": {
+    "message": "Yeni sürümleri denetle"
+  },
+  "updateNote": {
+    "message": "Günde bir kez GitHub'a sorar. Tek ağ isteği budur ve geçmiş gönderilmez."
+  },
+  "website": {
+    "message": "Web sitesi"
+  },
+  "onDevice": {
+    "message": "Bu bilgisayardaki dosya"
+  },
+  "htmlFile": {
+    "message": "HTML dosyası"
+  },
+  "otherFile": {
+    "message": "Dosya"
+  },
+  "insecure": {
+    "message": "Güvenli değil"
+  },
+  "insecureHint": {
+    "message": "Şifrelenmemiş site (http)"
+  },
+  "lookalike": {
+    "message": "Kontrol et"
+  },
+  "lookalikeHint": {
+    "message": "Özel karakterli adres, başka bir siteyi taklit ediyor olabilir"
+  },
+  "secGeneral": {
+    "message": "Genel"
+  },
+  "secList": {
+    "message": "Liste"
+  },
+  "secThemes": {
+    "message": "Hazır temalar"
+  },
+  "secColors": {
+    "message": "Renkler"
+  },
+  "secImage": {
+    "message": "Arka plan resmi"
+  },
+  "language": {
+    "message": "Dil"
+  },
+  "automatic": {
+    "message": "Otomatik"
+  },
+  "open": {
+    "message": "Tıklama şurada açar"
+  },
+  "current": {
+    "message": "Geçerli sekme"
+  },
+  "newtab": {
+    "message": "Yeni sekme"
+  },
+  "listPreset": {
+    "message": "Eski günler"
+  },
+  "gradual": {
+    "message": "Kademeli"
+  },
+  "allOpen": {
+    "message": "Tümü açık"
+  },
+  "compactList": {
+    "message": "Sıkı"
+  },
+  "custom": {
+    "message": "Özel"
+  },
+  "fullDays": {
+    "message": "Tamamen açık günler"
+  },
+  "previewDays": {
+    "message": "Önizlemeli günler"
+  },
+  "previewRows": {
+    "message": "Önizlemedeki satır"
+  },
+  "monthAfter": {
+    "message": "Aylara grupla (gün sonra)"
+  },
+  "trashDuration": {
+    "message": "Çöpte tutma süresi"
+  },
+  "hours48": {
+    "message": "48 sa"
+  },
+  "hours24": {
+    "message": "24 sa"
+  },
+  "hours1": {
+    "message": "1 sa"
+  },
+  "off": {
+    "message": "Kapalı"
+  },
+  "density": {
+    "message": "Aralık"
+  },
+  "comfortable": {
+    "message": "Rahat"
+  },
+  "compact": {
+    "message": "Sıkı"
+  },
+  "merge": {
+    "message": "Tekrar ziyaretleri birleştir"
+  },
+  "domain": {
+    "message": "Siteyi göster"
+  },
+  "time": {
+    "message": "Saati göster"
+  },
+  "warnings": {
+    "message": "Riskli sitelerde uyar"
+  },
+  "blur": {
+    "message": "Üzerine gelene dek bulanıklaştır"
+  },
+  "theme": {
+    "message": "Tema"
+  },
+  "system": {
+    "message": "Sistem"
+  },
+  "light": {
+    "message": "Açık"
+  },
+  "dark": {
+    "message": "Koyu"
+  },
+  "accent": {
+    "message": "Vurgu"
+  },
+  "blue": {
+    "message": "Mavi"
+  },
+  "green": {
+    "message": "Yeşil"
+  },
+  "purple": {
+    "message": "Mor"
+  },
+  "red": {
+    "message": "Kırmızı"
+  },
+  "orange": {
+    "message": "Turuncu"
+  },
+  "themeNote": {
+    "message": "Özel arka planda açık veya koyu görünüm renginize göre belirlenir."
+  },
+  "cBg": {
+    "message": "Arka plan"
+  },
+  "cCard": {
+    "message": "Kartlar"
+  },
+  "cText": {
+    "message": "Metin"
+  },
+  "autoColor": {
+    "message": "Otomatik"
+  },
+  "customColor": {
+    "message": "Renk seç"
+  },
+  "hue": {
+    "message": "Ton"
+  },
+  "dropper": {
+    "message": "Damlalık"
+  },
+  "contrastNote": {
+    "message": "Bu renkte metin zor okunuyor."
+  },
+  "chooseImage": {
+    "message": "Resim seç"
+  },
+  "removeImage": {
+    "message": "Kaldır"
+  },
+  "imageBad": {
+    "message": "Bu dosya okunabilir bir resim değil."
+  },
+  "imageBig": {
+    "message": "Resim kaydedilemeyecek kadar büyük."
+  },
+  "cover": {
+    "message": "Doldur"
+  },
+  "contain": {
+    "message": "Sığdır"
+  },
+  "stretch": {
+    "message": "Uzat"
+  },
+  "tile": {
+    "message": "Döşe"
+  },
+  "centerImg": {
+    "message": "Ortala"
+  },
+  "imgPos": {
+    "message": "Hizalama"
+  },
+  "top": {
+    "message": "Üst"
+  },
+  "middle": {
+    "message": "Orta"
+  },
+  "bottom": {
+    "message": "Alt"
+  },
+  "tileSize": {
+    "message": "Döşeme boyutu"
+  },
+  "dim": {
+    "message": "Resim üstü perde"
+  },
+  "soft": {
+    "message": "Bulanıklık"
+  },
+  "alpha": {
+    "message": "Kart opaklığı"
+  },
+  "resetLook": {
+    "message": "Görünümü sıfırla"
+  },
+  "clearData": {
+    "message": "Tarama verilerini sil"
+  },
+  "fullPage": {
+    "message": "Chrome geçmiş sayfası"
+  },
+  "privacy": {
+    "message": "Geçmişiniz tarayıcınızda kalır: hiçbir yere gönderilmez."
+  },
+  "theme_chrome": {
+    "message": "Chrome"
+  },
+  "theme_ocean": {
+    "message": "Okyanus"
+  },
+  "theme_forest": {
+    "message": "Orman"
+  },
+  "theme_sunset": {
+    "message": "Gün batımı"
+  },
+  "theme_violet": {
+    "message": "Mor gece"
+  },
+  "theme_paper": {
+    "message": "Kâğıt"
+  }
+}

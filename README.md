@@ -173,7 +173,7 @@ I would rather tell you than hide it. And you do not have to trust me, or the AI
 - **Tested:** automated tests cover the logic, the translations and the panel itself.
 - **Useful:** it solves a real problem I had. If you have it too, it is yours.
 
-Judge it by what it does.
+Nobody has to install it. If AI-written code is not for you, that is a perfectly fine choice. If you give it a try, judge it by what it does.
 
 ## Development
 

@@ -1,0 +1,21 @@
+/* Colors and sizes. Chrome-like defaults, light and dark. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#eef1f8, #1f1f1f);
+  --card: light-dark(#ffffff, #2b2b2b);
+  --field: light-dark(#ffffff, #282828);
+  --text: light-dark(#1f1f1f, #e3e3e3);
+  --muted: light-dark(#5e5e5e, #a8a8a8);
+  --accent: light-dark(#0b57d0, #a8c7fa);
+  --on-accent: light-dark(#ffffff, #062e6f);
+  --warn: light-dark(#9a4600, #ffb77c);
+  --hover: color-mix(in srgb, var(--text) 8%, transparent);
+  --row: 2.5rem;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-accent="green"] { --accent: light-dark(#146c2e, #6dd58c); --on-accent: light-dark(#fff, #0a3818); }
+:root[data-accent="purple"] { --accent: light-dark(#7438d2, #d0bcff); --on-accent: light-dark(#fff, #2f1065); }
+:root[data-accent="red"] { --accent: light-dark(#b3261e, #f2b8b5); --on-accent: light-dark(#fff, #601410); }
+:root[data-accent="orange"] { --accent: light-dark(#9a4600, #ffb77c); --on-accent: light-dark(#fff, #4f2500); }
+:root[data-density="compact"] { --row: 1.9rem; }

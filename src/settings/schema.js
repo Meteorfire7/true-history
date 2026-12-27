@@ -1,0 +1,77 @@
+/**
+ * Every setting with its allowed values. To add one, add a line here.
+ * Stored values that do not match fall back to the default.
+ */
+
+export const VERSION = 1;
+
+export const LANGUAGES = {
+  en: 'English',
+  it: 'Italiano',
+  es: 'Español',
+  fr: 'Français',
+  de: 'Deutsch',
+  pt_BR: 'Português (Brasil)',
+  ja: '日本語',
+  zh_CN: '简体中文',
+};
+
+const choice = (...values) => ({ fallback: values[0], accepts: value => values.includes(value) });
+const toggle = fallback => ({ fallback, accepts: value => typeof value === 'boolean' });
+const range = (min, max, fallback) => ({
+  fallback,
+  accepts: value => Number.isInteger(value) && value >= min && value <= max,
+});
+const HEX = /^#[0-9a-f]{6}$/i;
+/** An empty string means "automatic". */
+const color = (fallback = '') => ({
+  fallback,
+  accepts: value => (value === '' && fallback === '') || HEX.test(value),
+});
+
+export const FIELDS = {
+  language: choice('auto', ...Object.keys(LANGUAGES)),
+  theme: choice('auto', 'light', 'dark'),
+  accent: choice('blue', 'green', 'purple', 'red', 'orange', 'custom'),
+  pick: color('#1a73e8'),
+  cBg: color(),
+  cCard: color(),
+  cText: color(),
+  density: choice('comfortable', 'compact'),
+  open: choice('current', 'newtab'),
+  merge: toggle(true),
+  domain: toggle(true),
+  time: toggle(true),
+  warnings: toggle(true),
+  blur: toggle(false),
+  imgMode: choice('cover', 'contain', 'stretch', 'tile', 'center'),
+  imgPos: choice('center', 'top', 'bottom'),
+  tileSize: range(10, 100, 35),
+  dim: range(0, 95, 45),
+  soft: range(0, 20, 0),
+  alpha: range(20, 100, 82),
+  listPreset: choice('gradual', 'all', 'compact', 'custom'),
+  fullDays: range(1, 30, 1),
+  previewDays: range(0, 30, 1),
+  previewRows: range(1, 50, 8),
+  monthAfter: range(7, 365, 30),
+  trashHours: choice(48, 24, 1, 0),
+  updateCheck: toggle(false),
+};
+
+/** Keys reset by "Reset appearance". */
+export const LOOK_KEYS = ['theme', 'accent', 'pick', 'cBg', 'cCard', 'cText', 'density',
+  'imgMode', 'imgPos', 'tileSize', 'dim', 'soft', 'alpha'];
+
+export const defaults = () =>
+  Object.fromEntries(Object.entries(FIELDS).map(([key, field]) => [key, field.fallback]));
+
+/** @returns {Record<string, any>} a complete and valid settings object */
+export function sanitize(stored) {
+  const result = defaults();
+  for (const [key, field] of Object.entries(FIELDS)) {
+    const value = stored?.[key];
+    if (field.accepts(value)) result[key] = value;
+  }
+  return result;
+}

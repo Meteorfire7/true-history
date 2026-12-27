@@ -1,0 +1,377 @@
+{
+  "description": {
+    "message": "在侧边栏中按时间顺序显示历史记录，不分组。"
+  },
+  "search": {
+    "message": "搜索历史记录"
+  },
+  "clear": {
+    "message": "清除"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "close": {
+    "message": "关闭"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "today": {
+    "message": "今天"
+  },
+  "yesterday": {
+    "message": "昨天"
+  },
+  "loading": {
+    "message": "正在加载…"
+  },
+  "empty": {
+    "message": "没有结果"
+  },
+  "error": {
+    "message": "无法读取历史记录"
+  },
+  "showMore": {
+    "message": "再显示 {n} 条"
+  },
+  "times": {
+    "message": "{n} 次"
+  },
+  "selected": {
+    "message": "已选择：{n}"
+  },
+  "select": {
+    "message": "选择"
+  },
+  "more": {
+    "message": "更多操作"
+  },
+  "openTab": {
+    "message": "在新标签页中打开"
+  },
+  "openWindow": {
+    "message": "在新窗口中打开"
+  },
+  "copy": {
+    "message": "复制链接"
+  },
+  "cleanCopy": {
+    "message": "复制不带跟踪参数的链接"
+  },
+  "site": {
+    "message": "查看此网站的更多记录"
+  },
+  "moveToTrash": {
+    "message": "移到回收站"
+  },
+  "deleteNow": {
+    "message": "立即删除"
+  },
+  "delete": {
+    "message": "删除"
+  },
+  "confirmTitle": {
+    "message": "要永久删除吗？"
+  },
+  "confirmText": {
+    "message": "这些访问记录将从 Chrome 历史记录中删除，无法撤销。"
+  },
+  "jumpToDate": {
+    "message": "跳转到日期"
+  },
+  "from": {
+    "message": "从"
+  },
+  "to": {
+    "message": "到"
+  },
+  "trash": {
+    "message": "回收站"
+  },
+  "trashNote": {
+    "message": "这些条目在 True History 中已隐藏，但到期前仍保留在 Chrome 中（Ctrl+H 和地址栏）。如果移除本扩展，它们会留在 Chrome 中。"
+  },
+  "trashEmpty": {
+    "message": "回收站是空的。"
+  },
+  "restore": {
+    "message": "恢复"
+  },
+  "restoreAll": {
+    "message": "全部恢复"
+  },
+  "emptyTrash": {
+    "message": "清空回收站"
+  },
+  "expires": {
+    "message": "{when}永久删除"
+  },
+  "updateAvailable": {
+    "message": "有新版本 {version}"
+  },
+  "updateCheck": {
+    "message": "检查新版本"
+  },
+  "updateNote": {
+    "message": "每天向 GitHub 查询一次。这是唯一的网络请求，不发送任何历史记录。"
+  },
+  "website": {
+    "message": "网站"
+  },
+  "onDevice": {
+    "message": "此电脑上的文件"
+  },
+  "htmlFile": {
+    "message": "HTML 文件"
+  },
+  "otherFile": {
+    "message": "文件"
+  },
+  "insecure": {
+    "message": "不安全"
+  },
+  "insecureHint": {
+    "message": "未加密的网站 (http)"
+  },
+  "lookalike": {
+    "message": "请核对"
+  },
+  "lookalikeHint": {
+    "message": "网址含特殊字符，可能在仿冒其他网站"
+  },
+  "secGeneral": {
+    "message": "常规"
+  },
+  "secList": {
+    "message": "列表"
+  },
+  "secThemes": {
+    "message": "预设主题"
+  },
+  "secColors": {
+    "message": "颜色"
+  },
+  "secImage": {
+    "message": "背景图片"
+  },
+  "language": {
+    "message": "语言"
+  },
+  "automatic": {
+    "message": "自动"
+  },
+  "open": {
+    "message": "点击打开方式"
+  },
+  "current": {
+    "message": "当前标签页"
+  },
+  "newtab": {
+    "message": "新标签页"
+  },
+  "listPreset": {
+    "message": "较早的日期"
+  },
+  "gradual": {
+    "message": "渐进"
+  },
+  "allOpen": {
+    "message": "全部展开"
+  },
+  "compactList": {
+    "message": "紧凑"
+  },
+  "custom": {
+    "message": "自定义"
+  },
+  "fullDays": {
+    "message": "完全展开的天数"
+  },
+  "previewDays": {
+    "message": "显示预览的天数"
+  },
+  "previewRows": {
+    "message": "预览行数"
+  },
+  "monthAfter": {
+    "message": "多少天后按月归组"
+  },
+  "trashDuration": {
+    "message": "回收站保留时间"
+  },
+  "hours48": {
+    "message": "48 小时"
+  },
+  "hours24": {
+    "message": "24 小时"
+  },
+  "hours1": {
+    "message": "1 小时"
+  },
+  "off": {
+    "message": "关闭"
+  },
+  "density": {
+    "message": "间距"
+  },
+  "comfortable": {
+    "message": "宽松"
+  },
+  "compact": {
+    "message": "紧凑"
+  },
+  "merge": {
+    "message": "合并重复访问"
+  },
+  "domain": {
+    "message": "显示网站"
+  },
+  "time": {
+    "message": "显示时间"
+  },
+  "warnings": {
+    "message": "提示有风险的网站"
+  },
+  "blur": {
+    "message": "悬停前模糊显示"
+  },
+  "theme": {
+    "message": "主题"
+  },
+  "system": {
+    "message": "跟随系统"
+  },
+  "light": {
+    "message": "浅色"
+  },
+  "dark": {
+    "message": "深色"
+  },
+  "accent": {
+    "message": "强调色"
+  },
+  "blue": {
+    "message": "蓝色"
+  },
+  "green": {
+    "message": "绿色"
+  },
+  "purple": {
+    "message": "紫色"
+  },
+  "red": {
+    "message": "红色"
+  },
+  "orange": {
+    "message": "橙色"
+  },
+  "themeNote": {
+    "message": "使用自定义背景时，深浅模式由所选颜色决定。"
+  },
+  "cBg": {
+    "message": "背景"
+  },
+  "cCard": {
+    "message": "卡片"
+  },
+  "cText": {
+    "message": "文字"
+  },
+  "autoColor": {
+    "message": "自动"
+  },
+  "customColor": {
+    "message": "选择颜色"
+  },
+  "hue": {
+    "message": "色相"
+  },
+  "dropper": {
+    "message": "取色器"
+  },
+  "contrastNote": {
+    "message": "在此颜色上文字难以辨认。"
+  },
+  "chooseImage": {
+    "message": "选择图片"
+  },
+  "removeImage": {
+    "message": "移除"
+  },
+  "imageBad": {
+    "message": "无法将此文件作为图片读取。"
+  },
+  "imageBig": {
+    "message": "图片过大，无法保存。"
+  },
+  "cover": {
+    "message": "填充"
+  },
+  "contain": {
+    "message": "适应"
+  },
+  "stretch": {
+    "message": "拉伸"
+  },
+  "tile": {
+    "message": "平铺"
+  },
+  "centerImg": {
+    "message": "居中"
+  },
+  "imgPos": {
+    "message": "对齐"
+  },
+  "top": {
+    "message": "顶部"
+  },
+  "middle": {
+    "message": "中间"
+  },
+  "bottom": {
+    "message": "底部"
+  },
+  "tileSize": {
+    "message": "平铺大小"
+  },
+  "dim": {
+    "message": "图片蒙层"
+  },
+  "soft": {
+    "message": "模糊"
+  },
+  "alpha": {
+    "message": "卡片不透明度"
+  },
+  "resetLook": {
+    "message": "重置外观"
+  },
+  "clearData": {
+    "message": "清除浏览数据"
+  },
+  "fullPage": {
+    "message": "Chrome 历史记录页面"
+  },
+  "privacy": {
+    "message": "历史记录只保存在您的浏览器中，不会发送到任何地方。"
+  },
+  "theme_chrome": {
+    "message": "Chrome"
+  },
+  "theme_ocean": {
+    "message": "海洋"
+  },
+  "theme_forest": {
+    "message": "森林"
+  },
+  "theme_sunset": {
+    "message": "日落"
+  },
+  "theme_violet": {
+    "message": "紫夜"
+  },
+  "theme_paper": {
+    "message": "纸张"
+  }
+}

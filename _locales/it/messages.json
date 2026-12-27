@@ -1,0 +1,377 @@
+{
+  "description": {
+    "message": "La tua cronologia in ordine di tempo nel pannello laterale. Niente gruppi."
+  },
+  "search": {
+    "message": "Cerca nella cronologia"
+  },
+  "clear": {
+    "message": "Cancella"
+  },
+  "settings": {
+    "message": "Impostazioni"
+  },
+  "close": {
+    "message": "Chiudi"
+  },
+  "cancel": {
+    "message": "Annulla"
+  },
+  "today": {
+    "message": "Oggi"
+  },
+  "yesterday": {
+    "message": "Ieri"
+  },
+  "loading": {
+    "message": "Carico…"
+  },
+  "empty": {
+    "message": "Nessun risultato"
+  },
+  "error": {
+    "message": "Impossibile leggere la cronologia"
+  },
+  "showMore": {
+    "message": "Mostra altre {n}"
+  },
+  "times": {
+    "message": "{n} volte"
+  },
+  "selected": {
+    "message": "Selezionate: {n}"
+  },
+  "select": {
+    "message": "Seleziona"
+  },
+  "more": {
+    "message": "Altre azioni"
+  },
+  "openTab": {
+    "message": "Apri in una nuova scheda"
+  },
+  "openWindow": {
+    "message": "Apri in una nuova finestra"
+  },
+  "copy": {
+    "message": "Copia link"
+  },
+  "cleanCopy": {
+    "message": "Copia link senza tracciamento"
+  },
+  "site": {
+    "message": "Altro da questo sito"
+  },
+  "moveToTrash": {
+    "message": "Sposta nel cestino"
+  },
+  "deleteNow": {
+    "message": "Elimina subito"
+  },
+  "delete": {
+    "message": "Elimina"
+  },
+  "confirmTitle": {
+    "message": "Eliminare per sempre?"
+  },
+  "confirmText": {
+    "message": "Le visite vengono cancellate dalla cronologia di Chrome. Non si può annullare."
+  },
+  "jumpToDate": {
+    "message": "Vai a una data"
+  },
+  "from": {
+    "message": "Dal"
+  },
+  "to": {
+    "message": "Al"
+  },
+  "trash": {
+    "message": "Cestino"
+  },
+  "trashNote": {
+    "message": "Qui le voci sono nascoste in True History, ma Chrome le ha ancora (Ctrl+H e barra degli indirizzi) finché non scadono. Se rimuovi l'estensione, restano in Chrome."
+  },
+  "trashEmpty": {
+    "message": "Il cestino è vuoto."
+  },
+  "restore": {
+    "message": "Ripristina"
+  },
+  "restoreAll": {
+    "message": "Ripristina tutto"
+  },
+  "emptyTrash": {
+    "message": "Svuota cestino"
+  },
+  "expires": {
+    "message": "Eliminata per sempre {when}"
+  },
+  "updateAvailable": {
+    "message": "È disponibile la versione {version}"
+  },
+  "updateCheck": {
+    "message": "Controlla nuove versioni"
+  },
+  "updateNote": {
+    "message": "Chiede a GitHub una volta al giorno. È l'unico collegamento a internet e non invia la cronologia."
+  },
+  "website": {
+    "message": "Sito web"
+  },
+  "onDevice": {
+    "message": "File sul PC"
+  },
+  "htmlFile": {
+    "message": "File HTML"
+  },
+  "otherFile": {
+    "message": "File"
+  },
+  "insecure": {
+    "message": "Non sicuro"
+  },
+  "insecureHint": {
+    "message": "Sito senza crittografia (http)"
+  },
+  "lookalike": {
+    "message": "Controlla"
+  },
+  "lookalikeHint": {
+    "message": "Indirizzo con caratteri speciali, può imitare un altro sito"
+  },
+  "secGeneral": {
+    "message": "Generali"
+  },
+  "secList": {
+    "message": "Lista"
+  },
+  "secThemes": {
+    "message": "Temi pronti"
+  },
+  "secColors": {
+    "message": "Colori"
+  },
+  "secImage": {
+    "message": "Immagine di sfondo"
+  },
+  "language": {
+    "message": "Lingua"
+  },
+  "automatic": {
+    "message": "Automatica"
+  },
+  "open": {
+    "message": "Il click apre in"
+  },
+  "current": {
+    "message": "Scheda attuale"
+  },
+  "newtab": {
+    "message": "Nuova scheda"
+  },
+  "listPreset": {
+    "message": "Giorni passati"
+  },
+  "gradual": {
+    "message": "Graduale"
+  },
+  "allOpen": {
+    "message": "Tutto aperto"
+  },
+  "compactList": {
+    "message": "Compatto"
+  },
+  "custom": {
+    "message": "A scelta"
+  },
+  "fullDays": {
+    "message": "Giorni tutti aperti"
+  },
+  "previewDays": {
+    "message": "Giorni con anteprima"
+  },
+  "previewRows": {
+    "message": "Righe nell'anteprima"
+  },
+  "monthAfter": {
+    "message": "Raggruppa per mese dopo (giorni)"
+  },
+  "trashDuration": {
+    "message": "Tieni nel cestino"
+  },
+  "hours48": {
+    "message": "48 ore"
+  },
+  "hours24": {
+    "message": "24 ore"
+  },
+  "hours1": {
+    "message": "1 ora"
+  },
+  "off": {
+    "message": "No"
+  },
+  "density": {
+    "message": "Spaziatura"
+  },
+  "comfortable": {
+    "message": "Comoda"
+  },
+  "compact": {
+    "message": "Compatta"
+  },
+  "merge": {
+    "message": "Unisci le visite ripetute"
+  },
+  "domain": {
+    "message": "Mostra il sito"
+  },
+  "time": {
+    "message": "Mostra l'ora"
+  },
+  "warnings": {
+    "message": "Avvisi sui siti rischiosi"
+  },
+  "blur": {
+    "message": "Sfoca finché ci passi sopra"
+  },
+  "theme": {
+    "message": "Tema"
+  },
+  "system": {
+    "message": "Sistema"
+  },
+  "light": {
+    "message": "Chiaro"
+  },
+  "dark": {
+    "message": "Scuro"
+  },
+  "accent": {
+    "message": "Accento"
+  },
+  "blue": {
+    "message": "Blu"
+  },
+  "green": {
+    "message": "Verde"
+  },
+  "purple": {
+    "message": "Viola"
+  },
+  "red": {
+    "message": "Rosso"
+  },
+  "orange": {
+    "message": "Arancione"
+  },
+  "themeNote": {
+    "message": "Con uno sfondo tuo, chiaro o scuro lo decide il colore scelto."
+  },
+  "cBg": {
+    "message": "Sfondo"
+  },
+  "cCard": {
+    "message": "Riquadri"
+  },
+  "cText": {
+    "message": "Testo"
+  },
+  "autoColor": {
+    "message": "Auto"
+  },
+  "customColor": {
+    "message": "Scegli il colore"
+  },
+  "hue": {
+    "message": "Tonalità"
+  },
+  "dropper": {
+    "message": "Contagocce"
+  },
+  "contrastNote": {
+    "message": "Testo poco leggibile su questo colore."
+  },
+  "chooseImage": {
+    "message": "Scegli immagine"
+  },
+  "removeImage": {
+    "message": "Togli"
+  },
+  "imageBad": {
+    "message": "Questo file non è un'immagine leggibile."
+  },
+  "imageBig": {
+    "message": "Immagine troppo grande da salvare."
+  },
+  "cover": {
+    "message": "Riempi"
+  },
+  "contain": {
+    "message": "Intera"
+  },
+  "stretch": {
+    "message": "Stira"
+  },
+  "tile": {
+    "message": "Ripeti"
+  },
+  "centerImg": {
+    "message": "Al centro"
+  },
+  "imgPos": {
+    "message": "Allinea"
+  },
+  "top": {
+    "message": "Alto"
+  },
+  "middle": {
+    "message": "Centro"
+  },
+  "bottom": {
+    "message": "Basso"
+  },
+  "tileSize": {
+    "message": "Grandezza copie"
+  },
+  "dim": {
+    "message": "Velo sopra l'immagine"
+  },
+  "soft": {
+    "message": "Sfocatura"
+  },
+  "alpha": {
+    "message": "Riquadri pieni"
+  },
+  "resetLook": {
+    "message": "Ripristina aspetto"
+  },
+  "clearData": {
+    "message": "Cancella dati di navigazione"
+  },
+  "fullPage": {
+    "message": "Pagina cronologia di Chrome"
+  },
+  "privacy": {
+    "message": "La cronologia resta nel tuo browser: non viene inviata a nessuno."
+  },
+  "theme_chrome": {
+    "message": "Chrome"
+  },
+  "theme_ocean": {
+    "message": "Oceano"
+  },
+  "theme_forest": {
+    "message": "Foresta"
+  },
+  "theme_sunset": {
+    "message": "Tramonto"
+  },
+  "theme_violet": {
+    "message": "Notte viola"
+  },
+  "theme_paper": {
+    "message": "Carta"
+  }
+}

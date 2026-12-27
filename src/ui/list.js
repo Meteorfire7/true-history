@@ -1,0 +1,93 @@
+/** Draws the planned blocks, reusing the elements already on screen. */
+import { el, icon, syncChildren } from '../core/dom.js';
+import { dayLabel, monthLabel } from './format.js';
+import { createRow, rowSignature } from './row.js';
+
+/**
+ * @param {HTMLElement} root
+ * @param {{ settings: () => any, isSelected: (key: string) => boolean,
+ *   onPick: Function, onOpen: Function, onMenu: Function,
+ *   onToggle: (key: string, open: boolean) => void }} handlers
+ */
+export function createList(root, handlers) {
+  /** Elements by key. Rows are rebuilt only when their signature changes. */
+  const sections = new Map();
+  const rows = new Map();
+  let visible = [];
+  let used = new Set();
+
+  function section(key, kind) {
+    used.add(key);
+    let item = sections.get(key);
+    if (item) return item;
+    const label = el('span', { className: 'label' });
+    const count = el('span', { className: 'count' });
+    const header = el('button', { type: 'button', className: 'header' }, icon('chevron'), label, count);
+    header.addEventListener('click', () => handlers.onToggle(key, header.ariaExpanded !== 'true'));
+    const body = el('div', { className: 'body' });
+    const more = el('button', { type: 'button', className: 'show-more' });
+    more.addEventListener('click', () => handlers.onToggle(key, true));
+    const node = el('section', { className: kind }, el('h2', {}, header), body, more);
+    item = { node, header, label, count, body, more };
+    sections.set(key, item);
+    return item;
+  }
+
+  function row(entry) {
+    const selected = handlers.isSelected(entry.key);
+    const signature = rowSignature(entry);
+    let item = rows.get(entry.key);
+    if (item?.signature !== signature) {
+      item?.node.remove();
+      item = { signature, ...createRow(entry, handlers) };
+      rows.set(entry.key, item);
+    }
+    item.entry = entry;
+    item.box.checked = selected;
+    visible.push(entry);
+    return item.node;
+  }
+
+  function fill(item, label, block) {
+    item.label.textContent = label;
+    item.count.textContent = String(block.count);
+    item.header.ariaExpanded = String(block.open);
+  }
+
+  function day(block, moreLabel) {
+    const item = section(block.day, 'day');
+    fill(item, dayLabel(block.day), block);
+    syncChildren(item.body, block.entries.map(row));
+    item.more.hidden = !block.more;
+    item.more.textContent = moreLabel(block.more);
+    return item.node;
+  }
+
+  function month(block, moreLabel) {
+    const item = section(block.month, 'month');
+    fill(item, monthLabel(block.month), block);
+    item.more.hidden = true;
+    syncChildren(item.body, block.days.map(inner => day(inner, moreLabel)));
+    return item.node;
+  }
+
+  return {
+    /** Rows on screen, in order; used for Shift selection. */
+    get visible() { return visible; },
+    render(blocks, moreLabel) {
+      visible = [];
+      used = new Set();
+      syncChildren(root, blocks.map(block => (block.type === 'day' ? day : month)(block, moreLabel)));
+      for (const key of sections.keys()) if (!used.has(key)) sections.delete(key);
+      const shown = new Set(visible.map(entry => entry.key));
+      for (const key of rows.keys()) if (!shown.has(key)) rows.delete(key);
+    },
+    /** Forces a rebuild, e.g. after a language change. */
+    reset() {
+      sections.clear();
+      rows.clear();
+      root.replaceChildren();
+    },
+  };
+}
+

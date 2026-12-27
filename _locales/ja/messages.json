@@ -1,0 +1,377 @@
+{
+  "description": {
+    "message": "閲覧履歴をサイドパネルに時系列で表示。グループ化なし。"
+  },
+  "search": {
+    "message": "履歴を検索"
+  },
+  "clear": {
+    "message": "クリア"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "today": {
+    "message": "今日"
+  },
+  "yesterday": {
+    "message": "昨日"
+  },
+  "loading": {
+    "message": "読み込み中…"
+  },
+  "empty": {
+    "message": "結果はありません"
+  },
+  "error": {
+    "message": "履歴を読み込めませんでした"
+  },
+  "showMore": {
+    "message": "さらに{n}件表示"
+  },
+  "times": {
+    "message": "{n}回"
+  },
+  "selected": {
+    "message": "選択中: {n}"
+  },
+  "select": {
+    "message": "選択"
+  },
+  "more": {
+    "message": "その他の操作"
+  },
+  "openTab": {
+    "message": "新しいタブで開く"
+  },
+  "openWindow": {
+    "message": "新しいウィンドウで開く"
+  },
+  "copy": {
+    "message": "リンクをコピー"
+  },
+  "cleanCopy": {
+    "message": "トラッキングなしのリンクをコピー"
+  },
+  "site": {
+    "message": "このサイトの履歴を表示"
+  },
+  "moveToTrash": {
+    "message": "ゴミ箱に移動"
+  },
+  "deleteNow": {
+    "message": "今すぐ削除"
+  },
+  "delete": {
+    "message": "削除"
+  },
+  "confirmTitle": {
+    "message": "完全に削除しますか？"
+  },
+  "confirmText": {
+    "message": "これらの訪問はChromeの履歴から削除され、元に戻せません。"
+  },
+  "jumpToDate": {
+    "message": "日付を指定"
+  },
+  "from": {
+    "message": "開始"
+  },
+  "to": {
+    "message": "終了"
+  },
+  "trash": {
+    "message": "ゴミ箱"
+  },
+  "trashNote": {
+    "message": "ここの項目はTrue Historyでは非表示ですが、期限まではChromeに残ります（Ctrl+Hやアドレスバー）。拡張機能を削除すると、Chromeに残ったままになります。"
+  },
+  "trashEmpty": {
+    "message": "ゴミ箱は空です。"
+  },
+  "restore": {
+    "message": "復元"
+  },
+  "restoreAll": {
+    "message": "すべて復元"
+  },
+  "emptyTrash": {
+    "message": "ゴミ箱を空にする"
+  },
+  "expires": {
+    "message": "完全削除: {when}"
+  },
+  "updateAvailable": {
+    "message": "バージョン{version}が利用できます"
+  },
+  "updateCheck": {
+    "message": "新しいバージョンを確認"
+  },
+  "updateNote": {
+    "message": "1日1回GitHubに確認します。唯一の通信で、履歴は送信しません。"
+  },
+  "website": {
+    "message": "ウェブサイト"
+  },
+  "onDevice": {
+    "message": "このパソコン上のファイル"
+  },
+  "htmlFile": {
+    "message": "HTMLファイル"
+  },
+  "otherFile": {
+    "message": "ファイル"
+  },
+  "insecure": {
+    "message": "保護なし"
+  },
+  "insecureHint": {
+    "message": "暗号化されていないサイト (http)"
+  },
+  "lookalike": {
+    "message": "要確認"
+  },
+  "lookalikeHint": {
+    "message": "特殊文字を含むアドレスです。別のサイトを装っている可能性があります"
+  },
+  "secGeneral": {
+    "message": "一般"
+  },
+  "secList": {
+    "message": "一覧"
+  },
+  "secThemes": {
+    "message": "テーマ"
+  },
+  "secColors": {
+    "message": "色"
+  },
+  "secImage": {
+    "message": "背景画像"
+  },
+  "language": {
+    "message": "言語"
+  },
+  "automatic": {
+    "message": "自動"
+  },
+  "open": {
+    "message": "クリックで開く場所"
+  },
+  "current": {
+    "message": "現在のタブ"
+  },
+  "newtab": {
+    "message": "新しいタブ"
+  },
+  "listPreset": {
+    "message": "過去の日"
+  },
+  "gradual": {
+    "message": "段階的"
+  },
+  "allOpen": {
+    "message": "すべて表示"
+  },
+  "compactList": {
+    "message": "コンパクト"
+  },
+  "custom": {
+    "message": "カスタム"
+  },
+  "fullDays": {
+    "message": "全件表示する日数"
+  },
+  "previewDays": {
+    "message": "一部表示する日数"
+  },
+  "previewRows": {
+    "message": "一部表示の件数"
+  },
+  "monthAfter": {
+    "message": "月ごとにまとめる（日数経過後）"
+  },
+  "trashDuration": {
+    "message": "ゴミ箱の保存期間"
+  },
+  "hours48": {
+    "message": "48時間"
+  },
+  "hours24": {
+    "message": "24時間"
+  },
+  "hours1": {
+    "message": "1時間"
+  },
+  "off": {
+    "message": "オフ"
+  },
+  "density": {
+    "message": "行の間隔"
+  },
+  "comfortable": {
+    "message": "標準"
+  },
+  "compact": {
+    "message": "詰める"
+  },
+  "merge": {
+    "message": "繰り返しの訪問をまとめる"
+  },
+  "domain": {
+    "message": "サイト名を表示"
+  },
+  "time": {
+    "message": "時刻を表示"
+  },
+  "warnings": {
+    "message": "危険なサイトを警告"
+  },
+  "blur": {
+    "message": "マウスを重ねるまでぼかす"
+  },
+  "theme": {
+    "message": "テーマ"
+  },
+  "system": {
+    "message": "システム"
+  },
+  "light": {
+    "message": "ライト"
+  },
+  "dark": {
+    "message": "ダーク"
+  },
+  "accent": {
+    "message": "アクセント"
+  },
+  "blue": {
+    "message": "青"
+  },
+  "green": {
+    "message": "緑"
+  },
+  "purple": {
+    "message": "紫"
+  },
+  "red": {
+    "message": "赤"
+  },
+  "orange": {
+    "message": "オレンジ"
+  },
+  "themeNote": {
+    "message": "背景色を指定すると、明暗はその色に合わせます。"
+  },
+  "cBg": {
+    "message": "背景"
+  },
+  "cCard": {
+    "message": "カード"
+  },
+  "cText": {
+    "message": "文字"
+  },
+  "autoColor": {
+    "message": "自動"
+  },
+  "customColor": {
+    "message": "色を選択"
+  },
+  "hue": {
+    "message": "色相"
+  },
+  "dropper": {
+    "message": "スポイト"
+  },
+  "contrastNote": {
+    "message": "この色では文字が読みにくくなります。"
+  },
+  "chooseImage": {
+    "message": "画像を選択"
+  },
+  "removeImage": {
+    "message": "削除"
+  },
+  "imageBad": {
+    "message": "このファイルは画像として読み込めません。"
+  },
+  "imageBig": {
+    "message": "画像が大きすぎて保存できません。"
+  },
+  "cover": {
+    "message": "全面表示"
+  },
+  "contain": {
+    "message": "全体表示"
+  },
+  "stretch": {
+    "message": "引き伸ばし"
+  },
+  "tile": {
+    "message": "並べて表示"
+  },
+  "centerImg": {
+    "message": "中央"
+  },
+  "imgPos": {
+    "message": "配置"
+  },
+  "top": {
+    "message": "上"
+  },
+  "middle": {
+    "message": "中"
+  },
+  "bottom": {
+    "message": "下"
+  },
+  "tileSize": {
+    "message": "タイルの大きさ"
+  },
+  "dim": {
+    "message": "画像の上の膜"
+  },
+  "soft": {
+    "message": "ぼかし"
+  },
+  "alpha": {
+    "message": "カードの不透明度"
+  },
+  "resetLook": {
+    "message": "外観をリセット"
+  },
+  "clearData": {
+    "message": "閲覧データを削除"
+  },
+  "fullPage": {
+    "message": "Chromeの履歴ページ"
+  },
+  "privacy": {
+    "message": "履歴はブラウザー内にとどまり、どこにも送信されません。"
+  },
+  "theme_chrome": {
+    "message": "Chrome"
+  },
+  "theme_ocean": {
+    "message": "海"
+  },
+  "theme_forest": {
+    "message": "森"
+  },
+  "theme_sunset": {
+    "message": "夕焼け"
+  },
+  "theme_violet": {
+    "message": "紫の夜"
+  },
+  "theme_paper": {
+    "message": "紙"
+  }
+}

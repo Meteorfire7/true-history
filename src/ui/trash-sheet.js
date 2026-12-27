@@ -1,0 +1,47 @@
+/** What can still be restored, and for how long. */
+import { $, el, icon } from '../core/dom.js';
+import { displayName } from '../core/url.js';
+import * as actions from '../history/actions.js';
+import { t } from '../i18n/i18n.js';
+import { confirmAction } from './confirm.js';
+import { favicon } from './favicon.js';
+import { relativeFuture } from './format.js';
+
+/** @param {() => import('../history/trash.js').TrashItem[]} current */
+export function createTrashSheet(current) {
+  const sheet = $('trash');
+
+  function line(item) {
+    const name = displayName(item.url, item.title);
+    const restore = el('button', { type: 'button', className: 'btn', title: t('restore'), ariaLabel: `${t('restore')}: ${name}` }, icon('restore'));
+    restore.addEventListener('click', () => actions.restore([item.id]));
+    const remove = el('button', { type: 'button', className: 'btn', title: t('deleteNow'), ariaLabel: `${t('deleteNow')}: ${name}` }, icon('x'));
+    remove.addEventListener('click', () => askPurge([item.id]));
+    return el('div', { className: 'trash-row' },
+      favicon(item.url),
+      el('div', { className: 'trash-text' },
+        el('span', { className: 'title', textContent: name, title: item.url }),
+        el('small', { textContent: t('expires', { when: relativeFuture(item.expiresAt) }) })),
+      restore, remove);
+  }
+
+  async function askPurge(ids) {
+    if (await confirmAction(t('confirmTitle'), t('confirmText'), t('delete'))) actions.purge(ids);
+  }
+
+  function sync() {
+    const items = current();
+    $('trashButton').dataset.count = items.length ? String(Math.min(items.length, 99)) : '';
+    if (!sheet.open) return;
+    $('trashList').replaceChildren(...items.map(line));
+    $('trashEmpty').hidden = items.length > 0;
+    $('trashActions').hidden = !items.length;
+  }
+
+  $('trashButton').addEventListener('click', () => { sheet.showModal(); sync(); });
+  $('closeTrash').addEventListener('click', () => sheet.close());
+  $('restoreAll').addEventListener('click', () => actions.restore(current().map(item => item.id)));
+  $('emptyTrash').addEventListener('click', () => askPurge(current().map(item => item.id)));
+
+  return { sync };
+}

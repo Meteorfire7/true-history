@@ -1,0 +1,14 @@
+/* Tabler icons (MIT), painted with the current text color. */
+.icon { display: block; flex: none; width: 1.1rem; height: 1.1rem; background: currentColor; mask: var(--icon) center / contain no-repeat; }
+.icon-search { --icon: url(../../icons/ui/search.svg); }
+.icon-x { --icon: url(../../icons/ui/x.svg); }
+.icon-settings { --icon: url(../../icons/ui/settings.svg); }
+.icon-dots { --icon: url(../../icons/ui/dots-vertical.svg); }
+.icon-file { --icon: url(../../icons/ui/file.svg); }
+.icon-html { --icon: url(../../icons/ui/file-type-html.svg); }
+.icon-trash { --icon: url(../../icons/ui/trash.svg); }
+.icon-calendar { --icon: url(../../icons/ui/calendar.svg); }
+.icon-chevron { --icon: url(../../icons/ui/chevron-right.svg); }
+.icon-restore { --icon: url(../../icons/ui/arrow-back-up.svg); }
+.icon-update { --icon: url(../../icons/ui/arrow-up-circle.svg); }
+.icon-html, .icon-file { color: var(--accent); }

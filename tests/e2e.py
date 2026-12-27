@@ -1,0 +1,127 @@
+"""End to end checks of the panel: python3 tests/e2e.py"""
+import sys, time
+from browser import start
+
+context, worker, url, stop = start()
+errors, failed = [], []
+
+
+def panel():
+    page = context.new_page()
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.on('console', lambda message: message.type == 'error' and errors.append(message.text))
+    page.goto(url)
+    page.wait_for_selector('.row')
+    time.sleep(.6)
+    return page
+
+
+def check(name, condition, detail=''):
+    print('ok  ' if condition else 'FAIL', name, detail)
+    condition or failed.append(name)
+
+
+rows = lambda p: p.locator('.row').count()
+chrome_visits = lambda: worker.evaluate(
+    "async () => (await Promise.all((await chrome.history.search({text:'',startTime:0,maxResults:1000}))"
+    ".filter(i => !i.url.startsWith('chrome-extension:')).map(i => chrome.history.getVisits({url:i.url})))).flat().length")
+pause = lambda: time.sleep(.5)
+
+a, b = panel(), panel()
+a.bring_to_front()
+days = a.locator('main > section.day')
+check('gradual: today, yesterday, two folded days', days.count() == 4, days.count())
+check('two months', a.locator('section.month').count() == 2)
+check('today merged, yesterday previewed', rows(a) == 9 + 8, rows(a))
+check('merged row says 3 times', '3 times' in a.locator('.row').first.inner_text() or a.locator('.row time', has_text='3 times').count() == 1)
+check('local file badge', a.locator('.badge').count() >= 1)
+check('http warning', a.locator('.warning').count() >= 1)
+a.get_by_text('Show 6 more').click(); pause()
+check('show more', rows(a) == 9 + 14, rows(a))
+a.locator('section.month .header').first.click(); pause()
+a.locator('section.month section.day .header').first.click(); pause()
+check('open an old day inside a month', rows(a) == 23 + 7, rows(a))
+a.screenshot(path='/tmp/list.png')
+
+a.fill('#search', 'wikipedia'); time.sleep(1)
+check('search opens everything', rows(a) >= 1 and a.locator('.show-more:visible').count() == 0, rows(a))
+a.click('#clear'); time.sleep(.8)
+
+a.click('#dateButton')
+from datetime import date, timedelta
+a.fill('#dateFrom', str(date.today() - timedelta(days=45))); time.sleep(1)
+check('jump to a date', rows(a) == 0 and a.locator('section.month').count() == 1 or rows(a) == 7, rows(a))
+a.screenshot(path='/tmp/date.png')
+a.click('#dateClear'); time.sleep(1)
+
+before, shown = chrome_visits(), rows(a)
+a.locator('.row').nth(1).click(button='right')
+a.get_by_role('menuitem', name='Move to trash').click(); time.sleep(.8)
+check('trash hides the row', rows(a) == shown - 1, rows(a))
+check('trash keeps Chrome history', chrome_visits() == before)
+check('other window follows', b.get_attribute('#trashButton', 'data-count') == '1')
+a.click('#trashButton'); pause(); a.screenshot(path='/tmp/trash.png')
+a.locator('.trash-row .btn').first.click(); time.sleep(.8)
+check('restore brings it back', rows(a) == shown, rows(a))
+a.click('#closeTrash')
+
+a.locator('.row').nth(1).hover(); a.locator('.row input').nth(1).click()
+a.locator('.row input').nth(3).click(modifiers=['Shift'])
+check('shift selects a range', a.inner_text('#count') == 'Selected: 3', a.inner_text('#count'))
+a.click('#trashSelected'); time.sleep(.8)
+check('three in trash', a.get_attribute('#trashButton', 'data-count') == '3')
+# Expired items are purged: age them and reopen a panel.
+worker.evaluate("async () => { const {trash} = await chrome.storage.local.get('trash');"
+                "await chrome.storage.local.set({trash: trash.map(i => ({...i, expiresAt: 1}))}) }")
+c = panel(); time.sleep(1)
+after_purge = chrome_visits()
+check('exactly the expired visits leave Chrome', after_purge == before - 3, f'{before}->{after_purge}')
+check('trash is empty', c.get_attribute('#trashButton', 'data-count') == '')
+c.close(); a.bring_to_front()
+
+shown = rows(a)
+a.locator('.row').nth(2).click(button='right')
+a.get_by_role('menuitem', name='Delete now').click(); a.click('#confirmNo'); pause()
+check('cancel keeps it', chrome_visits() == after_purge)
+a.locator('.row').nth(2).click(button='right')
+a.get_by_role('menuitem', name='Delete now').click(); a.click('#confirmYes'); time.sleep(.8)
+check('delete now removes from Chrome', chrome_visits() == after_purge - 1 and rows(a) == shown - 1, rows(a))
+
+a.click('#settingsButton'); pause()
+a.select_option('#language', 'it'); time.sleep(.8)
+check('language changes live', a.inner_text('#settings h1') == 'Impostazioni' and 'Oggi' in a.locator('main h2').first.inner_text())
+check('other window too', 'Oggi' in b.locator('main h2').first.inner_text())
+a.screenshot(path='/tmp/settings.png')
+for code in ['es', 'fr', 'de', 'pt_BR', 'ja', 'zh_CN', 'en']:
+    a.select_option('#language', code); pause()
+    a.screenshot(path=f'/tmp/lang_{code}.png')
+a.check('input[name=listPreset][value=all]', force=True); pause()
+a.click('#closeSettings'); time.sleep(.8)
+check('all open: no folded day', a.locator('section.month').count() == 0 and a.locator('.show-more:visible').count() == 0)
+a.click('#settingsButton')
+a.check('input[name=listPreset][value=custom]', force=True)
+a.fill('input[name=previewRows]', '3'); a.dispatch_event('input[name=previewRows]', 'change')
+a.check('input[name=trashHours][value="0"]', force=True); pause()
+a.click('#closeSettings'); time.sleep(.8)
+a.locator('.row').first.click(button='right')
+check('trash off: only delete', a.get_by_role('menuitem', name='Move to trash').count() == 0)
+a.keyboard.press('Escape')
+
+a.click('#settingsButton')
+a.click('#themes button[data-theme=ocean]'); pause()
+check('theme applies', a.eval_on_selector('html', 'e => getComputedStyle(e).backgroundColor') == 'rgb(11, 29, 42)')
+a.click('.swatch[data-key=cText]'); a.fill('#hex', '#12304a'); pause()
+check('contrast warning', a.is_visible('#contrastNote'))
+a.click('#resetLook'); pause()
+a.check('input[name=updateCheck]'); time.sleep(3)
+check('update check on, private repo stays quiet', a.is_hidden('#update'))
+a.click('#closeSettings')
+worker.evaluate("chrome.storage.local.set({update:{version:'1.1.0',url:'https://github.com/Meteorfire7/true-history/releases/tag/v1.1.0'}})")
+pause()
+check('update banner', a.is_visible('#update') and '1.1.0' in a.inner_text('#update'))
+worker.evaluate("chrome.storage.local.set({update:{version:'9.0.0',url:'https://evil.example/'}})"); pause()
+check('foreign link refused', a.is_hidden('#update'))
+
+check('no errors in the console', not errors, errors[:5])
+stop()
+sys.exit(1 if failed else 0)

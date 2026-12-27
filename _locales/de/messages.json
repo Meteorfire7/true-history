@@ -1,0 +1,377 @@
+{
+  "description": {
+    "message": "Dein Verlauf in zeitlicher Reihenfolge in der Seitenleiste. Ohne Gruppen."
+  },
+  "search": {
+    "message": "Verlauf durchsuchen"
+  },
+  "clear": {
+    "message": "Löschen"
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "close": {
+    "message": "Schließen"
+  },
+  "cancel": {
+    "message": "Abbrechen"
+  },
+  "today": {
+    "message": "Heute"
+  },
+  "yesterday": {
+    "message": "Gestern"
+  },
+  "loading": {
+    "message": "Wird geladen…"
+  },
+  "empty": {
+    "message": "Keine Ergebnisse"
+  },
+  "error": {
+    "message": "Verlauf konnte nicht gelesen werden"
+  },
+  "showMore": {
+    "message": "{n} weitere anzeigen"
+  },
+  "times": {
+    "message": "{n}-mal"
+  },
+  "selected": {
+    "message": "Ausgewählt: {n}"
+  },
+  "select": {
+    "message": "Auswählen"
+  },
+  "more": {
+    "message": "Weitere Aktionen"
+  },
+  "openTab": {
+    "message": "In neuem Tab öffnen"
+  },
+  "openWindow": {
+    "message": "In neuem Fenster öffnen"
+  },
+  "copy": {
+    "message": "Link kopieren"
+  },
+  "cleanCopy": {
+    "message": "Link ohne Tracking kopieren"
+  },
+  "site": {
+    "message": "Mehr von dieser Website"
+  },
+  "moveToTrash": {
+    "message": "In den Papierkorb"
+  },
+  "deleteNow": {
+    "message": "Sofort löschen"
+  },
+  "delete": {
+    "message": "Löschen"
+  },
+  "confirmTitle": {
+    "message": "Endgültig löschen?"
+  },
+  "confirmText": {
+    "message": "Die Besuche werden aus dem Chrome-Verlauf entfernt. Das lässt sich nicht rückgängig machen."
+  },
+  "jumpToDate": {
+    "message": "Zu einem Datum springen"
+  },
+  "from": {
+    "message": "Von"
+  },
+  "to": {
+    "message": "Bis"
+  },
+  "trash": {
+    "message": "Papierkorb"
+  },
+  "trashNote": {
+    "message": "Diese Einträge sind in True History ausgeblendet, aber Chrome behält sie bis zum Ablauf (Strg+H und Adressleiste). Entfernst du die Erweiterung, bleiben sie in Chrome."
+  },
+  "trashEmpty": {
+    "message": "Der Papierkorb ist leer."
+  },
+  "restore": {
+    "message": "Wiederherstellen"
+  },
+  "restoreAll": {
+    "message": "Alle wiederherstellen"
+  },
+  "emptyTrash": {
+    "message": "Papierkorb leeren"
+  },
+  "expires": {
+    "message": "Endgültige Löschung {when}"
+  },
+  "updateAvailable": {
+    "message": "Version {version} ist verfügbar"
+  },
+  "updateCheck": {
+    "message": "Nach neuen Versionen suchen"
+  },
+  "updateNote": {
+    "message": "Fragt einmal täglich bei GitHub nach. Die einzige Netzwerkanfrage, ohne Verlaufsdaten."
+  },
+  "website": {
+    "message": "Website"
+  },
+  "onDevice": {
+    "message": "Datei auf diesem Computer"
+  },
+  "htmlFile": {
+    "message": "HTML-Datei"
+  },
+  "otherFile": {
+    "message": "Datei"
+  },
+  "insecure": {
+    "message": "Nicht sicher"
+  },
+  "insecureHint": {
+    "message": "Unverschlüsselte Website (http)"
+  },
+  "lookalike": {
+    "message": "Prüfen"
+  },
+  "lookalikeHint": {
+    "message": "Adresse mit Sonderzeichen, kann eine andere Website nachahmen"
+  },
+  "secGeneral": {
+    "message": "Allgemein"
+  },
+  "secList": {
+    "message": "Liste"
+  },
+  "secThemes": {
+    "message": "Fertige Designs"
+  },
+  "secColors": {
+    "message": "Farben"
+  },
+  "secImage": {
+    "message": "Hintergrundbild"
+  },
+  "language": {
+    "message": "Sprache"
+  },
+  "automatic": {
+    "message": "Automatisch"
+  },
+  "open": {
+    "message": "Klick öffnet in"
+  },
+  "current": {
+    "message": "Aktuellem Tab"
+  },
+  "newtab": {
+    "message": "Neuem Tab"
+  },
+  "listPreset": {
+    "message": "Ältere Tage"
+  },
+  "gradual": {
+    "message": "Stufenweise"
+  },
+  "allOpen": {
+    "message": "Alles offen"
+  },
+  "compactList": {
+    "message": "Kompakt"
+  },
+  "custom": {
+    "message": "Eigene"
+  },
+  "fullDays": {
+    "message": "Ganz geöffnete Tage"
+  },
+  "previewDays": {
+    "message": "Tage mit Vorschau"
+  },
+  "previewRows": {
+    "message": "Zeilen in der Vorschau"
+  },
+  "monthAfter": {
+    "message": "Nach Monat gruppieren ab (Tagen)"
+  },
+  "trashDuration": {
+    "message": "Im Papierkorb behalten"
+  },
+  "hours48": {
+    "message": "48 Std."
+  },
+  "hours24": {
+    "message": "24 Std."
+  },
+  "hours1": {
+    "message": "1 Std."
+  },
+  "off": {
+    "message": "Aus"
+  },
+  "density": {
+    "message": "Abstände"
+  },
+  "comfortable": {
+    "message": "Luftig"
+  },
+  "compact": {
+    "message": "Kompakt"
+  },
+  "merge": {
+    "message": "Wiederholte Besuche zusammenfassen"
+  },
+  "domain": {
+    "message": "Website anzeigen"
+  },
+  "time": {
+    "message": "Uhrzeit anzeigen"
+  },
+  "warnings": {
+    "message": "Vor riskanten Websites warnen"
+  },
+  "blur": {
+    "message": "Unscharf bis zum Überfahren"
+  },
+  "theme": {
+    "message": "Design"
+  },
+  "system": {
+    "message": "System"
+  },
+  "light": {
+    "message": "Hell"
+  },
+  "dark": {
+    "message": "Dunkel"
+  },
+  "accent": {
+    "message": "Akzent"
+  },
+  "blue": {
+    "message": "Blau"
+  },
+  "green": {
+    "message": "Grün"
+  },
+  "purple": {
+    "message": "Lila"
+  },
+  "red": {
+    "message": "Rot"
+  },
+  "orange": {
+    "message": "Orange"
+  },
+  "themeNote": {
+    "message": "Bei eigenem Hintergrund richtet sich Hell oder Dunkel nach der Farbe."
+  },
+  "cBg": {
+    "message": "Hintergrund"
+  },
+  "cCard": {
+    "message": "Karten"
+  },
+  "cText": {
+    "message": "Text"
+  },
+  "autoColor": {
+    "message": "Auto"
+  },
+  "customColor": {
+    "message": "Farbe wählen"
+  },
+  "hue": {
+    "message": "Farbton"
+  },
+  "dropper": {
+    "message": "Pipette"
+  },
+  "contrastNote": {
+    "message": "Text ist auf dieser Farbe schwer lesbar."
+  },
+  "chooseImage": {
+    "message": "Bild wählen"
+  },
+  "removeImage": {
+    "message": "Entfernen"
+  },
+  "imageBad": {
+    "message": "Diese Datei ist kein lesbares Bild."
+  },
+  "imageBig": {
+    "message": "Bild zu groß zum Speichern."
+  },
+  "cover": {
+    "message": "Füllen"
+  },
+  "contain": {
+    "message": "Einpassen"
+  },
+  "stretch": {
+    "message": "Strecken"
+  },
+  "tile": {
+    "message": "Kacheln"
+  },
+  "centerImg": {
+    "message": "Zentriert"
+  },
+  "imgPos": {
+    "message": "Ausrichtung"
+  },
+  "top": {
+    "message": "Oben"
+  },
+  "middle": {
+    "message": "Mitte"
+  },
+  "bottom": {
+    "message": "Unten"
+  },
+  "tileSize": {
+    "message": "Kachelgröße"
+  },
+  "dim": {
+    "message": "Schleier über dem Bild"
+  },
+  "soft": {
+    "message": "Weichzeichnen"
+  },
+  "alpha": {
+    "message": "Deckkraft der Karten"
+  },
+  "resetLook": {
+    "message": "Aussehen zurücksetzen"
+  },
+  "clearData": {
+    "message": "Browserdaten löschen"
+  },
+  "fullPage": {
+    "message": "Chrome-Verlaufsseite"
+  },
+  "privacy": {
+    "message": "Dein Verlauf bleibt in deinem Browser und wird nirgendwohin gesendet."
+  },
+  "theme_chrome": {
+    "message": "Chrome"
+  },
+  "theme_ocean": {
+    "message": "Ozean"
+  },
+  "theme_forest": {
+    "message": "Wald"
+  },
+  "theme_sunset": {
+    "message": "Abendrot"
+  },
+  "theme_violet": {
+    "message": "Violette Nacht"
+  },
+  "theme_paper": {
+    "message": "Papier"
+  }
+}

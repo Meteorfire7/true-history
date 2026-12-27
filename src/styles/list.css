@@ -1,0 +1,44 @@
+/* Months, days and rows. */
+section { margin: 0 0.5rem 0.5rem; border-radius: 0.75rem; background: var(--card); }
+:root[data-image="on"] section { background: color-mix(in srgb, var(--card) var(--alpha), transparent); }
+section section { margin: 0; background: none; }
+:root[data-image="on"] section section { background: none; }
+section h2 { margin: 0; font-size: 0.8125rem; font-weight: 500; }
+.header { display: flex; align-items: center; gap: 0.4rem; width: 100%; padding: 0.6rem 0.75rem; border: 0; border-radius: 0.75rem; background: none; text-align: left; }
+.header:hover { background: var(--hover); }
+.header .label { flex: 1; min-width: 0; }
+.header .label::first-letter { text-transform: uppercase; }
+.header .count { color: var(--muted); font-size: 0.75rem; font-weight: 400; }
+.header .icon { width: 0.9rem; height: 0.9rem; color: var(--muted); }
+.header[aria-expanded="true"] .icon { rotate: 90deg; }
+.month > h2 .header { font-size: 0.875rem; }
+.month > .body > .day { margin-left: 0.5rem; }
+.day > .body:not(:empty) { padding-bottom: 0.25rem; }
+.show-more { display: block; width: 100%; padding: 0.45rem 0.75rem 0.55rem; border: 0; border-radius: 0 0 0.75rem 0.75rem; background: none; color: var(--accent); text-align: left; }
+.show-more:hover { background: var(--hover); }
+
+.row { display: flex; align-items: center; gap: 0.25rem; min-height: var(--row); padding: 0 0.4rem 0 0.75rem; content-visibility: auto; contain-intrinsic-height: auto var(--row); }
+.row:hover, .row:focus-within { background: var(--hover); }
+/* The checkbox keeps its place, so nothing moves when it appears. */
+.row input { flex: none; width: 0.8rem; height: 0.8rem; margin: 0 0 0 0.35rem; opacity: 0; accent-color: var(--accent); }
+.row:hover input, .row:focus-within input, .selecting .row input { opacity: 1; }
+.row a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.6rem; align-self: stretch; color: inherit; text-decoration: none; }
+.row img { flex: none; width: 1rem; height: 1rem; }
+.title, .site { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.row .title { flex: 0 1 auto; min-width: 3rem; }
+.site { flex: 0 1000 auto; min-width: 0; color: var(--muted); font-size: 0.75rem; }
+.badge { flex: none; padding: 0 0.45rem; border: 0.07rem solid var(--accent); border-radius: 1rem; color: var(--accent); font-size: 0.7rem; white-space: nowrap; }
+.warning { flex: none; color: var(--warn); font-size: 0.7rem; white-space: nowrap; }
+time { display: flex; flex-direction: column; flex: none; align-items: flex-end; margin-left: auto; color: var(--muted); font-size: 0.75rem; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; }
+time span + span { font-size: 0.68rem; }
+
+:root[data-domain="off"] .site, :root[data-time="off"] time, :root[data-warnings="off"] .warning { display: none; }
+:root[data-blur="on"] .row:not(:hover):not(:focus-within) a > :not(time) { filter: blur(0.3rem); }
+
+#status { padding: 0 0.75rem; color: var(--muted); text-align: center; }
+#end { height: 1rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .row { transition: background-color 0.12s; }
+  .header .icon { transition: rotate 0.12s; }
+}

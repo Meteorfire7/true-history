@@ -221,6 +221,9 @@
   "compact": {
     "message": "Compact"
   },
+  "cards": {
+    "message": "Cards"
+  },
   "merge": {
     "message": "Merge repeated visits"
   },
@@ -373,5 +376,23 @@
   },
   "theme_paper": {
     "message": "Paper"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "byDefault": {
+    "message": "Default"
+  },
+  "motion": {
+    "message": "Animations"
+  },
+  "always": {
+    "message": "Always"
+  },
+  "imgFit": {
+    "message": "Fit"
+  },
+  "motionNote": {
+    "message": "Automatic: off when the system asks for less motion or the battery is low."
   }
 }

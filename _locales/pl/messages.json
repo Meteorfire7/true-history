@@ -221,6 +221,9 @@
   "compact": {
     "message": "Zwarte"
   },
+  "cards": {
+    "message": "Karty"
+  },
   "merge": {
     "message": "Łącz powtórne odwiedziny"
   },
@@ -373,5 +376,23 @@
   },
   "theme_paper": {
     "message": "Papier"
+  },
+  "save": {
+    "message": "Zapisz"
+  },
+  "byDefault": {
+    "message": "Domyślne"
+  },
+  "motion": {
+    "message": "Animacje"
+  },
+  "always": {
+    "message": "Zawsze"
+  },
+  "imgFit": {
+    "message": "Dopasowanie"
+  },
+  "motionNote": {
+    "message": "Automatycznie: wyłączone, gdy system ogranicza ruch lub bateria jest słaba."
   }
 }

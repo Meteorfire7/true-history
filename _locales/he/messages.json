@@ -221,6 +221,9 @@
   "compact": {
     "message": "צפוף"
   },
+  "cards": {
+    "message": "כרטיסים"
+  },
   "merge": {
     "message": "איחוד ביקורים חוזרים"
   },
@@ -373,5 +376,23 @@
   },
   "theme_paper": {
     "message": "נייר"
+  },
+  "save": {
+    "message": "שמירה"
+  },
+  "byDefault": {
+    "message": "ברירת מחדל"
+  },
+  "motion": {
+    "message": "אנימציות"
+  },
+  "always": {
+    "message": "תמיד"
+  },
+  "imgFit": {
+    "message": "התאמה"
+  },
+  "motionNote": {
+    "message": "אוטומטי: כבויות כשהמערכת מבקשת פחות תנועה או כשהסוללה חלשה."
   }
 }

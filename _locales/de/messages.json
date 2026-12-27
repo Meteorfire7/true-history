@@ -221,6 +221,9 @@
   "compact": {
     "message": "Kompakt"
   },
+  "cards": {
+    "message": "Karten"
+  },
   "merge": {
     "message": "Wiederholte Besuche zusammenfassen"
   },
@@ -373,5 +376,23 @@
   },
   "theme_paper": {
     "message": "Papier"
+  },
+  "save": {
+    "message": "Speichern"
+  },
+  "byDefault": {
+    "message": "Standard"
+  },
+  "motion": {
+    "message": "Animationen"
+  },
+  "always": {
+    "message": "Immer"
+  },
+  "imgFit": {
+    "message": "Anpassung"
+  },
+  "motionNote": {
+    "message": "Automatisch: aus, wenn das System weniger Bewegung verlangt oder der Akku fast leer ist."
   }
 }

@@ -18,9 +18,11 @@ const SWATCH_VARS = { pick: '--accent', cBg: '--bg', cCard: '--card', cText: '--
  */
 export function createSettingsSheet({ current, change, changeImage }) {
   const sheet = $('settings');
+  /** What the open color was before, for "Cancel". */
+  let before = {};
   const picker = createColorPicker((key, hex, done) => {
     change(key === 'pick' ? { pick: hex, accent: 'custom' } : { [key]: hex }, done);
-  });
+  }, () => change(before, true));
 
   buildThemeButtons();
   for (const [code, name] of Object.entries(LANGUAGES)) {
@@ -69,7 +71,7 @@ export function createSettingsSheet({ current, change, changeImage }) {
     }
     for (const button of sheet.querySelectorAll('[data-reset]')) {
       const key = button.dataset.reset;
-      const untouched = key === 'pick' ? settings.accent === 'blue' : !settings[key];
+      const untouched = key === 'pick' ? settings.accent === 'blue' : settings[key] === defaults()[key];
       button.style.visibility = untouched ? 'hidden' : '';
     }
     $('themeNote').hidden = !(settings.cBg || settings.cCard);
@@ -120,14 +122,16 @@ export function createSettingsSheet({ current, change, changeImage }) {
       const { key } = swatch.dataset;
       const { settings } = current();
       const own = key === 'pick' && settings.accent !== 'custom' ? '' : settings[key];
-      picker.toggle(key, own || resolveColor(`var(${SWATCH_VARS[key]})`), swatch.closest('.color-row'));
+      const keys = key === 'pick' ? ['pick', 'accent'] : [key];
+      const previous = Object.fromEntries(keys.map(name => [name, settings[name]]));
+      if (picker.toggle(key, own || resolveColor(`var(${SWATCH_VARS[key]})`), swatch.closest('.color-row'))) before = previous;
     });
   }
   for (const button of sheet.querySelectorAll('[data-reset]')) {
     button.addEventListener('click', () => {
       picker.close();
       const key = button.dataset.reset;
-      change(key === 'pick' ? { accent: 'blue' } : { [key]: '' }, true);
+      change(key === 'pick' ? { accent: 'blue' } : { [key]: defaults()[key] }, true);
     });
   }
 
@@ -155,6 +159,7 @@ export function createSettingsSheet({ current, change, changeImage }) {
   $('fullPage').addEventListener('click', () => chrome.tabs.create({ url: 'chrome://history/' }));
   $('version').textContent = chrome.runtime.getManifest().version;
   $('closeSettings').addEventListener('click', () => sheet.close());
+  sheet.addEventListener('close', () => picker.close());
 
   return {
     sync,

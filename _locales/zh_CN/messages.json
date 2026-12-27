@@ -221,6 +221,9 @@
   "compact": {
     "message": "紧凑"
   },
+  "cards": {
+    "message": "卡片"
+  },
   "merge": {
     "message": "合并重复访问"
   },
@@ -373,5 +376,23 @@
   },
   "theme_paper": {
     "message": "纸张"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "byDefault": {
+    "message": "默认"
+  },
+  "motion": {
+    "message": "动画"
+  },
+  "always": {
+    "message": "始终"
+  },
+  "imgFit": {
+    "message": "填充方式"
+  },
+  "motionNote": {
+    "message": "自动：系统要求减少动态效果或电量不足时关闭。"
   }
 }

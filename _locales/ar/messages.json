@@ -221,6 +221,9 @@
   "compact": {
     "message": "متقارب"
   },
+  "cards": {
+    "message": "بطاقات"
+  },
   "merge": {
     "message": "دمج الزيارات المتكررة"
   },
@@ -373,5 +376,23 @@
   },
   "theme_paper": {
     "message": "ورق"
+  },
+  "save": {
+    "message": "حفظ"
+  },
+  "byDefault": {
+    "message": "الافتراضي"
+  },
+  "motion": {
+    "message": "الحركات"
+  },
+  "always": {
+    "message": "دائمًا"
+  },
+  "imgFit": {
+    "message": "الملاءمة"
+  },
+  "motionNote": {
+    "message": "تلقائي: تتوقف إذا طلب النظام تقليل الحركة أو كانت البطارية ضعيفة."
   }
 }

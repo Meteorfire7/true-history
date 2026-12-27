@@ -165,9 +165,11 @@ async function remove(entries, forever) {
   if (forever || !state.settings.trashHours) {
     if (!await confirmAction(t('confirmTitle'), t('confirmText'), t('delete'))) return;
     selection.clear();
+    await list.leave(entries);
     await actions.deleteNow(entries);
   } else {
     selection.clear();
+    await list.leave(entries);
     await actions.moveToTrash(entries);
   }
 }

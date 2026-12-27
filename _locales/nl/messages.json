@@ -221,6 +221,9 @@
   "compact": {
     "message": "Compact"
   },
+  "cards": {
+    "message": "Kaarten"
+  },
   "merge": {
     "message": "Herhaalde bezoeken samenvoegen"
   },
@@ -373,5 +376,23 @@
   },
   "theme_paper": {
     "message": "Papier"
+  },
+  "save": {
+    "message": "Opslaan"
+  },
+  "byDefault": {
+    "message": "Standaard"
+  },
+  "motion": {
+    "message": "Animaties"
+  },
+  "always": {
+    "message": "Altijd"
+  },
+  "imgFit": {
+    "message": "Passing"
+  },
+  "motionNote": {
+    "message": "Automatisch: uit als het systeem minder beweging vraagt of de batterij bijna leeg is."
   }
 }

@@ -14,7 +14,7 @@ SITES = [('https://github.com/explore', 'Explore GitHub'), ('https://en.wikipedi
 
 def _launch(play, profile, lang, scheme, size, scale=1):
     context = play.chromium.launch_persistent_context(
-        profile, channel='chromium', headless=True, color_scheme=scheme, viewport=size, device_scale_factor=scale,
+        profile, channel='chromium', headless=True, color_scheme=scheme, reduced_motion='reduce', viewport=size, device_scale_factor=scale,
         args=[f'--lang={lang}', f'--disable-extensions-except={ROOT}', f'--load-extension={ROOT}'],
         env={'LANGUAGE': lang, 'TZ': 'Europe/Rome', 'PATH': '/usr/bin:/bin', 'HOME': tempfile.gettempdir()})
     worker = context.service_workers[0] if context.service_workers else context.wait_for_event('serviceworker')

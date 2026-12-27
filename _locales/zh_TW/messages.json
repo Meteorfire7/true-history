@@ -221,6 +221,9 @@
   "compact": {
     "message": "緊密"
   },
+  "cards": {
+    "message": "卡片"
+  },
   "merge": {
     "message": "合併重複造訪"
   },
@@ -373,5 +376,23 @@
   },
   "theme_paper": {
     "message": "紙張"
+  },
+  "save": {
+    "message": "儲存"
+  },
+  "byDefault": {
+    "message": "預設"
+  },
+  "motion": {
+    "message": "動畫"
+  },
+  "always": {
+    "message": "一律"
+  },
+  "imgFit": {
+    "message": "填滿方式"
+  },
+  "motionNote": {
+    "message": "自動：系統要求減少動態效果或電量不足時關閉。"
   }
 }

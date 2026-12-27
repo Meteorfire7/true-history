@@ -221,6 +221,9 @@
   "compact": {
     "message": "Compacto"
   },
+  "cards": {
+    "message": "Tarjetas"
+  },
   "merge": {
     "message": "Unir visitas repetidas"
   },
@@ -373,5 +376,23 @@
   },
   "theme_paper": {
     "message": "Papel"
+  },
+  "save": {
+    "message": "Guardar"
+  },
+  "byDefault": {
+    "message": "Predeterminado"
+  },
+  "motion": {
+    "message": "Animaciones"
+  },
+  "always": {
+    "message": "Siempre"
+  },
+  "imgFit": {
+    "message": "Ajuste"
+  },
+  "motionNote": {
+    "message": "Automático: desactivadas si el sistema pide menos movimiento o queda poca batería."
   }
 }

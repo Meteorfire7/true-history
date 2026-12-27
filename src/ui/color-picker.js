@@ -10,7 +10,7 @@ const clamp = n => Math.min(1, Math.max(0, n));
  * @param {(key: string, hex: string, done: boolean) => void} onPick
  *   `done` is false while dragging (preview only)
  */
-export function createColorPicker(onPick) {
+export function createColorPicker(onPick, onCancel) {
   const box = $('picker');
   const area = $('area');
   const state = { key: '', h: 0, s: 0, v: 0, dragging: false };
@@ -73,17 +73,29 @@ export function createColorPicker(onPick) {
     } catch { /* closed with Esc */ }
   });
 
+  let openRow = null;
+  const close = () => {
+    box.hidden = true;
+    openRow?.classList.remove('picking');
+  };
+  $('pickerSave').addEventListener('click', close);
+  $('pickerCancel').addEventListener('click', () => { close(); onCancel(); });
+
   return {
-    close() { box.hidden = true; },
+    close,
     /** Opens under `row`, or closes if already open for the same setting. */
     toggle(key, current, row) {
-      if (!box.hidden && state.key === key) { box.hidden = true; return; }
+      if (!box.hidden && state.key === key) { close(); return false; }
+      close();
+      openRow = row;
+      row.classList.add('picking');
       state.key = key;
       set(current);
       draw();
       row.after(box);
       box.hidden = false;
       box.scrollIntoView({ block: 'nearest' });
+      return true;
     },
   };
 }

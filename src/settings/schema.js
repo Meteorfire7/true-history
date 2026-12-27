@@ -47,13 +47,14 @@ export const FIELDS = {
   cBg: color(),
   cCard: color(),
   cText: color(),
-  density: choice('comfortable', 'compact'),
+  density: choice('comfortable', 'compact', 'cards'),
   open: choice('current', 'newtab'),
   merge: toggle(true),
   domain: toggle(true),
   time: toggle(true),
   warnings: toggle(true),
   blur: toggle(false),
+  motion: choice('auto', 'on', 'off'),
   imgMode: choice('cover', 'contain', 'stretch', 'tile', 'center'),
   imgPos: choice('center', 'top', 'bottom'),
   tileSize: range(10, 100, 35),
@@ -70,7 +71,7 @@ export const FIELDS = {
 };
 
 /** Keys reset by "Reset appearance". */
-export const LOOK_KEYS = ['theme', 'accent', 'pick', 'cBg', 'cCard', 'cText', 'density',
+export const LOOK_KEYS = ['theme', 'accent', 'pick', 'cBg', 'cCard', 'cText', 'density', 'motion',
   'imgMode', 'imgPos', 'tileSize', 'dim', 'soft', 'alpha'];
 
 export const defaults = () =>

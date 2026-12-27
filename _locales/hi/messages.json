@@ -221,6 +221,9 @@
   "compact": {
     "message": "घना"
   },
+  "cards": {
+    "message": "कार्ड"
+  },
   "merge": {
     "message": "दोहराई गई विज़िट जोड़ें"
   },
@@ -373,5 +376,23 @@
   },
   "theme_paper": {
     "message": "कागज़"
+  },
+  "save": {
+    "message": "सहेजें"
+  },
+  "byDefault": {
+    "message": "डिफ़ॉल्ट"
+  },
+  "motion": {
+    "message": "ऐनिमेशन"
+  },
+  "always": {
+    "message": "हमेशा"
+  },
+  "imgFit": {
+    "message": "फ़िट"
+  },
+  "motionNote": {
+    "message": "स्वचालित: सिस्टम कम गति माँगे या बैटरी कम हो तो बंद।"
   }
 }

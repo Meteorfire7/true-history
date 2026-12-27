@@ -41,6 +41,16 @@ time span + span { font-size: 0.68rem; }
 :root[data-domain="off"] .site, :root[data-time="off"] time, :root[data-warnings="off"] .warning { display: none; }
 :root[data-blur="on"] .row:not(:hover):not(:focus-within) a > :not(time) { filter: blur(0.3rem); }
 
+/* Cards: every row and header stands on its own, with air around it. */
+:root[data-density="cards"] section { background: none; }
+:root[data-density="cards"] :is(.header, .row, .show-more) { background: var(--card); border-radius: 0.75rem; }
+:root[data-density="cards"][data-image="on"] :is(.header, .row, .show-more) { background: color-mix(in srgb, var(--card) var(--alpha), transparent); }
+:root[data-density="cards"] :is(.header, .row, .show-more):is(:hover, :focus-within) { background-image: linear-gradient(var(--hover), var(--hover)); }
+:root[data-density="cards"] .row { margin-block-start: 0.4rem; padding-inline: 1.1rem 0.7rem; }
+:root[data-density="cards"] .row input { margin-inline-start: 0; }
+:root[data-density="cards"] .header { padding: 0.85rem 1.1rem; }
+:root[data-density="cards"] .show-more { margin-block-start: 0.4rem; }
+
 /* Narrow panel: the site goes under the title, so the title stays readable. */
 #list { container-type: inline-size; }
 @container (max-width: 24rem) {
@@ -51,10 +61,11 @@ time span + span { font-size: 0.68rem; }
   :root[data-density="compact"] .site { display: none; }
 }
 
+/* Cards give the lines room too. */
+:root[data-density="cards"] .text { gap: 0.35rem 0.6rem; line-height: 1.5; }
+:root[data-density="cards"] time { gap: 0.3rem; line-height: 1.4; }
+:root[data-density="cards"] .row a { gap: 0.85rem; padding-block: 0.7rem; }
+
 #status { padding: 0 0.75rem; color: var(--muted); text-align: center; }
 #end { height: 1rem; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .row { transition: background-color 0.12s; }
-  .header .icon { transition: rotate 0.12s; }
-}

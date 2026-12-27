@@ -3,7 +3,7 @@
 <img src="docs/banner.png" alt="True History: your history, in time order. No groups." width="100%">
 
 <p>
-<a href="CHANGELOG.md"><img src="docs/pills/version.png" alt="Version 1.0.0" height="36"></a>
+<a href="CHANGELOG.md"><img src="docs/pills/version.png" alt="Version 1.1.0" height="36"></a>
 <a href="LICENSE"><img src="docs/pills/license.png" alt="License GPL-3.0" height="36"></a>
 <a href="#install"><img src="docs/pills/chrome.png" alt="Chrome 123 or newer" height="36"></a>
 <a href="#languages"><img src="docs/pills/languages.png" alt="18 languages" height="36"></a>
@@ -39,6 +39,8 @@ Chrome's history button opens a grouped view. True History opens the plain list 
 - **Warnings** for unencrypted and look-alike addresses.
 - **Trash** that keeps items for 48 hours, or immediate deletion.
 - **Multiple selection**, with `Shift` for a range.
+- **Three spacings:** comfortable, compact, or cards.
+- **Animations** that turn off by themselves when the system asks for less motion or the battery is low.
 
 <details>
 <summary><b>Clicks work like in Chrome</b></summary>

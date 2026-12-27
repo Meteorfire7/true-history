@@ -19,3 +19,4 @@
 :root[data-accent="red"] { --accent: light-dark(#b3261e, #f2b8b5); --on-accent: light-dark(#fff, #601410); }
 :root[data-accent="orange"] { --accent: light-dark(#9a4600, #ffb77c); --on-accent: light-dark(#fff, #4f2500); }
 :root[data-density="compact"] { --row: 1.9rem; }
+:root[data-density="cards"] { --row: 4.2rem; }

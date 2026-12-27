@@ -221,6 +221,9 @@
   "compact": {
     "message": "Compatta"
   },
+  "cards": {
+    "message": "A schede"
+  },
   "merge": {
     "message": "Unisci le visite ripetute"
   },
@@ -373,5 +376,23 @@
   },
   "theme_paper": {
     "message": "Carta"
+  },
+  "save": {
+    "message": "Salva"
+  },
+  "byDefault": {
+    "message": "Default"
+  },
+  "motion": {
+    "message": "Animazioni"
+  },
+  "always": {
+    "message": "Sempre"
+  },
+  "imgFit": {
+    "message": "Adattamento"
+  },
+  "motionNote": {
+    "message": "Automatiche: spente se il sistema chiede meno movimento o la batteria è scarica."
   }
 }

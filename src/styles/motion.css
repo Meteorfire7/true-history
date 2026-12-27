@@ -1,0 +1,37 @@
+/* Every animation lives here, and runs only when data-motion is on (see look/apply.js). */
+:root[data-motion="on"] {
+  --fast: 0.14s;
+  --slow: 0.26s;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  & :is(button, a, .row, .chips span, .switch, .search, .swatch, .pill, #themes button) {
+    transition: background-color var(--fast), color var(--fast), border-color var(--fast), scale var(--fast) var(--ease), box-shadow var(--fast);
+  }
+  & :is(.btn, .pill, .chips label, .swatch, .reset, #themes button):active { scale: 0.93; }
+  & .btn:hover .icon { scale: 1.12; }
+  & .btn .icon { transition: scale var(--fast) var(--ease); }
+  & .header .icon { transition: rotate var(--slow) var(--ease); }
+  & .switch::after { transition: inset-inline-start var(--slow) var(--ease); }
+  & .reset { transition: opacity var(--fast), color var(--fast), border-color var(--fast), scale var(--fast); }
+
+  /* Things that appear. */
+  & :is(.row, .header, .show-more, .trash-row) { animation: rise var(--slow) var(--ease) backwards; }
+  & :is(#selectionbar, #searchbar, #datebar, #update):not([hidden]) { animation: drop var(--slow) var(--ease); }
+  & :is(#picker, #customList, #imageOptions, #posRow, #tileRow, #themeNote, #contrastNote):not([hidden]) { animation: rise var(--slow) var(--ease); }
+  & #status:not(:empty) { animation: fade var(--slow); }
+
+  /* Menu and dialogs: in and out. */
+  & :is(#menu, dialog) {
+    transition: opacity var(--slow) var(--ease), translate var(--slow) var(--ease), display var(--slow) allow-discrete, overlay var(--slow) allow-discrete;
+  }
+  & #menu[hidden], & dialog:not([open]) { opacity: 0; translate: 0 -0.4rem; }
+  & dialog.sheet:not([open]) { translate: 0 100%; }
+  @starting-style {
+    & #menu:not([hidden]), & dialog[open] { opacity: 0; translate: 0 -0.4rem; }
+    & dialog.sheet[open] { translate: 0 100%; }
+  }
+}
+
+@keyframes rise { from { opacity: 0; translate: 0 0.5rem; } }
+@keyframes drop { from { opacity: 0; translate: 0 -0.5rem; } }
+@keyframes fade { from { opacity: 0; } }

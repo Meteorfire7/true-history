@@ -221,6 +221,9 @@
   "compact": {
     "message": "좁게"
   },
+  "cards": {
+    "message": "카드"
+  },
   "merge": {
     "message": "반복 방문 합치기"
   },
@@ -373,5 +376,23 @@
   },
   "theme_paper": {
     "message": "종이"
+  },
+  "save": {
+    "message": "저장"
+  },
+  "byDefault": {
+    "message": "기본값"
+  },
+  "motion": {
+    "message": "애니메이션"
+  },
+  "always": {
+    "message": "항상"
+  },
+  "imgFit": {
+    "message": "맞춤"
+  },
+  "motionNote": {
+    "message": "자동: 시스템에서 동작 줄이기를 켰거나 배터리가 부족하면 꺼집니다."
   }
 }

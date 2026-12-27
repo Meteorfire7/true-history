@@ -3,6 +3,15 @@ h3 { margin: 1rem 0 0.4rem; font-size: 0.75rem; font-weight: 600; color: var(--a
 .group { container-type: inline-size; padding: 0.25rem 0.75rem; border-radius: 0.75rem; background: var(--hover); }
 .line, .color-row, .slider { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; min-height: 2.5rem; padding: 0.35rem 0; }
 /* A choice always sits under its name, in equal columns: it looks the same in every language. */
+.name { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-width: 0; }
+.slider .name { justify-content: flex-start; }
+.color-row.picking .swatch { outline: 0.15rem solid var(--accent); outline-offset: 0.15rem; }
+/* Picker buttons share two equal columns, so they line up. */
+.hex-line, #picker .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0; }
+.hex-line .pill, #picker .actions .pill { min-width: 0; }
+.hex-line #hex { width: 100%; text-align: center; }
+.hex-line:has(> #dropper[hidden]) { grid-template-columns: 1fr; }
+.group.links { margin-top: 1rem; padding: 0.25rem; }
 .line:has(> .chips) { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0.35rem; padding: 0.5rem 0; }
 .warn { color: var(--warn); }
 select { padding: 0.3rem 0.5rem; border: 0; border-radius: 0.5rem; background: var(--card); }
@@ -18,6 +27,8 @@ output { margin-inline-start: auto; color: var(--muted); font-variant-numeric: t
 .chips label { position: relative; }
 .chips input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .line > .chips, #imageOptions > .chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr)); }
+.line > .chips:has(> :nth-child(5)) { grid-template-columns: repeat(2, 1fr); }
+.line > .chips:has(> :nth-child(5)) > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 /* Four choices: two by two, or all in one row. Never three and one. */
 .line > .chips:has(> :nth-child(4)) { grid-template-columns: repeat(2, 1fr); }
 @container (min-width: 22rem) { .line > .chips:has(> :nth-child(4)) { grid-template-columns: repeat(4, 1fr); } }
@@ -27,11 +38,16 @@ output { margin-inline-start: auto; color: var(--muted); font-variant-numeric: t
 .chips input:focus-visible + span { outline: 0.125rem solid var(--accent); outline-offset: 0.1rem; }
 
 .color-row > span:first-child { flex: 1; }
+/* The image buttons share the space beside the preview. */
+.line:has(> #thumb) .pill { flex: 1 1 6rem; }
+#thumb { flex: none; }
+
 /* The ready accent colors get their own line. */
 .color-row .dots { order: 1; flex-basis: 100%; padding: 0.15rem 0.25rem; }
 .swatch { width: 1.6rem; height: 1.6rem; flex: none; padding: 0; border: 0.12rem solid var(--muted); border-radius: 50%; }
 .swatch.auto { background: conic-gradient(#f44, #fc3, #4c6, #39f, #a5f, #f44); }
-.reset { padding: 0.1rem 0.4rem; border: 0; background: none; color: var(--muted); font-size: 0.7rem; }
+.reset { padding: 0.1rem 0.5rem; border: 0.07rem solid color-mix(in srgb, var(--muted) 45%, transparent); border-radius: 1rem; background: none; color: var(--muted); font-size: 0.7rem; }
+.reset:hover { color: var(--accent); border-color: var(--accent); }
 .dots { display: flex; gap: 0.3rem; }
 .dot { appearance: none; width: 1.1rem; height: 1.1rem; margin: 0; border-radius: 50%; cursor: pointer; }
 .dot:checked { box-shadow: 0 0 0 0.12rem var(--card), 0 0 0 0.24rem var(--text); }
@@ -42,8 +58,7 @@ output { margin-inline-start: auto; color: var(--muted); font-variant-numeric: t
 #knob { position: absolute; width: 1rem; height: 1rem; border: 0.15rem solid #fff; border-radius: 50%; box-shadow: 0 0 0.25rem #000; transform: translate(-50%, -50%); pointer-events: none; }
 #hue { appearance: none; width: 100%; height: 0.8rem; margin: 0; border-radius: 1rem; background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
 #hue::-webkit-slider-thumb { appearance: none; width: 1.1rem; height: 1.1rem; border: 0.15rem solid #fff; border-radius: 50%; background: transparent; box-shadow: 0 0 0.25rem #000; cursor: pointer; }
-.hex-line { display: flex; gap: 0.5rem; }
-#hex { flex: 1; min-width: 0; padding: 0.35rem 0.6rem; border: 0; border-radius: 0.5rem; background: var(--bg); font-family: monospace; }
+#hex { flex: 1; min-width: 0; padding: 0.45rem 0.6rem 0.25rem; border: 0; border-radius: 0.5rem; background: var(--bg); font-family: monospace; }
 
 /* Every slider gets the whole width, under its name. */
 .slider { row-gap: 0.25rem; }
@@ -56,3 +71,20 @@ output { margin-inline-start: auto; color: var(--muted); font-variant-numeric: t
 .switch::after { content: ""; position: absolute; top: 0.15rem; inset-inline-start: 0.15rem; width: 0.85rem; height: 0.85rem; border-radius: 50%; background: #fff; }
 .switch:checked { background: var(--accent); }
 .switch:checked::after { inset-inline-start: 1rem; }
+
+/* Two or three choices are as wide as their text needs, so long words never spill out. */
+.line > .chips:not(:has(> :nth-child(4))) { display: flex; }
+.line > .chips:not(:has(> :nth-child(4))) > label { flex: 1 1 auto; }
+/* The value stays beside its name; a long name wraps instead. */
+.slider .name, .slider > span:first-child { flex: 1 1 0; }
+
+/* Center the letters themselves, not the line box: fonts leave uneven room above and below.
+   The padding adds back the height that trimming takes away. */
+@supports (text-box: trim-both cap alphabetic) {
+  :is(.pill, .chips span, .reset, .link, .badge) { text-box: trim-both cap alphabetic; }
+  .pill { padding-block: calc(0.4rem + 0.35em); }
+  .reset { padding-block: calc(0.1rem + 0.35em); }
+  .link { padding-block: calc(0.6rem + 0.35em); }
+  .badge { padding-block: 0.35em; }
+  .chips span { display: block; align-content: center; padding-block: calc(0.25rem + 0.35em); }
+}

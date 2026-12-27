@@ -82,6 +82,14 @@ export function createList(root, handlers) {
       const shown = new Set(visible.map(entry => entry.key));
       for (const key of rows.keys()) if (!shown.has(key)) rows.delete(key);
     },
+    /** Slides the rows of these entries away, then resolves. */
+    async leave(entries) {
+      if (document.documentElement.dataset.motion !== 'on') return;
+      const away = document.documentElement.dir === 'rtl' ? '-40%' : '40%';
+      await Promise.all(entries.map(({ key }) => rows.get(key)?.node.animate(
+        { opacity: 0, translate: `${away} 0` }, { duration: 180, easing: 'ease-in', fill: 'forwards' },
+      ).finished));
+    },
     /** Forces a rebuild, e.g. after a language change. */
     reset() {
       sections.clear();

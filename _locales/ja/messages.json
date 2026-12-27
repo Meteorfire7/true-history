@@ -221,6 +221,9 @@
   "compact": {
     "message": "詰める"
   },
+  "cards": {
+    "message": "カード"
+  },
   "merge": {
     "message": "繰り返しの訪問をまとめる"
   },
@@ -373,5 +376,23 @@
   },
   "theme_paper": {
     "message": "紙"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "byDefault": {
+    "message": "既定"
+  },
+  "motion": {
+    "message": "アニメーション"
+  },
+  "always": {
+    "message": "常に"
+  },
+  "imgFit": {
+    "message": "表示方法"
+  },
+  "motionNote": {
+    "message": "自動：システムが動きを減らす設定のときや、バッテリー残量が少ないときはオフになります。"
   }
 }

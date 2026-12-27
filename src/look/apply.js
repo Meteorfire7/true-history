@@ -54,7 +54,28 @@ function applyImage(settings, image) {
   $('veil').style.opacity = String(settings.dim / 100);
 }
 
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+/** Battery almost empty and unplugged: the same point where Chrome starts saving energy. */
+let lowBattery = false;
+let wanted = 'auto';
+
+function applyMotion() {
+  const on = wanted === 'on' || (wanted === 'auto' && !reducedMotion.matches && !lowBattery);
+  document.documentElement.dataset.motion = on ? 'on' : 'off';
+}
+reducedMotion.addEventListener('change', applyMotion);
+/** @type {any} */ (navigator).getBattery?.().then(battery => {
+  const read = () => {
+    lowBattery = !battery.charging && battery.level <= 0.2;
+    applyMotion();
+  };
+  for (const type of ['chargingchange', 'levelchange']) battery.addEventListener(type, read);
+  read();
+}).catch(() => {});
+
 export function applyLook(settings, image) {
+  wanted = settings.motion;
+  applyMotion();
   const root = document.documentElement;
   for (const key of ['theme', 'accent', 'density']) root.dataset[key] = settings[key];
   for (const key of ['domain', 'time', 'warnings', 'blur']) root.dataset[key] = settings[key] ? 'on' : 'off';

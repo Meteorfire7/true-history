@@ -221,6 +221,9 @@
   "compact": {
     "message": "Sıkı"
   },
+  "cards": {
+    "message": "Kartlar"
+  },
   "merge": {
     "message": "Tekrar ziyaretleri birleştir"
   },
@@ -373,5 +376,23 @@
   },
   "theme_paper": {
     "message": "Kâğıt"
+  },
+  "save": {
+    "message": "Kaydet"
+  },
+  "byDefault": {
+    "message": "Varsayılan"
+  },
+  "motion": {
+    "message": "Animasyonlar"
+  },
+  "always": {
+    "message": "Her zaman"
+  },
+  "imgFit": {
+    "message": "Sığdırma"
+  },
+  "motionNote": {
+    "message": "Otomatik: sistem daha az hareket isterse veya pil azsa kapanır."
   }
 }

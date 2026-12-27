@@ -221,6 +221,9 @@
   "compact": {
     "message": "Rapat"
   },
+  "cards": {
+    "message": "Kartu"
+  },
   "merge": {
     "message": "Gabungkan kunjungan berulang"
   },
@@ -373,5 +376,23 @@
   },
   "theme_paper": {
     "message": "Kertas"
+  },
+  "save": {
+    "message": "Simpan"
+  },
+  "byDefault": {
+    "message": "Bawaan"
+  },
+  "motion": {
+    "message": "Animasi"
+  },
+  "always": {
+    "message": "Selalu"
+  },
+  "imgFit": {
+    "message": "Penyesuaian"
+  },
+  "motionNote": {
+    "message": "Otomatis: mati jika sistem meminta gerakan dikurangi atau baterai lemah."
   }
 }

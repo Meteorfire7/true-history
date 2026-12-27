@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="../styles/list.css">
 <link rel="stylesheet" href="../styles/overlays.css">
 <link rel="stylesheet" href="../styles/settings.css">
+<link rel="stylesheet" href="../styles/motion.css">
 <script type="module" src="panel.js"></script>
 </head>
 <body>
@@ -90,7 +91,9 @@
     <div class="line"><span data-i18n="listPreset"></span><div class="chips"><label><input type="radio" name="listPreset" value="gradual"><span data-i18n="gradual"></span></label><label><input type="radio" name="listPreset" value="all"><span data-i18n="allOpen"></span></label><label><input type="radio" name="listPreset" value="compact"><span data-i18n="compactList"></span></label><label><input type="radio" name="listPreset" value="custom"><span data-i18n="custom"></span></label></div></div>
     <div id="customList" hidden><label class="slider"><span data-i18n="fullDays"></span><output data-for="fullDays"></output><input type="range" name="fullDays" min="1" max="30"></label><label class="slider"><span data-i18n="previewDays"></span><output data-for="previewDays"></output><input type="range" name="previewDays" min="0" max="30"></label><label class="slider"><span data-i18n="previewRows"></span><output data-for="previewRows"></output><input type="range" name="previewRows" min="1" max="50"></label><label class="slider"><span data-i18n="monthAfter"></span><output data-for="monthAfter"></output><input type="range" name="monthAfter" min="7" max="365"></label></div>
     <div class="line"><span data-i18n="trashDuration"></span><div class="chips"><label><input type="radio" name="trashHours" value="48"><span data-i18n="hours48"></span></label><label><input type="radio" name="trashHours" value="24"><span data-i18n="hours24"></span></label><label><input type="radio" name="trashHours" value="1"><span data-i18n="hours1"></span></label><label><input type="radio" name="trashHours" value="0"><span data-i18n="off"></span></label></div></div>
-    <div class="line"><span data-i18n="density"></span><div class="chips"><label><input type="radio" name="density" value="comfortable"><span data-i18n="comfortable"></span></label><label><input type="radio" name="density" value="compact"><span data-i18n="compact"></span></label></div></div>
+    <div class="line"><span class="name"><span data-i18n="density"></span><button type="button" class="reset" data-reset="density" data-i18n="byDefault"></button></span><div class="chips"><label><input type="radio" name="density" value="comfortable"><span data-i18n="comfortable"></span></label><label><input type="radio" name="density" value="compact"><span data-i18n="compact"></span></label><label><input type="radio" name="density" value="cards"><span data-i18n="cards"></span></label></div></div>
+    <div class="line"><span class="name"><span data-i18n="motion"></span><button type="button" class="reset" data-reset="motion" data-i18n="byDefault"></button></span><div class="chips"><label><input type="radio" name="motion" value="auto"><span data-i18n="automatic"></span></label><label><input type="radio" name="motion" value="on"><span data-i18n="always"></span></label><label><input type="radio" name="motion" value="off"><span data-i18n="off"></span></label></div></div>
+    <p class="note" data-i18n="motionNote"></p>
     <label class="line"><span data-i18n="merge"></span><input class="switch" type="checkbox" name="merge"></label>
     <label class="line"><span data-i18n="domain"></span><input class="switch" type="checkbox" name="domain"></label>
     <label class="line"><span data-i18n="time"></span><input class="switch" type="checkbox" name="time"></label>
@@ -101,16 +104,17 @@
   <div id="themes"></div>
   <h3 data-i18n="secColors"></h3>
   <div class="group">
-    <div class="line"><span data-i18n="theme"></span><div class="chips"><label><input type="radio" name="theme" value="auto"><span data-i18n="system"></span></label><label><input type="radio" name="theme" value="light"><span data-i18n="light"></span></label><label><input type="radio" name="theme" value="dark"><span data-i18n="dark"></span></label></div></div>
+    <div class="line"><span class="name"><span data-i18n="theme"></span><button type="button" class="reset" data-reset="theme" data-i18n="byDefault"></button></span><div class="chips"><label><input type="radio" name="theme" value="auto"><span data-i18n="system"></span></label><label><input type="radio" name="theme" value="light"><span data-i18n="light"></span></label><label><input type="radio" name="theme" value="dark"><span data-i18n="dark"></span></label></div></div>
     <p class="note" id="themeNote" data-i18n="themeNote" hidden></p>
-    <div class="color-row"><span data-i18n="accent"></span><span class="dots"><input type="radio" name="accent" value="blue" class="dot blue" data-i18n-label="blue"><input type="radio" name="accent" value="green" class="dot green" data-i18n-label="green"><input type="radio" name="accent" value="purple" class="dot purple" data-i18n-label="purple"><input type="radio" name="accent" value="red" class="dot red" data-i18n-label="red"><input type="radio" name="accent" value="orange" class="dot orange" data-i18n-label="orange"></span><button type="button" class="reset" data-reset="pick" data-i18n="autoColor"></button><button type="button" class="swatch" data-key="pick" data-i18n-label="accent"></button></div>
-    <div class="color-row"><span data-i18n="cBg"></span><button type="button" class="reset" data-reset="cBg" data-i18n="autoColor"></button><button type="button" class="swatch" data-key="cBg" data-i18n-label="cBg"></button></div>
-    <div class="color-row"><span data-i18n="cCard"></span><button type="button" class="reset" data-reset="cCard" data-i18n="autoColor"></button><button type="button" class="swatch" data-key="cCard" data-i18n-label="cCard"></button></div>
-    <div class="color-row"><span data-i18n="cText"></span><button type="button" class="reset" data-reset="cText" data-i18n="autoColor"></button><button type="button" class="swatch" data-key="cText" data-i18n-label="cText"></button></div>
+    <div class="color-row"><span data-i18n="accent"></span><span class="dots"><input type="radio" name="accent" value="blue" class="dot blue" data-i18n-label="blue"><input type="radio" name="accent" value="green" class="dot green" data-i18n-label="green"><input type="radio" name="accent" value="purple" class="dot purple" data-i18n-label="purple"><input type="radio" name="accent" value="red" class="dot red" data-i18n-label="red"><input type="radio" name="accent" value="orange" class="dot orange" data-i18n-label="orange"></span><button type="button" class="reset" data-reset="pick" data-i18n="byDefault"></button><button type="button" class="swatch" data-key="pick" data-i18n-label="accent"></button></div>
+    <div class="color-row"><span data-i18n="cBg"></span><button type="button" class="reset" data-reset="cBg" data-i18n="byDefault"></button><button type="button" class="swatch" data-key="cBg" data-i18n-label="cBg"></button></div>
+    <div class="color-row"><span data-i18n="cCard"></span><button type="button" class="reset" data-reset="cCard" data-i18n="byDefault"></button><button type="button" class="swatch" data-key="cCard" data-i18n-label="cCard"></button></div>
+    <div class="color-row"><span data-i18n="cText"></span><button type="button" class="reset" data-reset="cText" data-i18n="byDefault"></button><button type="button" class="swatch" data-key="cText" data-i18n-label="cText"></button></div>
     <div id="picker" hidden>
       <div id="area" dir="ltr" tabindex="0" data-i18n-label="customColor"><i id="knob"></i></div>
       <input id="hue" dir="ltr" type="range" min="0" max="359" data-i18n-label="hue">
       <div class="hex-line"><input id="hex" dir="ltr" maxlength="7" spellcheck="false" autocomplete="off" aria-label="HEX"><button type="button" class="pill" id="dropper" data-i18n="dropper"></button></div>
+      <div class="actions"><button type="button" class="pill" id="pickerCancel" data-i18n="cancel"></button><button type="button" class="pill primary" id="pickerSave" data-i18n="save"></button></div>
     </div>
     <p class="note warn" id="contrastNote" data-i18n="contrastNote" hidden></p>
   </div>
@@ -120,17 +124,19 @@
     <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif,image/bmp" hidden>
     <p class="note warn" id="imageNote" role="alert"></p>
     <div id="imageOptions" hidden>
-      <div class="chips"><label><input type="radio" name="imgMode" value="cover"><span data-i18n="cover"></span></label><label><input type="radio" name="imgMode" value="contain"><span data-i18n="contain"></span></label><label><input type="radio" name="imgMode" value="stretch"><span data-i18n="stretch"></span></label><label><input type="radio" name="imgMode" value="tile"><span data-i18n="tile"></span></label><label><input type="radio" name="imgMode" value="center"><span data-i18n="centerImg"></span></label></div>
-      <div class="line" id="posRow"><span data-i18n="imgPos"></span><div class="chips"><label><input type="radio" name="imgPos" value="top"><span data-i18n="top"></span></label><label><input type="radio" name="imgPos" value="center"><span data-i18n="middle"></span></label><label><input type="radio" name="imgPos" value="bottom"><span data-i18n="bottom"></span></label></div></div>
-      <div id="tileRow"><label class="slider"><span data-i18n="tileSize"></span><input type="range" name="tileSize" min="10" max="100"></label></div>
-      <label class="slider"><span data-i18n="dim"></span><input type="range" name="dim" min="0" max="95"></label>
-      <label class="slider"><span data-i18n="soft"></span><input type="range" name="soft" min="0" max="20"></label>
-      <label class="slider"><span data-i18n="alpha"></span><input type="range" name="alpha" min="20" max="100"></label>
+      <div class="line"><span class="name"><span data-i18n="imgFit"></span><button type="button" class="reset" data-reset="imgMode" data-i18n="byDefault"></button></span><div class="chips"><label><input type="radio" name="imgMode" value="cover"><span data-i18n="cover"></span></label><label><input type="radio" name="imgMode" value="contain"><span data-i18n="contain"></span></label><label><input type="radio" name="imgMode" value="stretch"><span data-i18n="stretch"></span></label><label><input type="radio" name="imgMode" value="tile"><span data-i18n="tile"></span></label><label><input type="radio" name="imgMode" value="center"><span data-i18n="centerImg"></span></label></div></div>
+      <div class="line" id="posRow"><span class="name"><span data-i18n="imgPos"></span><button type="button" class="reset" data-reset="imgPos" data-i18n="byDefault"></button></span><div class="chips"><label><input type="radio" name="imgPos" value="top"><span data-i18n="top"></span></label><label><input type="radio" name="imgPos" value="center"><span data-i18n="middle"></span></label><label><input type="radio" name="imgPos" value="bottom"><span data-i18n="bottom"></span></label></div></div>
+      <div id="tileRow"><div class="slider"><span class="name"><span data-i18n="tileSize"></span><button type="button" class="reset" data-reset="tileSize" data-i18n="byDefault"></button></span><input type="range" name="tileSize" min="10" max="100" data-i18n-label="tileSize"></div></div>
+      <div class="slider"><span class="name"><span data-i18n="dim"></span><button type="button" class="reset" data-reset="dim" data-i18n="byDefault"></button></span><input type="range" name="dim" min="0" max="95" data-i18n-label="dim"></div>
+      <div class="slider"><span class="name"><span data-i18n="soft"></span><button type="button" class="reset" data-reset="soft" data-i18n="byDefault"></button></span><input type="range" name="soft" min="0" max="20" data-i18n-label="soft"></div>
+      <div class="slider"><span class="name"><span data-i18n="alpha"></span><button type="button" class="reset" data-reset="alpha" data-i18n="byDefault"></button></span><input type="range" name="alpha" min="20" max="100" data-i18n-label="alpha"></div>
     </div>
   </div>
+  <div class="group links">
   <button type="button" class="link" id="resetLook" data-i18n="resetLook"></button>
   <button type="button" class="link" id="clearData" data-i18n="clearData"></button>
   <button type="button" class="link" id="fullPage" data-i18n="fullPage"></button>
+  </div>
   <p class="note" data-i18n="privacy"></p>
   <p class="note">True History <span id="version"></span> · GPL-3.0</p>
   </div>

@@ -160,6 +160,21 @@ When you install it, Chrome warns that it can read and change your browsing hist
 - If you remove the extension while items are in the trash, they stay in Chrome.
 - Chrome itself keeps about 90 days of history.
 
+## Built with AI
+
+**Yes, True History was developed with AI: the code was written with Claude. So what?**
+
+It started from something that annoyed me: Chrome's history button shows grouped history, and the plain list is a few clicks away. I wanted it one click away. The idea, the choices about how it should work and look, and the trying it out, again and again, are mine. The AI did the part I could not have done this well alone.
+
+I would rather tell you than hide it. And you do not have to trust me, or the AI:
+
+- **Open:** all the code is here, readable, with no build step and no dependencies. What you read is what runs.
+- **Safe to check:** no tracking, a strict content security policy and only five permissions, each [explained above](#privacy). It has not had an outside security audit, so if you find a problem, open an issue.
+- **Tested:** automated tests cover the logic, the translations and the panel itself.
+- **Useful:** it solves a real problem I had. If you have it too, it is yours.
+
+Judge it by what it does.
+
 ## Development
 
 <details>

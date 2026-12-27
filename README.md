@@ -75,9 +75,9 @@ Light, dark or like your system. Ready themes, **your own colors**, or **your ow
 2. In **Documents**, create a folder called **Extensions**, and inside it one called exactly **true-history**. Extract the zip into `true-history`.
 3. Open this page in Chrome (copy the address and paste it in the top bar):
 
-```
-chrome://extensions
-```
+   ```
+   chrome://extensions
+   ```
 
 4. Turn on **Developer mode**, click **Load unpacked** and choose the `true-history` folder.
 

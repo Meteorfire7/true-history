@@ -21,12 +21,15 @@ def settings(theme=None):
     page.click('#settingsButton')
     if theme:
         page.click(f'#themes button[data-theme={theme}]')
-    page.locator('.sheet-body').first.evaluate('e => e.scrollTop = 0')
+    page.locator('#settings .sheet-body').evaluate('e => e.scrollTop = 0')
 
 
 # The feature pictures all use the default look, so they read as one set.
 shot('list')
 settings()
+# Start at the "List" section, so the whole group is in the picture.
+page.locator('#settings .sheet-body').evaluate(
+    'e => e.scrollTop = e.querySelectorAll("h3")[1].getBoundingClientRect().top - e.getBoundingClientRect().top - 14')
 shot('settings')
 page.click('#closeSettings')
 for index in (1, 2):

@@ -2,6 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 1.4.3 - 2026-12-28
+
+### Fixed
+- A ticked check box no longer shrinks again for a moment while the pointer rests on it. The bug had been there since the new check box of 1.4.0.
+
 ## 1.4.2 - 2026-12-28
 
 ### Fixed

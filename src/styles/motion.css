@@ -129,6 +129,9 @@
   & .row:hover input, & .row:has(:focus-visible) input, & .selecting .row input, & .row input:checked { scale: 1; }
   & .row input:active { scale: 0.75; }
   & .row input:checked:checked { box-shadow: inset 0 0 0 0.5rem var(--accent); transition: opacity 0s, rotate 0.14s var(--ease), scale var(--bounce), border-color var(--fast), box-shadow 0.12s var(--ease), background-color 0s 0.12s; animation: check-squeeze 0.25s var(--ease), check-ring 0.25s 0.05s ease-out; }
+  /* Once ticked and released, only the squeeze sets the size: the press shrink,
+     still running underneath, would show again when the squeeze ends. */
+  & .row input:checked:checked:not(:active) { transition: opacity 0s, rotate 0.14s var(--ease), border-color var(--fast), box-shadow 0.12s var(--ease), background-color 0s 0.12s; }
   & .row input::before { visibility: visible; clip-path: inset(0 100% 0 0); scale: 0.4; rotate: -25deg; transition: clip-path 0.07s ease-in, scale 0.07s, rotate 0.07s; }
   & .row input:checked::before { clip-path: inset(0 0 0 0); scale: 1; rotate: 0deg; transition: clip-path 0.13s 0.07s var(--ease), scale 0.23s 0.07s var(--spring), rotate 0.23s 0.07s var(--spring); }
   & input[type="range"]::-webkit-slider-thumb { transition: scale var(--bounce); }

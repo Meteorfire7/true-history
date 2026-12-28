@@ -2,6 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 1.4.4 - 2026-12-28
+
+### Changed
+- With reduced motion, switching between cards, comfortable and compact now fades the list out and back in.
+
 ## 1.4.3 - 2026-12-28
 
 ### Fixed

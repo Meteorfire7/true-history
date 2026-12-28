@@ -3,7 +3,7 @@
 <img src="docs/banner.png" alt="True History: your history, in time order. No groups." width="100%">
 
 <p>
-<a href="CHANGELOG.md"><img src="docs/pills/version.png" alt="Version 1.4.3" height="36"></a>
+<a href="CHANGELOG.md"><img src="docs/pills/version.png" alt="Version 1.4.4" height="36"></a>
 <a href="LICENSE"><img src="docs/pills/license.png" alt="License GPL-3.0" height="36"></a>
 <a href="#install"><img src="docs/pills/chrome.png" alt="Chrome 123 or newer" height="36"></a>
 <a href="#languages"><img src="docs/pills/languages.png" alt="18 languages" height="36"></a>

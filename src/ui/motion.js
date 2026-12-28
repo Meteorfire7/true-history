@@ -1,5 +1,7 @@
 /** How much may move right now, and the animations that need code. */
 
+import { $ } from '../core/dom.js';
+
 /** 'full', 'reduced' or 'off' (set by look/apply.js). */
 export const motionLevel = () => document.documentElement.dataset.motion;
 
@@ -77,7 +79,19 @@ const PARTS = '.title, .meta, a > :first-child, time, .row > :is(input, .btn), .
  * again on each frame is what stutters.
  * @param {() => void} change
  */
+// Reduced motion moves nothing: the list fades out, changes unseen and fades back.
+function blink(change) {
+  const list = $('list');
+  const out = list.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: 'ease-in', fill: 'forwards' });
+  out.onfinish = () => {
+    change();
+    list.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 170, easing: 'ease-out' });
+    out.cancel();
+  };
+}
+
 export function glide(change) {
+  if (motionLevel() === 'reduced' && !document.hidden) { blink(change); return; }
   if (motionLevel() !== 'full') { change(); return; }
   // Asked once: reading it for every line restyled the page each time.
   const font = parseFloat(getComputedStyle(document.documentElement).fontSize);

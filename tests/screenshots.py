@@ -98,7 +98,7 @@ pieces = {
     'privacy': f"""<div class="privacy">{icon('shield_lock')}<div><b>No tracking. No data collection.</b>
       <span>No analytics, no ads, no account. True History never sends your history anywhere.<br>The code is open: you can check every line of this.</span></div></div>""",
 }
-for name, (symbol, text) in {'version': ('sell', 'Version 1.4.3'), 'license': ('balance', 'GPL-3.0'),
+for name, (symbol, text) in {'version': ('sell', 'Version 1.4.4'), 'license': ('balance', 'GPL-3.0'),
                              'chrome': ('extension', 'Chrome 123+'), 'languages': ('language', '18 languages')}.items():
     pieces[f'pills/{name}'] = f'<span class="pill">{icon(symbol)}{text}</span>'
 

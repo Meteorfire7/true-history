@@ -3,7 +3,7 @@
 <img src="docs/banner.png" alt="True History: your history, in time order. No groups." width="100%">
 
 <p>
-<a href="CHANGELOG.md"><img src="docs/pills/version.png" alt="Version 1.4.0" height="36"></a>
+<a href="CHANGELOG.md"><img src="docs/pills/version.png" alt="Version 1.4.1" height="36"></a>
 <a href="LICENSE"><img src="docs/pills/license.png" alt="License GPL-3.0" height="36"></a>
 <a href="#install"><img src="docs/pills/chrome.png" alt="Chrome 123 or newer" height="36"></a>
 <a href="#languages"><img src="docs/pills/languages.png" alt="18 languages" height="36"></a>
@@ -11,7 +11,7 @@
 
 <a href="#privacy"><img src="docs/privacy.png" alt="No tracking. No data collection. No analytics, no ads, no account. True History never sends your history anywhere. The code is open." width="82%"></a>
 
-**[Features](#features)** &nbsp;·&nbsp; **[Themes](#themes)** &nbsp;·&nbsp; **[Install](#install)** &nbsp;·&nbsp; **[Languages](#languages)** &nbsp;·&nbsp; **[Privacy](#privacy)**
+**[Features](#features)** &nbsp;·&nbsp; **[Animations](#animations)** &nbsp;·&nbsp; **[Themes](#themes)** &nbsp;·&nbsp; **[Install](#install)** &nbsp;·&nbsp; **[Languages](#languages)** &nbsp;·&nbsp; **[Privacy](#privacy)**
 
 </div>
 
@@ -42,7 +42,7 @@ Chrome's history button opens a grouped view. True History opens the plain list 
 - **Three spacings:** cards, comfortable, or compact.
 - **Your own toolbar icon:** ready colors, your own color or gradient, or a picture.
 - **Saved colors** to reuse with one click.
-- **Smooth animations**, as much as you like: complete, reduced, off, or automatic (reduced when the system asks for less motion or the battery is low).
+- **[Smooth animations](#animations)**, as many as you like, or none.
 
 <details>
 <summary><b>Clicks work like in Chrome</b></summary>
@@ -55,6 +55,33 @@ Chrome's history button opens a grouped view. True History opens the plain list 
 | `Shift` click | In a new window |
 
 </details>
+
+## Animations
+
+<img src="docs/animations.webp" alt="The panel in use: the check box flips in over the site icon, the three dots turn and open their menu, a deleted row slides away and the settings rise from the bottom" width="300" align="right">
+
+Motion here has a job: it shows **where things come from and where they go**, so you never lose your place.
+
+- The **check box** flips in over the site icon, and its tick is drawn as you pick a row.
+- **Quick delete** slides in only when you point at a row.
+- The **three dots** turn while their menu is open. The menu grows out of them and folds back.
+- A **deleted row** slides away and the list closes the gap; the trash counts it.
+- **Days and months** unfold and fold back.
+- **Settings and Trash** rise from the bottom, and your history stays usable above them.
+- Every **icon** moves in its own way.
+
+**You decide how much**, in Settings:
+
+| Level | What moves |
+| --- | --- |
+| Automatic (default) | Everything. Calmer when your system asks for less motion, or the battery is low |
+| Complete | Everything, always |
+| Reduced | Only fades and color changes |
+| Off | Nothing |
+
+No animation library: it is plain CSS and the browser's own animation API, all in [`motion.css`](src/styles/motion.css) and [`motion.js`](src/ui/motion.js).
+
+<br clear="right">
 
 ## Themes
 

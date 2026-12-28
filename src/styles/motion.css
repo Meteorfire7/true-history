@@ -91,7 +91,9 @@
   & .btn:hover .vicon-calendar .rings { animation: hop 0.7s var(--ease); }
 
   & .btn:hover .icon-x { rotate: 180deg; }
-  & .btn:hover .icon-dots { rotate: 90deg; }
+  /* The three dots turn only while their menu is open. */
+  & .btn .icon-dots { transition: rotate 0.35s var(--spring); }
+  & .btn[aria-expanded="true"] .icon-dots { rotate: 90deg; }
   & .btn:hover .icon-restore { rotate: -40deg; translate: -0.08rem 0; }
   & :is(.btn:hover, #update) .icon-update { animation: hop 0.9s var(--ease); }
   & .search:focus-within .icon-search, & .search:hover .icon-search { animation: seek 1.1s var(--ease); }
@@ -163,10 +165,16 @@
   }
   & #menu { transform-origin: 100% 0; }
   :root[dir="rtl"]& #menu { transform-origin: 0 0; }
-  & #menu[hidden], & dialog:not([open]) { scale: 0.92; translate: 0 -0.5rem; }
+  & dialog:not([open]) { scale: 0.92; translate: 0 -0.5rem; }
+  & #menu[hidden] { scale: 0.5; translate: 0 -0.5rem; }
+  & #menu[data-up] { transform-origin: 100% 100%; }
+  :root[dir="rtl"]& #menu[data-up] { transform-origin: 0 100%; }
+  & #menu[data-up][hidden] { translate: 0 0.5rem; }
   & dialog.sheet:not([open]) { opacity: 1; scale: 1; translate: 0 105%; }
   @starting-style {
-    & #menu:not([hidden]), & dialog[open] { scale: 0.92; translate: 0 -0.5rem; }
+    & dialog[open] { scale: 0.92; translate: 0 -0.5rem; }
+    & #menu:not([hidden]) { scale: 0.5; translate: 0 -0.5rem; }
+    & #menu[data-up]:not([hidden]) { translate: 0 0.5rem; }
     & dialog.sheet[open] { opacity: 1; scale: 1; translate: 0 105%; }
   }
   & #menu button { animation: slide 0.35s var(--ease) backwards; }

@@ -2,6 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 1.4.1 - 2026-12-28
+
+### Fixed
+- The three dots now close their menu when pressed again. They turn only while the menu is open, and the menu grows from them and folds back.
+
 ## 1.4.0 - 2026-12-28
 
 ### New

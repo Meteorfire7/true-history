@@ -59,7 +59,8 @@ export function createRow(entry, { settings, onPick, onOpen, onMenu, onQuick }) 
   const box = el('input', { type: 'checkbox', ariaLabel: `${t('select')}: ${name}` });
   box.addEventListener('click', event => onPick(entry.key, box.checked, event.shiftKey));
 
-  const dots = el('button', { type: 'button', className: 'btn', title: t('more'), ariaLabel: `${t('more')}: ${name}` }, icon('dots'));
+  const dots = el('button', { type: 'button', className: 'btn', title: t('more'), ariaLabel: `${t('more')}: ${name}`,
+    ariaHasPopup: 'menu', ariaExpanded: 'false' }, icon('dots'));
   dots.addEventListener('click', event => { event.stopPropagation(); onMenu(dots, entry.key); });
 
   const quick = el('button', { type: 'button', className: 'btn quick' }, icon('trash'));

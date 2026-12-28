@@ -60,8 +60,10 @@ let lowBattery = false;
 let wanted = 'auto';
 
 function applyMotion() {
-  const on = wanted === 'on' || (wanted === 'auto' && !reducedMotion.matches && !lowBattery);
-  document.documentElement.dataset.motion = on ? 'on' : 'off';
+  // Automatic goes calm, not still, when the system or the battery asks for it.
+  const calm = reducedMotion.matches || lowBattery;
+  const levels = { auto: calm ? 'reduced' : 'full', complete: 'full', reduced: 'reduced', off: 'off' };
+  document.documentElement.dataset.motion = levels[wanted] ?? 'off';
 }
 reducedMotion.addEventListener('change', applyMotion);
 /** @type {any} */ (navigator).getBattery?.().then(battery => {

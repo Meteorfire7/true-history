@@ -31,8 +31,6 @@ function linkContent(entry, name) {
         el('span', { className: 'title', dir: 'auto', textContent: name }),
         el('span', { className: 'meta' }, place,
           ...(risk ? [el('span', { className: 'warning', textContent: t(risk) })] : []))),
-      el('time', { title: entry.times.map(clock).join(', ') },
-        ...whenLines(entry).map((line, i) => el('span', { textContent: line, className: i ? 'times' : '' }))),
     ],
   };
 }
@@ -48,10 +46,15 @@ export function createRow(entry, { settings, onPick, onOpen, onMenu, onQuick }) 
     event.preventDefault();
     onOpen(entry.url, targetOf(event, settings().open));
   };
-  link.addEventListener('click', open);
-  link.addEventListener('auxclick', event => { if (event.button === 1) open(event); });
-  // Stops the autoscroll cursor and Shift text selection.
-  link.addEventListener('mousedown', event => { if (event.button === 1 || event.shiftKey) event.preventDefault(); });
+  // The time sits outside the link, so the quick delete can slide in next to it, but opens the page like it.
+  const when = el('time', { title: entry.times.map(clock).join(', ') },
+    ...whenLines(entry).map((line, i) => el('span', { textContent: line, className: i ? 'times' : '' })));
+  for (const target of [link, when]) {
+    target.addEventListener('click', open);
+    target.addEventListener('auxclick', event => { if (event.button === 1) open(event); });
+    // Stops the autoscroll cursor and Shift text selection.
+    target.addEventListener('mousedown', event => { if (event.button === 1 || event.shiftKey) event.preventDefault(); });
+  }
 
   const box = el('input', { type: 'checkbox', ariaLabel: `${t('select')}: ${name}` });
   box.addEventListener('click', event => onPick(entry.key, box.checked, event.shiftKey));
@@ -62,7 +65,7 @@ export function createRow(entry, { settings, onPick, onOpen, onMenu, onQuick }) 
   const quick = el('button', { type: 'button', className: 'btn quick' }, icon('trash'));
   quick.addEventListener('click', event => { event.stopPropagation(); onQuick(entry.key); });
 
-  const node = el('div', { className: 'row' }, link, box, quick, dots);
+  const node = el('div', { className: 'row' }, link, box, when, quick, dots);
   node.addEventListener('contextmenu', event => { event.preventDefault(); onMenu(dots, entry.key); });
   return { node, box, quick };
 }

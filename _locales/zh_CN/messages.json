@@ -386,14 +386,17 @@
   "motion": {
     "message": "动画"
   },
-  "always": {
-    "message": "始终"
+  "motionFull": {
+    "message": "完整"
+  },
+  "motionReduced": {
+    "message": "精简"
   },
   "imgFit": {
     "message": "填充方式"
   },
   "motionNote": {
-    "message": "自动：系统要求减少动态效果或电量不足时关闭。"
+    "message": "自动：当系统要求减少动态效果或电量不足时使用精简动画。"
   },
   "repeats": {
     "message": "显示访问次数"

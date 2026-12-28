@@ -6,13 +6,18 @@
 .icon-dots { --icon: url(../../icons/ui/dots-vertical.svg); }
 .icon-file { --icon: url(../../icons/ui/file.svg); }
 .icon-html { --icon: url(../../icons/ui/file-type-html.svg); }
-/* Two layers, so one part can move on its own: the lid, the calendar rings. */
-.icon-trash, .icon-calendar { position: relative; background: none; mask: none; }
-:is(.icon-trash, .icon-calendar)::before, :is(.icon-trash, .icon-calendar)::after { content: ""; position: absolute; inset: 0; background: currentColor; mask: var(--icon) center / contain no-repeat; }
+/* Two layers, so one part can move on its own: the lid. */
+.icon-trash { position: relative; background: none; mask: none; }
+.icon-trash::before, .icon-trash::after { content: ""; position: absolute; inset: 0; background: currentColor; mask: var(--icon) center / contain no-repeat; }
 .icon-trash::before { --icon: url(../../icons/ui/trash-body.svg); }
 .icon-trash::after { --icon: url(../../icons/ui/trash-lid.svg); }
-.icon-calendar::before { --icon: url(../../icons/ui/calendar-body.svg); }
-.icon-calendar::after { --icon: url(../../icons/ui/calendar-rings.svg); }
+/* Drawn in the page itself, because each part of it moves on its own. */
+.vicon { display: block; width: 1.2rem; height: 1.2rem; overflow: visible; }
+.vicon * { transform-box: view-box; }
+.vicon .rings { transform-origin: 50% 20.8%; }
+.vicon .dots path { transform-box: fill-box; transform-origin: center; }
+.vicon .dots path { stroke-width: 2.4; }
+.vicon .sheet-page { opacity: 0; fill: currentColor; transform-origin: 50% 45.8%; }
 .icon-chevron { --icon: url(../../icons/ui/chevron-right.svg); }
 .icon-restore { --icon: url(../../icons/ui/arrow-back-up.svg); }
 .icon-update { --icon: url(../../icons/ui/arrow-up-circle.svg); }

@@ -386,14 +386,17 @@
   "motion": {
     "message": "Animasi"
   },
-  "always": {
-    "message": "Selalu"
+  "motionFull": {
+    "message": "Lengkap"
+  },
+  "motionReduced": {
+    "message": "Dikurangi"
   },
   "imgFit": {
     "message": "Penyesuaian"
   },
   "motionNote": {
-    "message": "Otomatis: mati jika sistem meminta gerakan dikurangi atau baterai lemah."
+    "message": "Otomatis: dikurangi saat sistem meminta lebih sedikit gerakan atau baterai lemah."
   },
   "repeats": {
     "message": "Tampilkan jumlah kunjungan"

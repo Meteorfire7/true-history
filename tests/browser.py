@@ -1,11 +1,18 @@
 """Starts Chromium with the extension and a made-up history. Needs Playwright."""
-import shutil, sqlite3, tempfile, time
-from datetime import datetime, timedelta
+import os, shutil, sqlite3, tempfile, time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = str(Path(__file__).resolve().parent.parent)
 CHROME_EPOCH = 11_644_473_600
+
+# The sample history counts back from now, so "today" must not be a few minutes old:
+# pick the time zone where it is early evening, whenever the tests run.
+_offset = (18 - datetime.now(timezone.utc).hour + 11) % 24 - 11
+ZONE = f'Etc/GMT{-_offset:+d}'
+os.environ['TZ'] = ZONE
+time.tzset()
 SITES = [('https://github.com/explore', 'Explore GitHub'), ('https://en.wikipedia.org/wiki/History', 'History - Wikipedia'),
          ('https://www.youtube.com/', 'YouTube'), ('https://developer.mozilla.org/docs/Web/API', 'Web APIs | MDN'),
          ('https://news.ycombinator.com/', 'Hacker News'), ('https://www.openstreetmap.org/', 'OpenStreetMap'),
@@ -14,9 +21,9 @@ SITES = [('https://github.com/explore', 'Explore GitHub'), ('https://en.wikipedi
 
 def _launch(play, profile, lang, scheme, size, scale=1):
     context = play.chromium.launch_persistent_context(
-        profile, channel='chromium', headless=True, color_scheme=scheme, reduced_motion='reduce', viewport=size, device_scale_factor=scale,
+        profile, channel='chromium', headless=True, color_scheme=scheme, reduced_motion=os.environ.get('TH_MOTION', 'reduce'), viewport=size, device_scale_factor=scale,
         args=[f'--lang={lang}', f'--disable-extensions-except={ROOT}', f'--load-extension={ROOT}'],
-        env={'LANGUAGE': lang, 'TZ': 'Europe/Rome', 'PATH': '/usr/bin:/bin', 'HOME': tempfile.gettempdir()})
+        env={'LANGUAGE': lang, 'TZ': ZONE, 'PATH': '/usr/bin:/bin', 'HOME': tempfile.gettempdir()})
     worker = context.service_workers[0] if context.service_workers else context.wait_for_event('serviceworker')
     return context, worker
 

@@ -386,14 +386,17 @@
   "motion": {
     "message": "אנימציות"
   },
-  "always": {
-    "message": "תמיד"
+  "motionFull": {
+    "message": "מלאות"
+  },
+  "motionReduced": {
+    "message": "מופחתות"
   },
   "imgFit": {
     "message": "התאמה"
   },
   "motionNote": {
-    "message": "אוטומטי: כבויות כשהמערכת מבקשת פחות תנועה או כשהסוללה חלשה."
+    "message": "אוטומטי: מופחתות כשהמערכת מבקשת פחות תנועה או כשהסוללה חלשה."
   },
   "repeats": {
     "message": "הצגת מספר הביקורים"

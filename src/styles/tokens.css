@@ -1,4 +1,14 @@
 /* Colors and sizes. Chrome-like defaults, light and dark. */
+/* Registered so that a change of theme can travel from one color to the next. */
+@property --bg { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --card { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --field { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --text { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --muted { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --accent { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --on-accent { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --row { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
 :root {
   color-scheme: light dark;
   --bg: light-dark(#eef1f8, #1f1f1f);

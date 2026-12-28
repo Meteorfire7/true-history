@@ -127,3 +127,10 @@ test('privacy: one external request, and the manifest blocks the rest', () => {
   assert.match(policy, /default-src 'none'/);
   assert.match(policy, /connect-src 'self' https:\/\/api\.github\.com;/);
 });
+
+test('the old "on" animation setting becomes "complete"', () => {
+  assert.equal(sanitize({ motion: 'on' }).motion, 'complete');
+  assert.equal(sanitize({ motion: 'reduced' }).motion, 'reduced');
+  assert.equal(sanitize({ motion: 'off' }).motion, 'off');
+  assert.equal(sanitize({ motion: 'nope' }).motion, 'auto');
+});

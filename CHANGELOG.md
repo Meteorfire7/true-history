@@ -2,6 +2,19 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 1.4.0 - 2026-12-28
+
+### New
+- **Four animation levels:** automatic, complete, reduced (fades and color changes only) and off.
+- **Many more animations:** groups grow and fold, deleted rows close their space, the menu, dialogs, sheets and calendar glide, and each icon has its own movement. The calendar icon is new: its page tears off and the days appear one by one.
+- **A new check box** on each row, with a rounded tick that is drawn as you pick it.
+
+### Changed
+- **A tidier row:** the check box takes the place of the site icon when you point at the row or while you select, the time sits next to the three dots, and quick delete slides in only when needed.
+- Pointing at something no longer lifts it or its text: colors change and only icons move.
+- Automatic now means reduced, not off, when the system asks for less motion or the battery is low.
+- A little more room between the head of the arrow and the start of the line in the logo.
+
 ## 1.3.0 - 2026-12-27
 
 ### New

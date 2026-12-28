@@ -386,14 +386,17 @@
   "motion": {
     "message": "ऐनिमेशन"
   },
-  "always": {
-    "message": "हमेशा"
+  "motionFull": {
+    "message": "पूरे"
+  },
+  "motionReduced": {
+    "message": "कम"
   },
   "imgFit": {
     "message": "फ़िट"
   },
   "motionNote": {
-    "message": "स्वचालित: सिस्टम कम गति माँगे या बैटरी कम हो तो बंद।"
+    "message": "स्वचालित: जब सिस्टम कम गति चाहे या बैटरी कम हो, तब कम।"
   },
   "repeats": {
     "message": "विज़िट की गिनती दिखाएँ"

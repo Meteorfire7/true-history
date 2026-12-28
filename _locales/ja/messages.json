@@ -386,14 +386,17 @@
   "motion": {
     "message": "アニメーション"
   },
-  "always": {
-    "message": "常に"
+  "motionFull": {
+    "message": "すべて"
+  },
+  "motionReduced": {
+    "message": "控えめ"
   },
   "imgFit": {
     "message": "表示方法"
   },
   "motionNote": {
-    "message": "自動：システムが動きを減らす設定のときや、バッテリー残量が少ないときはオフになります。"
+    "message": "自動：システムが動きを減らすよう求めるときやバッテリー残量が少ないときは控えめになります。"
   },
   "repeats": {
     "message": "訪問回数を表示"

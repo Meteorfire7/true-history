@@ -11,6 +11,11 @@ export function confirmAction(title, text, action) {
   dialog.returnValue = '';
   dialog.showModal();
   return new Promise(resolve => {
-    dialog.addEventListener('close', () => resolve(dialog.returnValue === 'yes'), { once: true });
+    dialog.addEventListener('close', async () => {
+      // What happens next must not start behind a dialog that is still fading out.
+      const fading = dialog.getAnimations().filter(a => /** @type {CSSTransition} */ (a).transitionProperty === 'opacity');
+      await Promise.allSettled(fading.map(a => a.finished));
+      resolve(dialog.returnValue === 'yes');
+    }, { once: true });
   });
 }

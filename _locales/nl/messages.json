@@ -386,14 +386,17 @@
   "motion": {
     "message": "Animaties"
   },
-  "always": {
-    "message": "Altijd"
+  "motionFull": {
+    "message": "Volledig"
+  },
+  "motionReduced": {
+    "message": "Beperkt"
   },
   "imgFit": {
     "message": "Passing"
   },
   "motionNote": {
-    "message": "Automatisch: uit als het systeem minder beweging vraagt of de batterij bijna leeg is."
+    "message": "Automatisch: beperkt als het systeem om minder beweging vraagt of de batterij bijna leeg is."
   },
   "repeats": {
     "message": "Aantal bezoeken tonen"

@@ -3,7 +3,7 @@
 <img src="docs/banner.png" alt="True History: your history, in time order. No groups." width="100%">
 
 <p>
-<a href="CHANGELOG.md"><img src="docs/pills/version.png" alt="Version 1.3.0" height="36"></a>
+<a href="CHANGELOG.md"><img src="docs/pills/version.png" alt="Version 1.4.0" height="36"></a>
 <a href="LICENSE"><img src="docs/pills/license.png" alt="License GPL-3.0" height="36"></a>
 <a href="#install"><img src="docs/pills/chrome.png" alt="Chrome 123 or newer" height="36"></a>
 <a href="#languages"><img src="docs/pills/languages.png" alt="18 languages" height="36"></a>
@@ -42,7 +42,7 @@ Chrome's history button opens a grouped view. True History opens the plain list 
 - **Three spacings:** cards, comfortable, or compact.
 - **Your own toolbar icon:** ready colors, your own color or gradient, or a picture.
 - **Saved colors** to reuse with one click.
-- **Animations** that turn off by themselves when the system asks for less motion or the battery is low.
+- **Smooth animations**, as much as you like: complete, reduced, off, or automatic (reduced when the system asks for less motion or the battery is low).
 
 <details>
 <summary><b>Clicks work like in Chrome</b></summary>

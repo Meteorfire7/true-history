@@ -1,66 +1,215 @@
-/* Every animation lives here, and runs only when data-motion is on (see look/apply.js). */
-:root[data-motion="on"] {
-  --fast: 0.14s;
-  --slow: 0.26s;
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+/*
+ * Every animation lives here. look/apply.js sets data-motion:
+ *   full     everything moves
+ *   reduced  fades and color changes only, nothing travels or changes size
+ *   off      nothing animates
+ * Hovering never moves text or boxes: colors change, and only icons move.
+ */
 
-  & :is(button, a, .row, .header, .chips span, .switch, .search, .swatch, .pill, .drop, #themes button) {
-    transition: background-color var(--fast), color var(--fast), border-color var(--fast), opacity var(--fast), scale var(--fast) var(--ease), translate var(--fast) var(--ease), box-shadow var(--fast);
+/* ---------- Full and reduced: colors and fades ---------- */
+
+:root:not([data-motion="off"]) {
+  --fast: 0.2s;
+  --slow: 0.34s;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --fades: background-color var(--fast), color var(--fast), border-color var(--fast), opacity var(--fast), box-shadow var(--fast), filter var(--fast), outline-color var(--fast);
+
+  & :is(button, a, .row, .header, .chips span, .switch, .search, .swatch, .pill, .drop, select, input) { transition: var(--fades); }
+  & #status:not(:empty), & #trashEmpty:not([hidden]), & .warn:not(:empty), & #checkResult > a { animation: fade var(--slow); }
+  & .reset { transition: var(--fades), visibility var(--slow), scale var(--slow); }
+  & .reset[style*="hidden"] { opacity: 0; scale: 0.7; }
+  /* A new theme, accent or list style: everything travels there together. */
+  &[data-easing] { transition: --bg var(--slow), --card var(--slow), --field var(--slow), --text var(--slow), --muted var(--slow), --accent var(--slow), --on-accent var(--slow); }
+
+  & :is(#menu, dialog), & dialog::backdrop {
+    transition: opacity var(--slow) var(--ease), display var(--slow) allow-discrete, overlay var(--slow) allow-discrete;
   }
-  & :is(.btn, .pill, .chips label, .swatch, .reset, #themes button):active { scale: 0.93; }
-  & .btn:hover .icon { scale: 1.12; }
-  & .btn .icon { transition: scale var(--fast) var(--ease); }
-  & .header .icon { transition: rotate var(--slow) var(--ease), translate var(--fast) var(--ease); }
-  & .chips.ready::before { transition: translate var(--slow) var(--ease), width var(--slow) var(--ease), height var(--slow) var(--ease); }
-
-  /* Icons move the way the thing they show would. */
-  & .icon, & .icon::before, & .icon::after { transition: scale var(--fast) var(--ease), rotate var(--slow) var(--ease), translate var(--slow) var(--ease); }
-  & .icon-trash::after { transform-origin: 20% 25%; }
-  & button:hover .icon-trash::after { rotate: -14deg; translate: 0 -0.08rem; }
-  & .btn.gulp .icon-trash::after { animation: lid 0.55s var(--ease); }
-  & .btn.gulp .icon-trash { animation: swallow 0.55s var(--ease); }
-  & button:hover .icon-calendar::after { translate: 0 -0.12rem; }
-  & .btn:hover .icon-settings, & .btn[aria-expanded="true"] .icon-settings { rotate: 90deg; }
-  & .btn:hover .icon-x { rotate: 90deg; }
-  & .btn:hover .icon-dots { rotate: 90deg; }
-  & .btn:hover .icon-restore { rotate: -35deg; }
-  & :is(.btn:hover, #update) .icon-update { animation: hop 0.6s var(--ease); }
-  & .search:focus-within .icon-search { animation: peek 0.6s var(--ease); }
-  & .header:hover .icon-chevron { translate: 0.12rem 0; }
-  & button:hover .icon-back { translate: -0.15rem 0; }
-  & button:hover .icon-next { translate: 0.15rem 0; }
-  :root[dir="rtl"]& .header:hover .icon-chevron { translate: -0.12rem 0; }
-
-  /* Whatever can be clicked rises a little under the pointer. */
-  @media (hover: hover) {
-    & :is(.pill:not(:disabled), .swatch:not(:disabled), .reset, .date-field, #themes button, .chips label, .days button:not(:disabled)):hover { translate: 0 -0.1rem; }
-    &[data-density="cards"] :is(.header, .row, .show-more):hover { translate: 0 -0.1rem; box-shadow: 0 0.3rem 0.7rem rgb(0 0 0 / 28%); }
-  }
-  & .switch::after { transition: inset-inline-start var(--slow) var(--ease); }
-  & .reset { transition: opacity var(--fast), color var(--fast), border-color var(--fast), scale var(--fast); }
-
-  /* Things that appear. */
-  & :is(.row, .header, .show-more, .trash-row) { animation: rise var(--slow) var(--ease) backwards; }
-  & :is(#selectionbar, #searchbar, #datebar, #calendar, #update):not([hidden]) { animation: drop var(--slow) var(--ease); }
-  & :is(#customList, #iconCustom, #iconImageRow, #imageOptions, #posRow, #tileRow, #themeNote, #contrastNote):not([hidden]) { animation: rise var(--slow) var(--ease); }
-  & #status:not(:empty) { animation: fade var(--slow); }
-
-  /* Menu and dialogs: in and out. */
-  & :is(#menu, dialog) {
-    transition: opacity var(--slow) var(--ease), translate var(--slow) var(--ease), display var(--slow) allow-discrete, overlay var(--slow) allow-discrete;
-  }
-  & #menu[hidden], & dialog:not([open]) { opacity: 0; translate: 0 -0.4rem; }
-  & dialog.sheet:not([open]) { translate: 0 100%; }
+  & #menu[hidden], & dialog:not([open]), & dialog:not([open])::backdrop { opacity: 0; }
   @starting-style {
-    & #menu:not([hidden]), & dialog[open] { opacity: 0; translate: 0 -0.4rem; }
-    & dialog.sheet[open] { translate: 0 100%; }
+    & #menu:not([hidden]), & dialog[open], & dialog[open]::backdrop { opacity: 0; }
   }
 }
 
-@keyframes rise { from { opacity: 0; translate: 0 0.5rem; } }
-@keyframes drop { from { opacity: 0; translate: 0 -0.5rem; } }
+:root[data-motion="reduced"] {
+  & :is(.row, .header, .show-more, .trash-row, .body > .day),
+  & :is(#selectionbar, #searchbar, #datebar, #calendar, #update):not([hidden]),
+  & :is(#customList, #iconCustom, #iconImageRow, #imageOptions, #posRow, #tileRow, #themeNote, #contrastNote):not([hidden]) {
+    animation: fade var(--slow);
+  }
+}
+
+/* ---------- Full: movement ---------- */
+
+:root[data-motion="full"] {
+  /* A soft spring: overshoots a hair and settles. */
+  --spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.55 11.7%, 0.723 15.4%, 0.85 19.2%, 0.938 23.2%, 0.998 28.1%, 1.015 31%, 1.026 34.6%, 1.027 42%, 1.006 58%, 0.999 72%, 1);
+  --bounce: 0.75s var(--spring);
+  --glide: 0.48s cubic-bezier(0.32, 0.72, 0, 1);
+  interpolate-size: allow-keywords;
+
+  & :is(button, a, .row, .header, .chips span, .switch, .search, .swatch, .pill, .drop, select, input) {
+    transition: var(--fades), scale var(--bounce), rotate var(--bounce), translate var(--bounce);
+  }
+  & .reset { transition: var(--fades), visibility var(--slow), scale var(--bounce); }
+  &[data-easing] { transition: --bg var(--slow), --card var(--slow), --field var(--slow), --text var(--slow), --muted var(--slow), --accent var(--slow), --on-accent var(--slow), --row var(--glide); }
+  &[data-easing] :is(.header, .row, .show-more, .row a, .text) { transition: padding var(--glide), margin var(--glide), gap var(--glide), border-radius var(--glide), background-color var(--slow), min-height var(--glide); }
+  /* The language list and the checks that answer a click. */
+  & select::picker-icon { transition: rotate var(--bounce); }
+  & ::picker(select) { transform-origin: 100% 0; transition: opacity var(--slow), scale var(--glide), translate var(--glide), display 0.48s allow-discrete, overlay 0.48s allow-discrete; }
+  & ::picker(select):not(:popover-open) { opacity: 0; scale: 0.92; translate: 0 -0.5rem; }
+  @starting-style { & ::picker(select):popover-open { opacity: 0; scale: 0.92; translate: 0 -0.5rem; } }
+  & .saved-chip.new { animation: pop 0.6s var(--spring), fade var(--slow); }
+  & #themes button[aria-pressed="true"] span { animation: pop 0.6s var(--spring); }
+  & .warn:not(:empty), & #trashEmpty:not([hidden]), & #checkResult > a { animation: rise var(--slow) var(--ease); }
+
+  /* Pressing gives a little. */
+  & :is(.btn, .pill, .chips label, .swatch, .reset, .dot, #themes button):active { scale: 0.94; transition-duration: 0.1s; }
+
+  /* ----- Icons: each one moves the way the thing it shows would ----- */
+  & .icon, & .icon::before, & .icon::after, & .vicon, & .vicon * { transition: scale var(--bounce), rotate var(--bounce), translate var(--bounce), opacity var(--fast); }
+  & .btn:hover :is(.icon, .vicon) { scale: 1.14; }
+
+  /* Trash: the lid swings open on its left hinge. */
+  & .icon-trash::after { transform-origin: 17% 29%; }
+  & button:hover .icon-trash::after { rotate: -13deg; translate: 0 -0.06rem; }
+  & .btn.gulp .icon-trash::after { animation: lid 1.1s both; }
+  & .btn.gulp .icon-trash { animation: swallow 1.1s both; }
+  & #trashButton.gulp::after { animation: pop 0.6s 0.55s var(--spring) backwards; }
+
+  /* Gear: half a turn, and it stays turned while the settings are open. */
+  & .btn:hover .icon-settings, & .btn[aria-expanded="true"] .icon-settings { rotate: 180deg; }
+
+  /* Calendar: the page is torn off and the days appear one by one. */
+  & .btn:hover .vicon-calendar .sheet-page, & .btn[aria-expanded="true"] .vicon-calendar .sheet-page { animation: tear 0.55s var(--ease) both; }
+  & .btn:hover .vicon-calendar .dots path, & .btn[aria-expanded="true"] .vicon-calendar .dots path { animation: dot 0.45s var(--spring) both; }
+  & .vicon-calendar .dots path:nth-child(1) { animation-delay: 0.16s; }
+  & .vicon-calendar .dots path:nth-child(2) { animation-delay: 0.22s; }
+  & .vicon-calendar .dots path:nth-child(3) { animation-delay: 0.28s; }
+  & .vicon-calendar .dots path:nth-child(4) { animation-delay: 0.34s; }
+  & .vicon-calendar .dots path:nth-child(5) { animation-delay: 0.4s; }
+  & .vicon-calendar .dots path:nth-child(6) { animation-delay: 0.46s; }
+  & .btn:hover .vicon-calendar .rings { animation: hop 0.7s var(--ease); }
+
+  & .btn:hover .icon-x { rotate: 180deg; }
+  & .btn:hover .icon-dots { rotate: 90deg; }
+  & .btn:hover .icon-restore { rotate: -40deg; translate: -0.08rem 0; }
+  & :is(.btn:hover, #update) .icon-update { animation: hop 0.9s var(--ease); }
+  & .search:focus-within .icon-search, & .search:hover .icon-search { animation: seek 1.1s var(--ease); }
+  & .row:hover a img { scale: 1.18; }
+  & .row img { transition: scale var(--bounce); }
+  /* The icon turns over and the check box comes up on its other side. */
+  & .row a > :first-child { transition: scale var(--bounce), rotate 0.12s 0.08s var(--ease), opacity 0s 0.08s; }
+  & :is(.row:hover, .row:has(:focus-visible), .selecting .row, .row:has(input:checked)) a > :first-child { rotate: y 90deg; transition: scale var(--bounce), rotate 0.08s ease-in, opacity 0s 0.08s; }
+  & .row input { rotate: y -90deg; }
+  & :is(.row:hover, .row:has(:focus-visible), .selecting .row) input, & .row input:checked { rotate: y 0deg; }
+  & .row .quick { transition: width 0.22s var(--ease), margin 0.22s var(--ease), opacity 0.18s, scale var(--bounce); }
+  & .header .icon { transition: rotate var(--bounce), translate var(--bounce); }
+  & .header:hover .icon-chevron { translate: 0.18rem 0; }
+  :root[dir="rtl"]& .header:hover .icon-chevron { translate: -0.18rem 0; }
+  & button:hover .icon-back { translate: -0.2rem 0; }
+  & button:hover .icon-next { translate: 0.2rem 0; }
+  & .swatch.add::after { transition: rotate var(--bounce); }
+  & .swatch.add:hover:not(:disabled)::after { rotate: 90deg; }
+  & .dot:hover { scale: 1.2; }
+  & #themes i { transition: translate var(--bounce); }
+  & #themes button:hover i:nth-child(1) { translate: -0.2rem 0; }
+  & #themes button:hover i:nth-child(3) { translate: 0.2rem 0; }
+
+  /* ----- Choices ----- */
+  & .chips.ready::before { transition: translate var(--glide), width var(--glide), height var(--glide); }
+  & .switch::after { transition: inset-inline-start var(--bounce), scale var(--bounce); }
+  & .switch:active::after { scale: 1.2 1; }
+  & .dot:checked { animation: pop 0.6s var(--spring); }
+  /* The row check: it squeezes, ink closes in, the tick is drawn, a short ring goes out. */
+  & .row input { scale: 0.6; box-shadow: inset 0 0 0 0 var(--accent); transition: opacity 0s 0.08s, rotate 0.08s ease-in, scale var(--bounce), border-color var(--fast), box-shadow 0.12s var(--ease), background-color 0s 0s; }
+  & :is(.row:hover, .row:has(:focus-visible), .selecting .row) input { transition: opacity 0s 0.08s, rotate 0.14s 0.08s var(--ease), scale var(--bounce), border-color var(--fast), box-shadow 0.12s var(--ease), background-color 0s 0s; }
+  & .row:hover input, & .row:has(:focus-visible) input, & .selecting .row input, & .row input:checked { scale: 1; }
+  & .row input:active { scale: 0.75; }
+  & .row input:checked:checked { box-shadow: inset 0 0 0 0.5rem var(--accent); transition: opacity 0s, rotate 0.14s var(--ease), scale var(--bounce), border-color var(--fast), box-shadow 0.12s var(--ease), background-color 0s 0.12s; animation: check-squeeze 0.25s var(--ease), check-ring 0.25s 0.05s ease-out; }
+  & .row input::before { visibility: visible; clip-path: inset(0 100% 0 0); scale: 0.4; rotate: -25deg; transition: clip-path 0.07s ease-in, scale 0.07s, rotate 0.07s; }
+  & .row input:checked::before { clip-path: inset(0 0 0 0); scale: 1; rotate: 0deg; transition: clip-path 0.13s 0.07s var(--ease), scale 0.23s 0.07s var(--spring), rotate 0.23s 0.07s var(--spring); }
+  & input[type="range"]::-webkit-slider-thumb { transition: scale var(--bounce); }
+  & input[type="range"]:active::-webkit-slider-thumb { scale: 1.25; }
+
+  /* ----- Things that appear ----- */
+  & :is(.row, .header, .show-more, .trash-row, .body > .day) { animation: rise 0.45s var(--ease) backwards; }
+  & .body > .row:nth-child(2), & #trashList > :nth-child(2) { animation-delay: 0.03s; }
+  & .body > .row:nth-child(3), & #trashList > :nth-child(3) { animation-delay: 0.06s; }
+  & .body > .row:nth-child(4), & #trashList > :nth-child(4) { animation-delay: 0.09s; }
+  & .body > .row:nth-child(5), & #trashList > :nth-child(5) { animation-delay: 0.12s; }
+  & .body > .row:nth-child(n + 6), & #trashList > :nth-child(n + 6) { animation-delay: 0.15s; }
+  & :is(#selectionbar, #searchbar):not([hidden]) { animation: drop 0.4s var(--ease); }
+  & #count { animation: fade var(--slow); }
+
+  /* Parts of the page that open and close by growing and folding. */
+  & :is(#datebar, #calendar, #update, #customList, #iconCustom, #iconImageRow, #imageOptions, #posRow, #tileRow, #themeNote, #contrastNote) {
+    overflow: clip;
+    transition: height var(--glide), min-height var(--glide), margin var(--glide), padding var(--glide), opacity var(--glide), display 0.48s allow-discrete;
+  }
+  & :is(#datebar, #calendar, #update, #customList, #iconCustom, #iconImageRow, #imageOptions, #posRow, #tileRow, #themeNote, #contrastNote)[hidden] {
+    height: 0; min-height: 0; margin-block: 0; padding-block: 0; opacity: 0;
+  }
+  @starting-style {
+    & :is(#datebar, #calendar, #update, #customList, #iconCustom, #iconImageRow, #imageOptions, #posRow, #tileRow, #themeNote, #contrastNote):not([hidden]) {
+      height: 0; min-height: 0; margin-block: 0; padding-block: 0; opacity: 0;
+    }
+  }
+  /* The ring around a date field would be cut by the clipping. */
+  & #datebar .date-field { outline-offset: -0.125rem; }
+
+  /* ----- Menu, confirm and sheets ----- */
+  & :is(#menu, dialog) {
+    transition: opacity var(--slow) var(--ease), scale var(--glide), translate var(--glide), display 0.48s allow-discrete, overlay 0.48s allow-discrete;
+  }
+  & #menu { transform-origin: 100% 0; }
+  :root[dir="rtl"]& #menu { transform-origin: 0 0; }
+  & #menu[hidden], & dialog:not([open]) { scale: 0.92; translate: 0 -0.5rem; }
+  & dialog.sheet:not([open]) { opacity: 1; scale: 1; translate: 0 105%; }
+  @starting-style {
+    & #menu:not([hidden]), & dialog[open] { scale: 0.92; translate: 0 -0.5rem; }
+    & dialog.sheet[open] { opacity: 1; scale: 1; translate: 0 105%; }
+  }
+  & #menu button { animation: slide 0.35s var(--ease) backwards; }
+  & #menu button:nth-child(2) { animation-delay: 0.025s; }
+  & #menu button:nth-child(3) { animation-delay: 0.05s; }
+  & #menu button:nth-child(4) { animation-delay: 0.075s; }
+  & #menu button:nth-child(5) { animation-delay: 0.1s; }
+  & #menu button:nth-child(n + 6) { animation-delay: 0.125s; }
+
+  /* What a sheet holds follows it in. */
+  & .sheet[open] .sheet-body > * { animation: rise 0.5s 0.08s var(--ease) backwards; }
+  & .sheet[open] .sheet-body > :nth-child(n + 3) { animation-delay: 0.13s; }
+  & .sheet[open] .sheet-body > :nth-child(n + 5) { animation-delay: 0.18s; }
+}
+
 @keyframes fade { from { opacity: 0; } }
-@keyframes lid { 35% { rotate: -28deg; translate: 0 -0.2rem; } 70% { rotate: 6deg; } }
-@keyframes swallow { 55% { scale: 0.85; } 75% { scale: 1.15; } }
-@keyframes hop { 40% { translate: 0 -0.2rem; } 70% { translate: 0 0.05rem; } }
-@keyframes peek { 35% { rotate: -18deg; scale: 1.15; } 70% { rotate: 10deg; } }
+@keyframes rise { from { opacity: 0; translate: 0 0.7rem; } }
+@keyframes drop { from { opacity: 0; translate: 0 -0.7rem; } }
+@keyframes slide { from { opacity: 0; translate: 0 -0.35rem; } }
+@keyframes pop { 0% { scale: 0.6; } }
+/* Open, stay open while it goes in, close with one soft knock. */
+@keyframes lid {
+  0% { rotate: 0deg; translate: 0 0; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  32% { rotate: -20deg; translate: 0 -0.1rem; animation-timing-function: ease-in-out; }
+  52% { rotate: -18deg; translate: 0 -0.09rem; animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6); }
+  72% { rotate: 0deg; translate: 0 0; animation-timing-function: ease-out; }
+  84% { rotate: -4deg; translate: 0 -0.02rem; animation-timing-function: ease-in; }
+  100% { rotate: 0deg; translate: 0 0; }
+}
+@keyframes swallow {
+  0%, 45% { scale: 1; animation-timing-function: ease-in-out; }
+  65% { scale: 0.92; animation-timing-function: ease-in-out; }
+  82% { scale: 1.08; animation-timing-function: ease-in-out; }
+  100% { scale: 1; }
+}
+@keyframes tear { from { opacity: 1; transform: scaleY(1); } 70% { opacity: 0.8; } to { opacity: 0; transform: scaleY(-0.35); } }
+@keyframes dot { from { opacity: 0; transform: scale(0); } }
+@keyframes hop { 30% { translate: 0 -0.22rem; } 55% { translate: 0 0.06rem; } 75% { translate: 0 -0.04rem; } }
+/* The magnifier looks around. */
+@keyframes seek {
+  20% { translate: -0.12rem -0.08rem; rotate: -14deg; }
+  45% { translate: 0.12rem -0.04rem; rotate: 8deg; }
+  70% { translate: 0.04rem 0.08rem; rotate: -4deg; }
+}
+@keyframes check-squeeze { 0% { scale: 0.75; } 40% { scale: 1.18; } 70% { scale: 0.95; } 100% { scale: 1; } }
+@keyframes check-ring { from { outline: 0.12rem solid var(--accent); outline-offset: 0; } to { outline: 0.02rem solid transparent; outline-offset: 0.18rem; } }

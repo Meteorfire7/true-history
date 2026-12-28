@@ -1,6 +1,7 @@
 /** Selected rows and the bar that acts on them. */
 import { $ } from '../core/dom.js';
 import { t } from '../i18n/i18n.js';
+import { bump } from './motion.js';
 
 /** @param {{ visible: () => any[], onChange: () => void }} options */
 export function createSelection({ visible, onChange }) {
@@ -11,7 +12,9 @@ export function createSelection({ visible, onChange }) {
     $('selectionbar').hidden = !selected.size;
     $('searchbar').hidden = selected.size > 0;
     $('list').classList.toggle('selecting', selected.size > 0);
-    $('count').textContent = t('selected', { n: selected.size });
+    const count = t('selected', { n: selected.size });
+    if (selected.size && $('count').textContent !== count) bump($('count'));
+    $('count').textContent = count;
   }
 
   return {

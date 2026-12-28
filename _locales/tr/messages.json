@@ -386,14 +386,17 @@
   "motion": {
     "message": "Animasyonlar"
   },
-  "always": {
-    "message": "Her zaman"
+  "motionFull": {
+    "message": "Tam"
+  },
+  "motionReduced": {
+    "message": "Azaltılmış"
   },
   "imgFit": {
     "message": "Sığdırma"
   },
   "motionNote": {
-    "message": "Otomatik: sistem daha az hareket isterse veya pil azsa kapanır."
+    "message": "Otomatik: sistem daha az hareket istediğinde veya pil azaldığında azaltılır."
   },
   "repeats": {
     "message": "Ziyaret sayısını göster"

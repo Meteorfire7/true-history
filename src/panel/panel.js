@@ -15,6 +15,7 @@ import {
 import { confirmAction } from '../ui/confirm.js';
 import { createDateFilter } from '../ui/date-filter.js';
 import { createList } from '../ui/list.js';
+import { easeInto, fadeIn } from '../ui/motion.js';
 import { createMenu } from '../ui/menu.js';
 import { createSelection } from '../ui/selection.js';
 import { createSettingsSheet } from '../ui/settings-sheet.js';
@@ -25,6 +26,8 @@ import { showUpdate } from '../ui/update-banner.js';
 const FIRST_ROWS = 30;
 const MORE_ROWS = 60;
 const REDRAW_EVERY = 250;
+/** Settings that repaint most of the panel at once. */
+const REPAINTS = ['theme', 'accent', 'pick', 'cBg', 'cCard', 'cText', 'density', 'language'];
 
 const state = {
   settings: cachedSettings(),
@@ -99,7 +102,12 @@ function growBudget() {
 
 /* ---------- Loading ---------- */
 
+/** What the list was last asked for: a new question fades the answer in. */
+let asked;
 async function reload() {
+  const question = JSON.stringify([$('search').value.trim(), dates.range]);
+  if (asked !== undefined && question !== asked) fadeIn($('list'));
+  asked = question;
   loading.abort();
   loading = new AbortController();
   const { signal } = loading;
@@ -133,9 +141,13 @@ async function reload() {
 async function changeSettings(patch, save) {
   const before = state.settings;
   state.settings = sanitize({ ...before, ...patch });
-  applyLook(state.settings, state.image);
   if (save) saveSettings(patch);
+  const changed = key => state.settings[key] !== before[key];
+  // The sheet reads the colors back, so it looks again once they have arrived.
+  if (REPAINTS.some(changed)) easeInto(() => sheet.sync());
+  applyLook(state.settings, state.image);
   await refresh(before);
+  if (changed('language')) fadeIn(document.body);
 }
 
 async function refresh(before) {
@@ -149,6 +161,7 @@ async function changeImage(image) {
   state.image = image;
   applyLook(state.settings, image);
   sheet.sync();
+  if (image) fadeIn($('wallpaper'));
 }
 
 async function changeIconImage(picture) {
@@ -163,6 +176,7 @@ async function translateAll() {
   dates.refresh();
   list.reset();
   selection.update();
+  trash.reset();
   trash.sync();
   await showUpdate();
 }

@@ -386,14 +386,17 @@
   "motion": {
     "message": "애니메이션"
   },
-  "always": {
-    "message": "항상"
+  "motionFull": {
+    "message": "전체"
+  },
+  "motionReduced": {
+    "message": "줄임"
   },
   "imgFit": {
     "message": "맞춤"
   },
   "motionNote": {
-    "message": "자동: 시스템에서 동작 줄이기를 켰거나 배터리가 부족하면 꺼집니다."
+    "message": "자동: 시스템이 동작 줄이기를 요청하거나 배터리가 부족하면 줄입니다."
   },
   "repeats": {
     "message": "방문 횟수 표시"

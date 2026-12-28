@@ -6,6 +6,7 @@
 import { $, el, icon } from '../core/dom.js';
 import { dayKey, dayStart } from '../core/dates.js';
 import { locale, t } from '../i18n/i18n.js';
+import { motionLevel } from './motion.js';
 
 /** 0 = Sunday. Weeks start where the reader's region starts them. */
 function firstWeekday() {
@@ -86,8 +87,17 @@ export function createCalendar({ pick, cancel }) {
     grid.replaceChildren(...names, ...blanks, ...days);
   }
 
-  previous.addEventListener('click', () => move(shiftMonth(focus, -1), false));
-  next.addEventListener('click', () => move(shiftMonth(focus, 1), false));
+  /** Changes month, sliding the days in from the side they come from. */
+  function turn(months) {
+    move(shiftMonth(focus, months), false);
+    const level = motionLevel();
+    if (level === 'off') return;
+    const side = months * (document.documentElement.dir === 'rtl' ? -1 : 1);
+    const from = level === 'full' ? { opacity: 0, translate: `${side * 2}rem 0` } : { opacity: 0 };
+    grid.animate([from, { opacity: 1, translate: '0 0' }], { duration: 320, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
+  }
+  previous.addEventListener('click', () => turn(-1));
+  next.addEventListener('click', () => turn(1));
 
   root.addEventListener('keydown', event => {
     if (event.key === 'Escape') {

@@ -49,6 +49,10 @@ output { margin-inline-start: auto; color: var(--muted); font-variant-numeric: t
 .swatch { width: 1.6rem; height: 1.6rem; flex: none; padding: 0; border: 0.12rem solid var(--muted); border-radius: 50%; }
 .swatch.auto { background: conic-gradient(#f44, #fc3, #4c6, #39f, #a5f, #f44); }
 .reset { padding: 0.1rem 0.5rem; border: 0.07rem solid color-mix(in srgb, var(--muted) 45%, transparent); border-radius: 1rem; background: none; color: var(--muted); font-size: 0.7rem; }
+.chips label:hover input:not(:checked) + span { background: color-mix(in srgb, var(--muted) 18%, transparent); border-color: var(--muted); }
+.swatch:hover:not(:disabled) { box-shadow: 0 0 0 0.18rem color-mix(in srgb, var(--accent) 55%, transparent); }
+#themes button:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+#themes button[aria-pressed="true"]:hover { border-color: var(--accent); }
 .reset:hover { color: var(--accent); border-color: var(--accent); }
 .dots { display: flex; gap: 0.3rem; }
 .dot { appearance: none; width: 1.1rem; height: 1.1rem; margin: 0; border-radius: 50%; cursor: pointer; }
@@ -112,3 +116,16 @@ output { margin-inline-start: auto; color: var(--muted); font-variant-numeric: t
 .line.preview { justify-content: space-between; }
 #iconPreview { width: 3rem; height: 3rem; padding: 0.5rem; box-sizing: content-box; border-radius: 0.75rem; background: var(--bg); }
 #iconImageRow .pill { flex: 1; }
+
+/* A list drawn by the page instead of the system, so it matches and can move. */
+@supports (appearance: base-select) {
+  select, ::picker(select) { appearance: base-select; }
+  select { display: flex; align-items: center; gap: 0.6rem; min-height: 0; border: 0; }
+  select::picker-icon { content: ""; width: 0.8rem; height: 0.8rem; background: currentColor; mask: url(../../icons/ui/chevron-right.svg) center / contain no-repeat; rotate: 90deg; }
+  select:open::picker-icon { rotate: -90deg; }
+  ::picker(select) { max-height: 16rem; margin-block: 0.3rem; padding: 0.3rem; border: 0; border-radius: 0.6rem; background: var(--card); color: var(--text); box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 35%); }
+  select option { padding: 0.35rem 0.6rem; border-radius: 0.4rem; }
+  select option::checkmark { display: none; }
+  select option:checked { color: var(--accent); }
+  select option:hover, select option:focus-visible { background: var(--hover); }
+}

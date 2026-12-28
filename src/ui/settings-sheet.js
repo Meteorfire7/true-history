@@ -9,6 +9,7 @@ import { THEMES, themeSettings } from '../look/themes.js';
 import { t } from '../i18n/i18n.js';
 import { defaults, LANGUAGES, LOOK_KEYS } from '../settings/schema.js';
 import { createColorPicker } from './color-picker.js';
+import { bump } from './motion.js';
 import { slidingPills } from './pill.js';
 import { createSavedColors, paint } from './saved-colors.js';
 import { toggleSheet } from './sheets.js';
@@ -123,13 +124,18 @@ export function createSettingsSheet({ current, change, changeImage, changeIconIm
   }
 
   let painted = 0;
+  let look = '';
   async function syncIcon(settings, iconImage) {
     $('iconCustom').hidden = settings.iconStyle !== 'custom';
     $('iconImageRow').hidden = settings.iconStyle !== 'image';
     const mine = ++painted;
     const pixels = await drawIcon(128, settings, iconImage);
     // A later choice may have finished first.
-    if (mine === painted) $('iconPreview').getContext('2d').putImageData(pixels, 0, 0);
+    if (mine !== painted) return;
+    $('iconPreview').getContext('2d').putImageData(pixels, 0, 0);
+    const next = [settings.iconStyle, settings.iconColor1, settings.iconColor2, iconImage].join();
+    if (look && look !== next) bump($('iconPreview'));
+    look = next;
   }
 
   /** Cheap to skip while closed: the panel opens without touching the sheet. */

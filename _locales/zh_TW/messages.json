@@ -386,14 +386,17 @@
   "motion": {
     "message": "動畫"
   },
-  "always": {
-    "message": "一律"
+  "motionFull": {
+    "message": "完整"
+  },
+  "motionReduced": {
+    "message": "精簡"
   },
   "imgFit": {
     "message": "填滿方式"
   },
   "motionNote": {
-    "message": "自動：系統要求減少動態效果或電量不足時關閉。"
+    "message": "自動：當系統要求減少動態效果或電量不足時使用精簡動畫。"
   },
   "repeats": {
     "message": "顯示造訪次數"

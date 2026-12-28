@@ -386,14 +386,17 @@
   "motion": {
     "message": "Animations"
   },
-  "always": {
-    "message": "Always"
+  "motionFull": {
+    "message": "Complete"
+  },
+  "motionReduced": {
+    "message": "Reduced"
   },
   "imgFit": {
     "message": "Fit"
   },
   "motionNote": {
-    "message": "Automatic: off when the system asks for less motion or the battery is low."
+    "message": "Automatic: reduced when the system asks for less motion or the battery is low."
   },
   "repeats": {
     "message": "Show repeat count"

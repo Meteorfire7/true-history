@@ -1,6 +1,7 @@
 /** Saturation/value area, hue slider, HEX field and eyedropper. */
 import { $ } from '../core/dom.js';
 import { hexToHsv, hsvToHex } from '../look/colors.js';
+import { motionLevel } from './motion.js';
 
 const HEX = /^#[0-9a-f]{6}$/i;
 const ARROWS = { ArrowLeft: [-0.02, 0], ArrowRight: [0.02, 0], ArrowUp: [0, 0.02], ArrowDown: [0, -0.02] };
@@ -81,12 +82,14 @@ export function createColorPicker(onPick, onCancel, onShow) {
 
   /** Grows or folds the picker, unless animations are off. */
   function slide(opening) {
-    if (document.documentElement.dataset.motion !== 'on') return null;
+    const level = motionLevel();
+    if (level === 'off') return null;
+    if (level === 'reduced') return box.animate({ opacity: opening ? [0, 1] : [1, 0] }, { duration: 200 });
     const folded = { height: '0rem', opacity: 0, paddingBlock: '0rem' };
     const open = { height: getComputedStyle(box).height, opacity: 1 };
     box.style.overflow = 'hidden';
     const animation = box.animate(opening ? [folded, open] : [open, folded],
-      { duration: 240, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+      { duration: 420, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
     animation.addEventListener('finish', () => { box.style.overflow = ''; });
     return animation;
   }

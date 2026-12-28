@@ -386,14 +386,17 @@
   "motion": {
     "message": "Animationen"
   },
-  "always": {
-    "message": "Immer"
+  "motionFull": {
+    "message": "Vollständig"
+  },
+  "motionReduced": {
+    "message": "Reduziert"
   },
   "imgFit": {
     "message": "Anpassung"
   },
   "motionNote": {
-    "message": "Automatisch: aus, wenn das System weniger Bewegung verlangt oder der Akku fast leer ist."
+    "message": "Automatisch: reduziert, wenn das System weniger Bewegung verlangt oder der Akku schwach ist."
   },
   "repeats": {
     "message": "Anzahl der Besuche zeigen"

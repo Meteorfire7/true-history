@@ -64,7 +64,7 @@ export const FIELDS = {
   time: toggle(true),
   warnings: toggle(true),
   blur: toggle(false),
-  motion: choice('auto', 'on', 'off'),
+  motion: choice('auto', 'complete', 'reduced', 'off'),
   imgMode: choice('cover', 'contain', 'stretch', 'tile', 'center'),
   imgPos: choice('center', 'top', 'bottom'),
   tileSize: range(10, 100, 35),
@@ -98,7 +98,8 @@ export const defaults = () =>
 export function sanitize(stored) {
   const result = defaults();
   for (const [key, field] of Object.entries(FIELDS)) {
-    const value = stored?.[key];
+    // Up to 1.3 "complete" was stored as "on".
+    const value = key === 'motion' && stored?.motion === 'on' ? 'complete' : stored?.[key];
     if (field.accepts(value)) result[key] = value;
   }
   return result;

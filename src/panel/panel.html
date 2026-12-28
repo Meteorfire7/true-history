@@ -26,7 +26,12 @@
       <input id="search" type="search" autocomplete="off" spellcheck="false" maxlength="500" data-i18n-placeholder="search" data-i18n-label="search">
       <button type="button" id="clear" class="btn" data-i18n-label="clear" hidden><i class="icon icon-x"></i></button>
     </label>
-    <button type="button" id="dateButton" class="btn" data-i18n-label="jumpToDate" aria-expanded="false"><i class="icon icon-calendar"></i></button>
+    <button type="button" id="dateButton" class="btn" data-i18n-label="jumpToDate" aria-expanded="false"><svg class="vicon vicon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12"/><path d="M4 11h16"/>
+      <g class="rings"><path d="M16 3v4"/><path d="M8 3v4"/></g>
+      <g class="dots"><path d="M8 14.5h.013"/><path d="M12 14.5h.013"/><path d="M16 14.5h.013"/><path d="M8 17.5h.013"/><path d="M12 17.5h.013"/><path d="M16 17.5h.013"/></g>
+      <path class="sheet-page" d="M5.5 12.5h13v6.5a.5 .5 0 0 1 -.5 .5h-12a.5 .5 0 0 1 -.5 -.5z" stroke-width="1.5"/>
+    </svg></button>
     <button type="button" id="trashButton" class="btn" data-i18n-label="trash" data-count=""><i class="icon icon-trash"></i></button>
     <button type="button" id="settingsButton" class="btn" data-i18n-label="settings"><i class="icon icon-settings"></i></button>
   </div>
@@ -94,7 +99,7 @@
     <div id="customList" hidden><label class="slider"><span data-i18n="fullDays"></span><output data-for="fullDays"></output><input type="range" name="fullDays" min="1" max="30"></label><label class="slider"><span data-i18n="previewDays"></span><output data-for="previewDays"></output><input type="range" name="previewDays" min="0" max="30"></label><label class="slider"><span data-i18n="previewRows"></span><output data-for="previewRows"></output><input type="range" name="previewRows" min="1" max="50"></label><label class="slider"><span data-i18n="monthAfter"></span><output data-for="monthAfter"></output><input type="range" name="monthAfter" min="7" max="365"></label></div>
     <div class="line"><span data-i18n="trashDuration"></span><div class="chips"><label><input type="radio" name="trashHours" value="48"><span data-i18n="hours48"></span></label><label><input type="radio" name="trashHours" value="24"><span data-i18n="hours24"></span></label><label><input type="radio" name="trashHours" value="1"><span data-i18n="hours1"></span></label><label><input type="radio" name="trashHours" value="0"><span data-i18n="off"></span></label></div></div>
     <div class="line"><span class="name"><span data-i18n="density"></span><button type="button" class="reset" data-reset="density" data-i18n="byDefault"></button></span><div class="chips"><label><input type="radio" name="density" value="cards"><span data-i18n="cards"></span></label><label><input type="radio" name="density" value="comfortable"><span data-i18n="comfortable"></span></label><label><input type="radio" name="density" value="compact"><span data-i18n="compact"></span></label></div></div>
-    <div class="line"><span class="name"><span data-i18n="motion"></span><button type="button" class="reset" data-reset="motion" data-i18n="byDefault"></button></span><div class="chips"><label><input type="radio" name="motion" value="auto"><span data-i18n="automatic"></span></label><label><input type="radio" name="motion" value="on"><span data-i18n="always"></span></label><label><input type="radio" name="motion" value="off"><span data-i18n="off"></span></label></div></div>
+    <div class="line"><span class="name"><span data-i18n="motion"></span><button type="button" class="reset" data-reset="motion" data-i18n="byDefault"></button></span><div class="chips"><label><input type="radio" name="motion" value="auto"><span data-i18n="automatic"></span></label><label><input type="radio" name="motion" value="complete"><span data-i18n="motionFull"></span></label><label><input type="radio" name="motion" value="reduced"><span data-i18n="motionReduced"></span></label><label><input type="radio" name="motion" value="off"><span data-i18n="off"></span></label></div></div>
     <p class="note" data-i18n="motionNote"></p>
     <label class="line"><span data-i18n="merge"></span><input class="switch" type="checkbox" name="merge"></label>
     <label class="line" id="repeatsLine"><span data-i18n="repeats"></span><input class="switch" type="checkbox" name="repeats"></label>

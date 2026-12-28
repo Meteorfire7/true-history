@@ -386,14 +386,17 @@
   "motion": {
     "message": "Animacje"
   },
-  "always": {
-    "message": "Zawsze"
+  "motionFull": {
+    "message": "Pełne"
+  },
+  "motionReduced": {
+    "message": "Ograniczone"
   },
   "imgFit": {
     "message": "Dopasowanie"
   },
   "motionNote": {
-    "message": "Automatycznie: wyłączone, gdy system ogranicza ruch lub bateria jest słaba."
+    "message": "Automatycznie: ograniczone, gdy system prosi o mniej ruchu lub bateria jest słaba."
   },
   "repeats": {
     "message": "Pokazuj liczbę odwiedzin"

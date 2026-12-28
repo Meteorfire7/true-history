@@ -2,7 +2,8 @@
 import { el, icon, syncChildren } from '../core/dom.js';
 import { displayName } from '../core/url.js';
 import { t } from '../i18n/i18n.js';
-import { dayLabel, monthLabel } from './format.js';
+import { dayLabel, monthLabel, whenLines } from './format.js';
+import { animateHeight, animateOut, bump, motionLevel } from './motion.js';
 import { createRow, rowSignature } from './row.js';
 
 /**
@@ -17,6 +18,8 @@ export function createList(root, handlers) {
   const rows = new Map();
   let visible = [];
   let used = new Set();
+  /** The section that was just opened by hand, to grow it in. */
+  let opening = '';
 
   function section(key, kind) {
     used.add(key);
@@ -25,7 +28,18 @@ export function createList(root, handlers) {
     const label = el('span', { className: 'label' });
     const count = el('span', { className: 'count' });
     const header = el('button', { type: 'button', className: 'header' }, icon('chevron'), label, count);
-    header.addEventListener('click', () => handlers.onToggle(key, header.ariaExpanded !== 'true'));
+    header.addEventListener('click', async () => {
+      const open = header.ariaExpanded !== 'true';
+      if (motionLevel() === 'full') {
+        if (open) opening = key;
+        else {
+          header.ariaExpanded = 'false'; // the arrow turns while the rows fold
+          item.folding = animateHeight(item.body, false);
+          await item.folding.finished.catch(() => {});
+        }
+      }
+      handlers.onToggle(key, open);
+    });
     const body = el('div', { className: 'body' });
     const more = el('button', { type: 'button', className: 'show-more' });
     more.addEventListener('click', () => handlers.onToggle(key, true));
@@ -55,7 +69,9 @@ export function createList(root, handlers) {
 
   function fill(item, label, block) {
     item.label.textContent = label;
-    item.count.textContent = String(block.count);
+    const count = String(block.count);
+    if (item.count.textContent && item.count.textContent !== count) bump(item.count);
+    item.count.textContent = count;
     item.header.ariaExpanded = String(block.open);
   }
 
@@ -83,18 +99,24 @@ export function createList(root, handlers) {
       visible = [];
       used = new Set();
       syncChildren(root, blocks.map(block => (block.type === 'day' ? day : month)(block, moreLabel)));
+      for (const item of sections.values()) {
+        item.folding?.cancel();
+        item.folding = null;
+      }
+      if (sections.get(opening)) animateHeight(sections.get(opening).body, true);
+      opening = '';
+      // One width for every time, so the buttons before it stay in a column.
+      const widest = Math.max(5, ...visible.flatMap(entry => whenLines(entry).map(line => line.length)));
+      root.style.setProperty('--time', `${widest}ch`);
       for (const key of sections.keys()) if (!used.has(key)) sections.delete(key);
       const shown = new Set(visible.map(entry => entry.key));
       for (const key of rows.keys()) if (!shown.has(key)) rows.delete(key);
     },
     /** Slides the rows of these entries away, then resolves. */
     async leave(entries) {
-      for (const { key } of entries) rows.get(key)?.node.classList.add('leaving');
-      if (document.documentElement.dataset.motion !== 'on') return;
-      const away = document.documentElement.dir === 'rtl' ? '-40%' : '40%';
-      await Promise.all(entries.map(({ key }) => rows.get(key)?.node.animate(
-        { opacity: 0, translate: `${away} 0` }, { duration: 180, easing: 'ease-in', fill: 'forwards' },
-      ).finished));
+      const nodes = entries.map(({ key }) => rows.get(key)?.node).filter(Boolean);
+      for (const node of nodes) node.classList.add('leaving');
+      await Promise.all(nodes.map(animateOut));
     },
     /** Forces a rebuild, e.g. after a language change. */
     reset() {

@@ -15,7 +15,7 @@ import {
 import { confirmAction } from '../ui/confirm.js';
 import { createDateFilter } from '../ui/date-filter.js';
 import { createList } from '../ui/list.js';
-import { easeInto, fadeIn } from '../ui/motion.js';
+import { easeInto, fadeIn, glide } from '../ui/motion.js';
 import { createMenu } from '../ui/menu.js';
 import { createSelection } from '../ui/selection.js';
 import { createSettingsSheet } from '../ui/settings-sheet.js';
@@ -144,8 +144,9 @@ async function changeSettings(patch, save) {
   if (save) saveSettings(patch);
   const changed = key => state.settings[key] !== before[key];
   // The sheet reads the colors back, so it looks again once they have arrived.
-  if (REPAINTS.some(changed)) easeInto(() => sheet.sync());
-  applyLook(state.settings, state.image);
+  if (REPAINTS.some(key => key !== 'density' && changed(key))) easeInto(() => sheet.sync());
+  const look = () => applyLook(state.settings, state.image);
+  if (changed('density')) glide(look); else look();
   await refresh(before);
   if (changed('language')) fadeIn(document.body);
 }
@@ -153,7 +154,10 @@ async function changeSettings(patch, save) {
 async function refresh(before) {
   if (before.language !== state.settings.language) await translateAll();
   sheet.sync();
-  draw();
+  // Density changes only the spacing, so the list keeps the lines it already has.
+  const redraw = Object.keys(state.settings).some(key =>
+    key !== 'density' && JSON.stringify(state.settings[key]) !== JSON.stringify(before[key]));
+  if (redraw) draw();
 }
 
 async function changeImage(image) {
@@ -280,6 +284,8 @@ chrome.storage.onChanged.addListener(changes => {
   if (changes.iconImage) loadIconImage().then(picture => { state.iconImage = picture; sheet.sync(); });
 });
 onSettingsChanged(async change => {
+  // This window's own save comes back to it: there is nothing to do twice.
+  if (change.settings && JSON.stringify(change.settings) === JSON.stringify(state.settings)) return;
   const before = state.settings;
   Object.assign(state, change);
   applyLook(state.settings, state.image);

@@ -2,6 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 1.4.2 - 2026-12-28
+
+### Fixed
+- Switching between cards, comfortable and compact is now smooth: the lines slide to their new places instead of the whole page being laid out again on every frame, and the movement starts sooner.
+
 ## 1.4.1 - 2026-12-28
 
 ### Fixed

@@ -67,6 +67,54 @@ export function easeInto(settled) {
   easing = setTimeout(() => { delete root.dataset.easing; settled?.(); }, 450);
 }
 
+/** What slides to its new place when the spacing changes, and what moves inside a row. */
+const BLOCKS = '#list :is(.header, .row, .show-more)';
+const PARTS = '.title, .meta, a > :first-child, time, .row > :is(input, .btn), .header > *';
+
+/**
+ * Applies a change of spacing. The new layout is worked out once, then what is on
+ * screen glides from where it was: moving boxes is cheap, laying out every row
+ * again on each frame is what stutters.
+ * @param {() => void} change
+ */
+export function glide(change) {
+  if (motionLevel() !== 'full') { change(); return; }
+  // Asked once: reading it for every line restyled the page each time.
+  const font = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const inRem = pixels => `${pixels / font}rem`;
+  const before = new Map();
+  for (const block of document.querySelectorAll(BLOCKS)) {
+    const box = block.getBoundingClientRect();
+    if (box.top > innerHeight * 1.4) break;
+    if (!box.height || box.bottom < -innerHeight * 0.4) continue;
+    const parts = [...block.querySelectorAll(PARTS)].map(part => [part, part.getBoundingClientRect()]);
+    before.set(block, { box, parts });
+  }
+  change();
+  const timing = { duration: 420, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' };
+  const slide = (node, x, y) => {
+    if (Math.abs(x) >= 0.5 || Math.abs(y) >= 0.5) node.animate([{ translate: `${inRem(x)} ${inRem(y)}` }, { translate: '0rem 0rem' }], timing);
+  };
+  // Read every new position before anything starts to move.
+  const moves = [], arriving = [];
+  for (const [block, { box, parts }] of before) {
+    const now = block.getBoundingClientRect();
+    const dx = box.left - now.left, dy = box.top - now.top;
+    moves.push([block, 0, dy]);
+    for (const [part, was] of parts) {
+      const is = part.getBoundingClientRect();
+      if (!is.width) continue;
+      const x = was.left - is.left - dx, y = was.top - is.top - dy;
+      // The address line moves between under the title and beside it: sliding
+      // there would cross the title, so it fades in where it now belongs.
+      if (part.matches('.meta') && Math.abs(x) > is.height) arriving.push(part);
+      else moves.push([part, x, y]);
+    }
+  }
+  for (const move of moves) slide(...move);
+  for (const part of arriving) part.animate([{ opacity: 0 }, { opacity: 0, offset: 0.35 }, { opacity: 1 }], timing);
+}
+
 /** New content comes in from transparent. */
 export function fadeIn(node) {
   if (motionLevel() !== 'off') node.animate([{ opacity: 0 }, {}], { duration: 380, easing: 'ease' });

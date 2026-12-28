@@ -51,8 +51,9 @@
     transition: var(--fades), scale var(--bounce), rotate var(--bounce), translate var(--bounce);
   }
   & .reset { transition: var(--fades), visibility var(--slow), scale var(--bounce); }
-  &[data-easing] { transition: --bg var(--slow), --card var(--slow), --field var(--slow), --text var(--slow), --muted var(--slow), --accent var(--slow), --on-accent var(--slow), --row var(--glide); }
-  &[data-easing] :is(.header, .row, .show-more, .row a, .text) { transition: padding var(--glide), margin var(--glide), gap var(--glide), border-radius var(--glide), background-color var(--slow), min-height var(--glide); }
+  &[data-easing] { transition: --bg var(--slow), --card var(--slow), --field var(--slow), --text var(--slow), --muted var(--slow), --accent var(--slow), --on-accent var(--slow); }
+  /* Spacing is moved by glide() in motion.js; here only the backgrounds fade. */
+  &[data-easing] :is(section, .header, .row, .show-more) { transition: background-color var(--slow), border-radius var(--slow); }
   /* The language list and the checks that answer a click. */
   & select::picker-icon { transition: rotate var(--bounce); }
   & ::picker(select) { transform-origin: 100% 0; transition: opacity var(--slow), scale var(--glide), translate var(--glide), display 0.48s allow-discrete, overlay 0.48s allow-discrete; }
